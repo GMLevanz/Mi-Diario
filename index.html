@@ -230,12 +230,18 @@ async function route(){
  var slug=new URLSearchParams(location.search).get('u'),p=null,r;
  try{
   if(slug){r=await sb.from('profiles').select('*').eq('slug',slug).maybeSingle();p=r.data}
-  else if(S.user){r=await sb.from('profiles').select('*').eq('id',S.user.id).maybeSingle();p=r.data;
-   if(!p){msgScreen('No se encontró tu perfil. Revisa que ejecutaste el archivo schema.sql en Supabase.');return}}
+  else if(S.user){
+   r=await sb.from('profiles').select('*').eq('id',S.user.id).maybeSingle();
+   if(r.error){msgScreen('No se pudo leer tu perfil ('+r.error.message+'). Revisa que ejecutaste schema.sql en Supabase.');return}
+   p=r.data;
+   if(!p){var ins=await sb.from('profiles').insert({id:S.user.id,slug:'u'+Math.random().toString(36).slice(2,10)}).select('*').single();
+    if(ins.error){msgScreen('No se pudo crear tu perfil ('+ins.error.message+'). Ejecuta el archivo arreglo de perfiles en Supabase.');return}
+    p=ins.data}}
   else{renderAuth();return}
  }catch(e){msgScreen('No se pudo conectar. Revisa tu URL y tu clave de Supabase.');return}
  if(!p){msgScreen('Este diario no existe o es privado.',true);return}
  var q=await sb.from('entries').select('id,d,t,img').eq('user_id',p.id).order('d').order('created_at');
+ if(q.error){msgScreen('No se pudieron cargar las hojas ('+q.error.message+').');return}
  S.p=p;S.E=q.data||[];S.mine=!!S.user&&S.user.id===p.id;mount();theme(p);i=last();slots()}
 
 /* ---------- cuaderno ---------- */
