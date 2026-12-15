@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&family=Shadows+Into+Light&family=Patrick+Hand&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <style>
 :root{--desk:#E7E8E4;--ui:#1F2421;--mute:#69726C;--accent:#2F4B6B;--rule:#C9CEC6;
 --paper:#F8F7F2;--pen:#243044;--line:#C5D0DC;--pmute:#7B8794;--cv:#0b0b0b;
@@ -101,6 +101,16 @@ background-size:100% var(--lh);background-repeat:repeat-y;background-attachment:
 .fmsg{margin:0;min-height:1.2em;font-style:italic;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){.leaf,.cover,.stage,.book{transition-duration:.01s!important}}
 [hidden]{display:none!important}
+
+.segs{display:grid;grid-template-columns:1fr 1fr;background:#151515;border:1px solid #2c2c2c;border-radius:7px;padding:3px}
+.segs button{background:none;border:0;border-radius:5px;padding:.6rem;color:#8a8a8a;cursor:pointer}
+.segs button[aria-pressed="true"]{background:#e6e6e6;color:#0b0b0b}
+.pwrap{position:relative}
+.pwrap input{padding-right:4.8rem}
+.eye{position:absolute;right:.35rem;top:50%;transform:translateY(-50%);background:none;border:0;color:#8DB0D8;cursor:pointer;font-style:italic;padding:.5rem}
+.auth .more{display:grid;gap:.3rem;justify-items:center}
+.auth .note{margin:0;text-align:center;color:#a9b8c8;overflow-wrap:anywhere}
+.auth .alt:disabled{opacity:.5}
 </style>
 </head>
 <body>
@@ -141,31 +151,78 @@ function theme(p){
 function msgScreen(t,withLink){root.replaceChildren();var p=el('p','hint',t);root.appendChild(p);if(withLink){var a=el('a',null,'Ir al inicio');a.href=base();var q=el('p','hint');q.appendChild(a);root.appendChild(q)}}
 
 /* ---------- acceso ---------- */
-function renderAuth(){
+var recovering=/type=recovery/.test(location.hash);
+function authErr(er){
+ var m=((er&&er.message)||'').toLowerCase(),c=(er&&er.code)||'';
+ if(c==='invalid_credentials'||m.indexOf('invalid login')>-1)return 'Correo o contraseña incorrectos. Si aún no tienes cuenta, toca “Crear cuenta”.';
+ if(c==='email_not_confirmed'||m.indexOf('not confirmed')>-1)return 'Falta confirmar tu correo.';
+ if(c==='user_already_exists'||m.indexOf('already registered')>-1)return 'Ese correo ya tiene cuenta. Toca “Entrar”.';
+ if(c==='weak_password'||m.indexOf('password should')>-1)return 'La contraseña es muy débil. Prueba con una más larga.';
+ if(c==='email_address_not_authorized'||m.indexOf('not authorized')>-1)return 'Supabase solo envía correos a miembros de tu proyecto hasta que configures un servidor de correo propio (SMTP), o puedes desactivar “Confirm email”.';
+ if(c==='over_email_send_rate_limit'||c==='over_request_rate_limit'||m.indexOf('rate limit')>-1)return 'Se enviaron demasiados correos. Espera un rato e inténtalo de nuevo.';
+ if(c==='email_address_invalid'||(m.indexOf('invalid')>-1&&m.indexOf('email')>-1))return 'Ese correo no parece válido.';
+ if(c==='signup_disabled'||m.indexOf('signups not allowed')>-1)return 'El registro está desactivado en tu proyecto de Supabase.';
+ if(m.indexOf('fetch')>-1||m.indexOf('network')>-1)return 'No hay conexión con el servidor.';
+ return 'No se pudo completar'+(er&&er.message?' ('+er.message+')':'')+'.'}
+function field(type,ph,ac){var x=el('input');x.type=type;x.placeholder=ph;x.autocomplete=ac;return x}
+function pwField(ph,ac){
+ var w=el('div','pwrap'),x=field('password',ph,ac),b=btn('eye','mostrar',function(){var h=x.type==='password';x.type=h?'text':'password';b.textContent=h?'ocultar':'mostrar'});
+ w.append(x,b);return {w:w,x:x}}
+function sendMail(e,kind){
+ if(kind==='signup')return sb.auth.resend({type:'signup',email:e,options:{emailRedirectTo:base()}});
+ if(kind==='reset')return sb.auth.resetPasswordForEmail(e,{redirectTo:base()});
+ return sb.auth.signInWithOtp({email:e,options:{emailRedirectTo:base()}})}
+function renderAuth(startReg,notice){
  root.replaceChildren();
- var mode='pass',reg=false,c=el('div','auth'),tabs=el('div','tabs'),tp=btn(null,'Contraseña'),tl=btn(null,'Enlace al correo'),
- em=el('input'),pw=el('input'),go=btn('go','Entrar'),tg=btn('lnk','¿No tienes cuenta? Crear una'),ms=el('p','msg');
- em.type='email';em.placeholder='Correo electrónico';em.autocomplete='email';pw.type='password';pw.placeholder='Contraseña (mínimo 6 caracteres)';
- tabs.append(tp,tl);c.append(el('h1',null,'pensamientos'),el('p','sub','Tu propio cuaderno, en cualquier dispositivo.'),tabs,em,pw,go);
- if(CFG.google){var g=btn('alt','Continuar con Google',function(){sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:base()}})});c.appendChild(g)}
- c.append(tg,ms);root.appendChild(c);
- function draw(){tp.setAttribute('aria-pressed',mode==='pass');tl.setAttribute('aria-pressed',mode==='link');pw.hidden=mode==='link';
-  go.textContent=mode==='link'?'Enviarme el enlace':(reg?'Crear mi cuenta':'Entrar');tg.hidden=mode==='link';
-  tg.textContent=reg?'¿Ya tienes cuenta? Entrar':'¿No tienes cuenta? Crear una';ms.textContent=''}
- tp.onclick=function(){mode='pass';draw()};tl.onclick=function(){mode='link';draw()};tg.onclick=function(){reg=!reg;draw()};
+ var reg=!!startReg,c=el('div','auth'),seg=el('div','segs'),bi=btn(null,'Entrar'),bc=btn(null,'Crear cuenta'),
+ em=field('email','Correo electrónico','email'),pf=pwField('Contraseña (mínimo 8 caracteres)','current-password'),
+ go=btn('go'),fg=btn('lnk','¿Olvidaste tu contraseña?'),lk=btn('lnk','Entrar con un enlace al correo'),ms=el('p','msg'),more=el('div','more');
+ em.inputMode='email';em.autocapitalize='off';seg.append(bi,bc);more.append(fg,lk);
+ c.append(el('h1',null,'pensamientos'),el('p','sub','Tu propio cuaderno, en cualquier dispositivo.'),seg,em,pf.w,go);
+ if(CFG.google)c.appendChild(btn('alt','Continuar con Google',function(){sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:base()}})}));
+ c.append(more,ms);root.appendChild(c);
+ function draw(){bi.setAttribute('aria-pressed',!reg);bc.setAttribute('aria-pressed',reg);go.textContent=reg?'Crear mi cuenta':'Entrar';
+  fg.hidden=reg;pf.x.autocomplete=reg?'new-password':'current-password';ms.textContent=''}
+ bi.onclick=function(){reg=false;draw()};bc.onclick=function(){reg=true;draw()};
+ function mail(){var e=em.value.trim();if(!/^\S+@\S+\.\S+$/.test(e)){ms.textContent='Escribe un correo válido.';em.focus();return null}return e}
  go.onclick=async function(){
-  var e=em.value.trim(),p=pw.value;if(!e){ms.textContent='Escribe tu correo.';return}
-  if(mode==='pass'&&p.length<6){ms.textContent='La contraseña necesita al menos 6 caracteres.';return}
+  var e=mail();if(!e)return;var p=pf.x.value;
+  if(p.length<8){ms.textContent='La contraseña necesita al menos 8 caracteres.';pf.x.focus();return}
   go.disabled=true;ms.textContent='Un momento…';
   try{
-   if(mode==='link'){var r=await sb.auth.signInWithOtp({email:e,options:{emailRedirectTo:base()}});ms.textContent=r.error?'No se pudo enviar el enlace.':'Te enviamos un enlace al correo. Ábrelo desde este dispositivo.'}
-   else if(reg){var r2=await sb.auth.signUp({email:e,password:p,options:{emailRedirectTo:base()}});
-    if(r2.error)ms.textContent=/registered|already/i.test(r2.error.message)?'Ese correo ya tiene cuenta.':'No se pudo crear la cuenta.';
-    else if(!r2.data.session)ms.textContent='Revisa tu correo para confirmar la cuenta.'}
-   else{var r3=await sb.auth.signInWithPassword({email:e,password:p});if(r3.error)ms.textContent='Correo o contraseña incorrectos.'}
-  }catch(x){ms.textContent='No hay conexión con el servidor.'}
+   if(reg){
+    var r=await sb.auth.signUp({email:e,password:p,options:{emailRedirectTo:base()}});
+    if(r.error)ms.textContent=authErr(r.error);
+    else if(r.data.session)ms.textContent='¡Listo! Entrando…';
+    else if(r.data.user&&r.data.user.identities&&r.data.user.identities.length===0)ms.textContent='Ese correo ya tiene cuenta. Toca “Entrar”.';
+    else renderSent(e,'signup')
+   }else{
+    var r2=await sb.auth.signInWithPassword({email:e,password:p});
+    if(r2.error){if(r2.error.code==='email_not_confirmed'||/not confirmed/i.test(r2.error.message||''))renderSent(e,'signup',true);else ms.textContent=authErr(r2.error)}
+    else ms.textContent='¡Listo! Entrando…'
+   }
+  }catch(x){ms.textContent=authErr(x)}
   go.disabled=false};
- draw()}
+ lk.onclick=async function(){var e=mail();if(!e)return;lk.disabled=true;ms.textContent='Enviando…';var r=await sendMail(e,'link');lk.disabled=false;if(r.error)ms.textContent=authErr(r.error);else renderSent(e,'link')};
+ fg.onclick=async function(){var e=mail();if(!e)return;fg.disabled=true;ms.textContent='Enviando…';var r=await sendMail(e,'reset');fg.disabled=false;if(r.error)ms.textContent=authErr(r.error);else renderSent(e,'reset')};
+ draw();if(notice)ms.textContent=notice}
+function renderSent(e,kind,unconfirmed){
+ root.replaceChildren();
+ var c=el('div','auth'),ti=kind==='signup'?'Confirma tu correo':'Revisa tu correo',
+ tx=kind==='reset'?'Te enviamos un enlace para elegir una contraseña nueva.':kind==='link'?'Te enviamos un enlace para entrar.':(unconfirmed?'Tu cuenta existe, pero falta confirmar el correo.':'Te enviamos un mensaje para confirmar tu cuenta.'),
+ ms=el('p','msg'),again=btn('alt','Reenviar correo'),back=btn('lnk','Usar otro correo',function(){renderAuth(kind==='signup')});
+ c.append(el('h1',null,ti),el('p','sub',tx),el('p','note',e),el('p','note','Ábrelo desde este dispositivo. Si no aparece, mira en la carpeta de spam.'),again,back,ms);root.appendChild(c);
+ var n=unconfirmed?0:45;function tick(){again.disabled=n>0;again.textContent=n>0?'Reenviar en '+n+' s':'Reenviar correo';if(n>0){n--;setTimeout(tick,1000)}}
+ again.onclick=async function(){ms.textContent='Enviando…';var r=await sendMail(e,kind);if(r.error){ms.textContent=authErr(r.error);return}ms.textContent='Enviado de nuevo.';n=60;tick()};
+ tick()}
+function renderRecovery(){
+ root.replaceChildren();
+ var c=el('div','auth'),pf=pwField('Nueva contraseña (mínimo 8)','new-password'),go=btn('go','Guardar contraseña'),ms=el('p','msg');
+ c.append(el('h1',null,'Nueva contraseña'),el('p','sub','Elige una contraseña nueva para tu cuenta.'),pf.w,go,ms);root.appendChild(c);
+ go.onclick=async function(){var p=pf.x.value;if(p.length<8){ms.textContent='Usa al menos 8 caracteres.';return}
+  go.disabled=true;ms.textContent='Guardando…';var r=await sb.auth.updateUser({password:p});
+  if(r.error){ms.textContent=authErr(r.error);go.disabled=false;return}
+  recovering=false;history.replaceState(null,'',base());route()}}
 
 /* ---------- carga ---------- */
 async function route(){
@@ -290,9 +347,17 @@ function exportJSON(){
 
 /* ---------- inicio ---------- */
 if(!sb){msgScreen('Falta conectar Supabase: abre este archivo y pega tu URL y tu clave en la línea CFG, al principio del script.');return}
+var hashErr=new URLSearchParams(location.hash.replace(/^#/,'')).get('error_code');
 sb.auth.getSession().then(function(r){
- S.user=r.data.session?r.data.session.user:null;route();
- sb.auth.onAuthStateChange(function(ev,s){var u=s?s.user:null;if((u&&u.id)!==(S.user&&S.user.id)){S.user=u;route()}})});
+ S.user=r.data.session?r.data.session.user:null;
+ if(hashErr&&!S.user){history.replaceState(null,'',location.pathname+location.search);renderAuth(false,hashErr==='otp_expired'?'El enlace caducó o ya se usó. Pide uno nuevo.':'No se pudo validar el enlace. Inténtalo de nuevo.')}
+ else if(recovering&&S.user)renderRecovery();
+ else route();
+ sb.auth.onAuthStateChange(function(ev,s){
+  var u=s?s.user:null;
+  if(ev==='PASSWORD_RECOVERY'){recovering=true;S.user=u;setTimeout(renderRecovery,0);return}
+  if(recovering)return;
+  if((u&&u.id)!==(S.user&&S.user.id)){S.user=u;setTimeout(route,0)}})});
 })();
 </script>
 </body>
