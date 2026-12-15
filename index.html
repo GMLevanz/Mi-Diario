@@ -506,12 +506,13 @@ function openEd(k,pre){
   return {pw:r.width,w:w,plain:tot-dl,free:tot-dl-nl(e.ti,w,'tt')-nl(e.st,w,'dt')-(e.photos.length?8:0)}}
  function cut(s,w,free){var lo=0,hi=s.length;while(lo<hi){var mid=(lo+hi+1)>>1;if(nl(s.slice(0,mid),w)<=free)lo=mid;else hi=mid-1}
   if(lo<s.length){var c=Math.max(s.lastIndexOf(' ',lo),s.lastIndexOf('\n',lo));if(c>0&&c<lo&&lo-c<30)lo=c+1}return lo}
+ var typed=false,full=false;
  function fit(nt){
   var a=avail(),s=t.value;
-  if(!nt&&nl(s,a.w)>a.free){var lo=cut(s,a.w,Math.max(a.free,0));carry+=s.slice(lo);s=s.slice(0,lo);t.value=s}
-  e.t=s;var left=a.free-nl(s,a.w);
-  cap.textContent=carry?'La página está llena: el resto del texto pasará a una página nueva.':left<=0?'Página llena.':left<=3?'Casi llena · quedan '+left+(left===1?' renglón':' renglones'):left+' renglones libres';
-  np.textContent=carry||left<=3?'Seguir en página nueva':'Página nueva'}
+  if(!nt&&nl(s,a.w)>a.free){var lo=cut(s,a.w,Math.max(a.free,0));if(!typed)carry+=s.slice(lo);s=s.slice(0,lo);t.value=s}
+  e.t=s;var left=a.free-nl(s,a.w);full=left<=0;
+  cap.textContent=carry?'La página está llena: el resto del texto pasará a una página nueva.':left<=0?'Página llena. Para seguir escribiendo, pasa a la página siguiente.':left<=3?'Casi llena · quedan '+left+(left===1?' renglón':' renglones'):left+' renglones libres';
+  np.textContent=carry||left<=3?'Seguir en la página siguiente':'Página nueva';np.classList.toggle('pri',full||!!carry)}
  function touch(){dirty=true;sd(key,{ts:Date.now(),d:e.d,ti:e.ti,st:e.st,t:e.t,photos:e.photos,cfg:e.cfg});stat('Sin guardar…');clearTimeout(tm);tm=setTimeout(save,900)}
  async function save(){
   if(saving||conflict||!dirty)return;
@@ -542,7 +543,8 @@ function openEd(k,pre){
   else if(carry){try{await spill(carry);carry=''}catch(x){stat('No se pudo crear la página nueva. Inténtalo de nuevo.');bdone.disabled=false;return}}
   cleanup();m.ov.remove();await reload(lastId||e.id)}
  d.onchange=function(){e.d=d.value||today();fit();touch()};
- ti.oninput=function(){e.ti=ti.value;fit();touch()};st.oninput=function(){e.st=st.value;fit();touch()};t.oninput=function(){fit();touch()};
+ ti.oninput=function(){e.ti=ti.value;fit();touch()};st.oninput=function(){e.st=st.value;fit();touch()};t.onbeforeinput=function(ev){var ty=ev.inputType||'';if(full&&ty.indexOf('insert')===0&&!/Paste|Drop/.test(ty))ev.preventDefault()};
+ t.oninput=function(ev){var ty=(ev&&ev.inputType)||'';typed=ty.indexOf('insert')===0&&!/Paste|Drop/.test(ty);fit();typed=false;touch()};
  f.onchange=async function(){var file=f.files[0];if(!file)return;if(e.photos.length>=6){stat('Máximo 6 fotografías por página.');f.value='';return}stat('Subiendo fotografía…');
   try{var blob=await shrink(file),path=S.user.id+'/'+(crypto.randomUUID?crypto.randomUUID():Date.now())+'.jpg',up=await sb.storage.from('diary').upload(path,blob,{contentType:'image/jpeg'});
    if(up.error)throw up.error;e.photos.push({u:sb.storage.from('diary').getPublicUrl(path).data.publicUrl,x:5,y:5,w:40,r:0});sel=e.photos.length-1;show();fit();touch()}catch(x){stat('No se pudo subir la fotografía.')}f.value=''};
