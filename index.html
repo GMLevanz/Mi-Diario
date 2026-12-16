@@ -417,9 +417,10 @@ function liveTa(k,e){
  ta.value=e?e.t||'':'';ta.placeholder=k===0&&!e?'Escribe aquí…':'';ta.setAttribute('aria-label','Página '+(k+1));
  if(dr&&(!e||dr.ts>Date.parse(e.updated_at))&&dr.t!==ta.value){ta.value=dr.t||'';setTimeout(function(){if(ta.isConnected)ta.dispatchEvent(new Event('input'))},60)}
  ta._v=ta.value;setTimeout(function(){if(!ta.isConnected)return;var e0=S.E[k],h=grow(ta,e0);if(e0&&h>roomOf(ta,e0)+1&&document.fonts&&document.fonts.status==='loaded')fitLive(k,ta,true)},0);
- ta.oninput=function(){if(!S.E[k])S.E[k]={id:null,d:today(),ti:'',st:'',t:'',img:null,photos:[],cfg:{nodate:true}};fitLive(k,ta)};
+ ta.oninput=function(){if(!ta.isConnected)return;if(!S.E[k])S.E[k]={id:null,d:today(),ti:'',st:'',t:'',img:null,photos:[],cfg:{nodate:true}};fitLive(k,ta)};
  return ta}
 function fitLive(k,ta,quiet){
+ if(!ta.isConnected)return;
  var e=S.E[k],cp=ta.selectionStart,room=roomOf(ta,e),oi=i;e.t=ta.value;var h=grow(ta,e);
  if(h<=room+1){ta._v=ta.value;if(!quiet)queue(e);return}
  var s=ta.value,lo=0,hi=s.length;ta.style.minHeight='0';
