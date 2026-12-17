@@ -18,6 +18,604 @@
   // S: estado global (usuario, perfil, libros, libro abierto, sus páginas y si el libro es mío).
   var root = document.getElementById("root"),
     S = { user: null, p: null, B: [], bk: null, E: [], mine: false };
+  // ---------- Idioma: español / inglés ----------
+  // El código escribe todos los textos en español. Cuando el idioma es inglés, un observador
+  // traduce lo que aparece en pantalla (textos, placeholders, títulos y avisos) con el
+  // diccionario EN (frases exactas) y la lista PAT (frases con datos que cambian).
+  // Lo que escribes tú (páginas, títulos, autores) nunca se traduce.
+  var LANG = (function () {
+    var l = ld("pd_lang");
+    if (l === "en" || l === "es") return l;
+    return /^en/i.test(navigator.language || "") ? "en" : "es";
+  })();
+  var EN = {
+    Manuscrita: "Handwritten",
+    Bolígrafo: "Ballpoint",
+    Redondita: "Rounded",
+    Imprenta: "Print",
+    Rayado: "Ruled",
+    Cuadriculado: "Grid",
+    Punteado: "Dotted",
+    Liso: "Plain",
+    Hueso: "Bone",
+    Gris: "Grey",
+    "Ir al inicio": "Go to start",
+    "Correo o contraseña incorrectos. Si aún no tienes cuenta, toca “Crear cuenta”.":
+      "Wrong email or password. If you don’t have an account yet, tap “Create account”.",
+    "Falta confirmar tu correo.": "Your email still needs to be confirmed.",
+    "Ese correo ya tiene cuenta. Toca “Entrar”.":
+      "That email already has an account. Tap “Sign in”.",
+    "La contraseña es muy débil. Prueba con una más larga.":
+      "The password is too weak. Try a longer one.",
+    "Supabase solo envía correos a miembros de tu proyecto hasta que configures un servidor de correo propio (SMTP), o puedes desactivar “Confirm email”.":
+      "Supabase only sends emails to members of your project until you set up your own mail server (SMTP), or you can turn off “Confirm email”.",
+    "Se enviaron demasiados correos. Espera un rato e inténtalo de nuevo.":
+      "Too many emails were sent. Wait a while and try again.",
+    "Ese correo no parece válido.": "That email doesn’t look valid.",
+    "El registro está desactivado en tu proyecto de Supabase.":
+      "Sign-ups are turned off in your Supabase project.",
+    "No hay conexión con el servidor.": "No connection to the server.",
+    Entrar: "Sign in",
+    "Crear cuenta": "Create account",
+    "Correo electrónico": "Email",
+    "Contraseña (mínimo 8 caracteres)": "Password (at least 8 characters)",
+    "¿Olvidaste tu contraseña?": "Forgot your password?",
+    "Entrar con un enlace al correo": "Sign in with an email link",
+    "Tu propio cuaderno, en cualquier dispositivo.":
+      "Your own notebook, on any device.",
+    "Continuar con Google": "Continue with Google",
+    "Crear mi cuenta": "Create my account",
+    "Escribe un correo válido.": "Enter a valid email.",
+    "La contraseña necesita al menos 8 caracteres.":
+      "The password needs at least 8 characters.",
+    "Un momento…": "One moment…",
+    "¡Listo! Entrando…": "Done! Signing in…",
+    "Enviando…": "Sending…",
+    "Confirma tu correo": "Confirm your email",
+    "Revisa tu correo": "Check your email",
+    "Te enviamos un enlace para elegir una contraseña nueva.":
+      "We sent you a link to choose a new password.",
+    "Te enviamos un enlace para entrar.": "We sent you a link to sign in.",
+    "Tu cuenta existe, pero falta confirmar el correo.":
+      "Your account exists, but the email still needs to be confirmed.",
+    "Te enviamos un mensaje para confirmar tu cuenta.":
+      "We sent you a message to confirm your account.",
+    "Reenviar correo": "Resend email",
+    "Usar otro correo": "Use a different email",
+    "Ábrelo desde este dispositivo. Si no aparece, mira en la carpeta de spam.":
+      "Open it on this device. If it doesn’t show up, check your spam folder.",
+    "Enviado de nuevo.": "Sent again.",
+    "Nueva contraseña (mínimo 8)": "New password (at least 8)",
+    "Guardar contraseña": "Save password",
+    "Nueva contraseña": "New password",
+    "Elige una contraseña nueva para tu cuenta.":
+      "Choose a new password for your account.",
+    "Usa al menos 8 caracteres.": "Use at least 8 characters.",
+    "Guardando…": "Saving…",
+    mostrar: "show",
+    ocultar: "hide",
+    "Varios libros, cada uno con su título, su autor, su año y su portada.":
+      "Several books, each with its own title, author, year and cover.",
+    "Escribes por días, página a página, con el espacio justo de una hoja.":
+      "You write by day, page by page, with just the space of one sheet.",
+    "Fotografías junto al texto, como recuerdos pegados en el papel.":
+      "Photos next to the text, like memories pasted onto the paper.",
+    "Cierras un libro cuando termina y lo conservas durante años.":
+      "You close a book when it ends and keep it for years.",
+    "Un lugar tranquilo para escribir lo que piensas y guardar lo que no quieres olvidar.":
+      "A quiet place to write what you think and keep what you don’t want to forget.",
+    "Cargando…": "Loading…",
+    "Este libro no existe o ya no está compartido.":
+      "This book doesn’t exist or is no longer shared.",
+    "No se pudo conectar. Revisa tu URL y tu clave de Supabase.":
+      "Couldn’t connect. Check your Supabase URL and key.",
+    "Este diario no existe o es privado.":
+      "This diary doesn’t exist or is private.",
+    "Mi biblioteca": "My library",
+    Biblioteca: "Library",
+    "+ nuevo libro": "+ new book",
+    "sonido: sí": "sound: on",
+    "sonido: no": "sound: off",
+    "descargar todo": "download all",
+    "importar copia": "import backup",
+    "ir a mi diario": "go to my diary",
+    "crear mi propio diario": "create my own diary",
+    "No se pudo descargar.": "Couldn’t download.",
+    "No se pudo completar.": "Couldn’t complete.",
+    Cerrar: "Close",
+    editar: "edit",
+    compartir: "share",
+    cerrar: "close",
+    reabrir: "reopen",
+    cerrado: "closed",
+    salir: "sign out",
+    pdf: "pdf",
+    buscar: "search",
+    "Archivo de copia de seguridad": "Backup file",
+    "Importar copia": "Import backup",
+    "Elige el archivo «mis-libros.json» que descargaste con «descargar todo». Sus libros se añadirán como libros nuevos; no se borra ni se cambia nada de lo que ya tienes.":
+      "Choose the “mis-libros.json” file you downloaded with “download all”. Its books will be added as new books; nothing you already have is deleted or changed.",
+    "El archivo es demasiado grande (máximo 25 MB).":
+      "The file is too large (25 MB maximum).",
+    "Ese archivo no es una copia válida.": "That file is not a valid backup.",
+    "Ese archivo no parece una copia de Pensamientos.":
+      "That file doesn’t look like a Pensamientos backup.",
+    "La copia es demasiado grande para importarla de una vez.":
+      "The backup is too large to import at once.",
+    "No se pudo importar el archivo.": "Couldn’t import the file.",
+    "Sin título": "Untitled",
+    "preparando…": "preparing…",
+    "No se pudo crear el PDF.": "Couldn’t create the PDF.",
+    "Te damos la bienvenida a Pensamientos": "Welcome to Pensamientos",
+    "Un cuaderno privado y tranquilo: libros con portada, páginas de papel y tu propia letra. Este recorrido dura un minuto y puedes omitirlo cuando quieras.":
+      "A private, quiet notebook: books with covers, paper pages and your own handwriting. This tour takes a minute and you can skip it whenever you like.",
+    "Tus libros": "Your books",
+    "En la biblioteca, «+ nuevo libro» crea uno con título, autor, año, portada, papel y tinta. Puedes tener todos los que quieras y cambiarlos después con «editar».":
+      "In the library, “+ new book” creates one with a title, author, year, cover, paper and ink. You can have as many as you like and change them later with “edit”.",
+    Escribir: "Writing",
+    "Abre un libro tocando su portada y escribe directamente sobre la página. Cada hoja tiene un espacio limitado: cuando se llena, el texto sigue solo en la siguiente. Todo se guarda automáticamente.":
+      "Open a book by tapping its cover and write directly on the page. Each sheet has limited space: when it fills up, the text continues on the next one by itself. Everything is saved automatically.",
+    "Pasar las páginas": "Turning pages",
+    "Toca el lado izquierdo o derecho de la página, desliza el dedo o usa las flechas del teclado. Con «‹ biblioteca» vuelves a tus libros.":
+      "Tap the left or right side of the page, swipe, or use the keyboard arrows. “‹ library” takes you back to your books.",
+    "Editar una página": "Editing a page",
+    "El botón «editar» de cada página permite cambiar la fecha, añadir título y subtítulo, colocar fotografías y elegir un fondo. Los títulos aparecen en el «índice», y con «buscar» encuentras cualquier palabra.":
+      "The “edit” button on each page lets you change the date, add a title and subtitle, place photos and choose a background. Titles appear in the “index”, and “search” finds any word.",
+    "Compartir y cerrar": "Sharing and closing",
+    "«compartir» crea un enlace de solo lectura que puedes desactivar cuando quieras. «cerrar» un libro lo conserva intacto, sin poder modificarlo hasta que lo reabras.":
+      "“share” creates a read-only link you can turn off whenever you like. “close” keeps a book intact, and it can’t be changed until you reopen it.",
+    "Tus copias de seguridad": "Your backups",
+    "En la biblioteca, «descargar todo» guarda una copia de tus libros e «importar copia» la restaura sin borrar nada. Cada libro tiene además «pdf», con el texto seleccionable (sin fotografías).":
+      "In the library, “download all” saves a copy of your books and “import backup” restores it without deleting anything. Each book also has “pdf”, with selectable text (no photos).",
+    Anterior: "Previous",
+    Siguiente: "Next",
+    "Omitir tutorial": "Skip tutorial",
+    "Crear mi primer libro": "Create my first book",
+    "Tutorial de bienvenida": "Welcome tutorial",
+    "Compartir enlace": "Share link",
+    "Cualquier persona con el enlace puede leer este libro, sin cuenta":
+      "Anyone with the link can read this book, no account needed",
+    "No se pudo cambiar. ¿Ejecutaste migration_3.sql?":
+      "Couldn’t change it. Did you run migration_3.sql?",
+    "Compartido: solo pueden leerlo, nadie puede editarlo.":
+      "Shared: they can only read it; nobody can edit it.",
+    "Este libro volvió a ser privado.": "This book is private again.",
+    "Enlace copiado.": "Link copied.",
+    "Sin guardar…": "Unsaved…",
+    Guardado: "Saved",
+    "Conflicto: esta página cambió en otro dispositivo. Recarga para ver la última versión.":
+      "Conflict: this page changed on another device. Reload to see the latest version.",
+    "Error al guardar. Tu texto está a salvo en este dispositivo.":
+      "Couldn’t save. Your text is safe on this device.",
+    "fin del día": "end of day",
+    "Libro cerrado · solo lectura. Toca para abrir.":
+      "Closed book · read-only. Tap to open.",
+    "Toca para abrir": "Tap to open",
+    "‹ anterior": "‹ previous",
+    "siguiente ›": "next ›",
+    "‹ biblioteca": "‹ library",
+    índice: "index",
+    "+ nueva página": "+ new page",
+    "ajustes del libro": "book settings",
+    "libro cerrado": "closed book",
+    "No se pudo guardar.": "Couldn’t save.",
+    Índice: "Index",
+    "Aún no hay títulos. Añádelos desde «editar» en cada página.":
+      "There are no titles yet. Add them with “edit” on each page.",
+    "Palabra, frase o título…": "Word, phrase or title…",
+    "Buscar en este libro": "Search this book",
+    "Buscando…": "Searching…",
+    "No se pudo buscar.": "Couldn’t search.",
+    "Sin resultados.": "No results.",
+    Buscar: "Search",
+    "Cualquier nombre o seudónimo": "Any name or pen name",
+    Portada: "Cover",
+    Tinta: "Ink",
+    "Otro color de portada": "Another cover color",
+    "Otro color de tinta": "Another ink color",
+    Guardar: "Save",
+    Cancelar: "Cancel",
+    "Eliminar libro": "Delete book",
+    "Elige un año entre 1900 y 2200 (puede ser futuro).":
+      "Choose a year between 1900 and 2200 (it can be in the future).",
+    "Última confirmación: se borrará todo el contenido de este libro.":
+      "Final confirmation: all the content of this book will be deleted.",
+    "No se pudo eliminar.": "Couldn’t delete.",
+    "Nuevo libro": "New book",
+    "Ajustes del libro": "Book settings",
+    Título: "Title",
+    Autor: "Author",
+    "Año (pasado, actual o futuro)": "Year (past, current or future)",
+    "Color de portada": "Cover color",
+    Papel: "Paper",
+    Letra: "Font",
+    "Color de tinta": "Ink color",
+    "Quitar fotografía": "Remove photo",
+    Listo: "Done",
+    "Finalizar el día": "Finish the day",
+    "Página nueva": "New page",
+    "Borrar página": "Delete page",
+    "Título (opcional)": "Title (optional)",
+    "Subtítulo (opcional)": "Subtitle (optional)",
+    "Escribe tu pensamiento…": "Write your thought…",
+    "La página está llena: el resto del texto pasará a una página nueva.":
+      "The page is full: the rest of the text will go to a new page.",
+    "Página llena. Para seguir escribiendo, pasa a la página siguiente.":
+      "Page full. To keep writing, move on to the next page.",
+    "Seguir en la página siguiente": "Continue on the next page",
+    "Conflicto: esta página cambió en otro dispositivo. Tu texto sigue guardado aquí; reabre el libro para ver la versión más reciente.":
+      "Conflict: this page changed on another device. Your text is still saved here; reopen the book to see the latest version.",
+    "Error al guardar. Tu texto está a salvo en este dispositivo; se reintentará solo.":
+      "Couldn’t save. Your text is safe on this device; it will retry on its own.",
+    "No se pudo guardar. Tu texto queda en este dispositivo. ¿Salir de todos modos?":
+      "Couldn’t save. Your text stays on this device. Leave anyway?",
+    "No se pudo crear la página nueva. Inténtalo de nuevo.":
+      "Couldn’t create the new page. Try again.",
+    "Máximo 6 fotografías por página.": "Maximum 6 photos per page.",
+    "Subiendo fotografía…": "Uploading photo…",
+    "No se pudo subir la fotografía.": "Couldn’t upload the photo.",
+    "¿Quitar esta fotografía de la página?": "Remove this photo from the page?",
+    "No se pudo crear la página.": "Couldn’t create the page.",
+    "¿Borrar esta página? No se puede deshacer.":
+      "Delete this page? This can’t be undone.",
+    "No se pudo borrar.": "Couldn’t delete.",
+    "Al frente": "In front",
+    "Detrás del texto": "Behind the text",
+    "Delante del texto": "In front of the text",
+    "A otra página": "To another page",
+    "Aplicar fondo": "Apply background",
+    "Quitar fondo": "Remove background",
+    "Usar el del libro": "Use the book’s",
+    Tamaño: "Size",
+    Giro: "Rotation",
+    "No se pudo mover la fotografía.": "Couldn’t move the photo.",
+    "Fotografía movida a una página nueva de este día.":
+      "Photo moved to a new page of this day.",
+    "Fotografías de la página": "Page photos",
+    "Añadir fotografía · toca una foto para elegirla; un dedo la mueve, dos cambian tamaño y giro":
+      "Add photo · tap a photo to select it; one finger moves it, two change size and rotation",
+    "No se pudo guardar el fondo del libro.":
+      "Couldn’t save the book background.",
+    "Subiendo fondo…": "Uploading background…",
+    "Fondo listo: elige dónde y pulsa «Aplicar fondo».":
+      "Background ready: choose where and tap “Apply background”.",
+    "No se pudo subir el fondo.": "Couldn’t upload the background.",
+    "Esta página": "This page",
+    "Todo el libro": "The whole book",
+    "Igual que el libro": "Same as the book",
+    "Fondo aplicado.": "Background applied.",
+    "Fondo quitado.": "Background removed.",
+    "Fondo y papel": "Background and paper",
+    "Imagen de fondo": "Background image",
+    Opacidad: "Opacity",
+    "Velo de contraste": "Contrast veil",
+    "Posición horizontal": "Horizontal position",
+    "Posición vertical": "Vertical position",
+    "Aplicar a": "Apply to",
+    "Papel de esta página": "Paper for this page",
+    "Mostrar la fecha en esta página": "Show the date on this page",
+    "Editar página": "Edit page",
+    "Nueva página": "New page",
+    Fecha: "Date",
+    "Recuperado de este dispositivo. Guardando…":
+      "Recovered from this device. Saving…",
+    "No se pudo leer esa imagen.": "Couldn’t read that image.",
+    "Falta conectar Supabase: abre este archivo y pega tu URL y tu clave en la línea CFG, al principio del script.":
+      "Supabase isn’t connected: open this file and paste your URL and key into the CFG line at the top of the script.",
+    "El enlace caducó o ya se usó. Pide uno nuevo.":
+      "The link expired or was already used. Request a new one.",
+    "No se pudo validar el enlace. Inténtalo de nuevo.":
+      "Couldn’t validate the link. Try again.",
+    "más ⋯": "more ⋯",
+    apariencia: "appearance",
+    Apariencia: "Appearance",
+    "Del libro": "As the book",
+    Claro: "Light",
+    Noche: "Night",
+    "Tamaño de letra": "Letter size",
+    Margen: "Margin",
+    "Volver al original": "Back to original",
+    "Estos cambios solo afectan a cómo ves tus libros en este dispositivo; el texto guardado no se modifica.":
+      "These changes only affect how you see your books on this device; your saved text is not modified.",
+    "Aún no tienes libros. Crea el primero con «+ nuevo libro».":
+      "You have no books yet. Create the first one with “+ new book”.",
+  };
+  var PAT = [
+    [
+      /^No se pudo completar(.*)$/,
+      function (m) {
+        return "Couldn’t complete" + m[1];
+      },
+    ],
+    [
+      /^Reenviar en (\d+) s$/,
+      function (m) {
+        return "Resend in " + m[1] + " s";
+      },
+    ],
+    [
+      /^No se pudo leer tu perfil \((.*)\)\.?$/,
+      function (m) {
+        return "Couldn’t read your profile (" + m[1] + ").";
+      },
+    ],
+    [
+      /^No se pudo crear tu perfil \((.*)\)\.?$/,
+      function (m) {
+        return "Couldn’t create your profile (" + m[1] + ").";
+      },
+    ],
+    [
+      /^No se pudieron cargar los libros \((.*)\)\. ¿Ejecutaste migration\.sql en Supabase\?$/,
+      function (m) {
+        return (
+          "Couldn’t load the books (" +
+          m[1] +
+          "). Did you run migration.sql in Supabase?"
+        );
+      },
+    ],
+    [
+      /^No se pudieron cargar las páginas \((.*)\)\.?$/,
+      function (m) {
+        return "Couldn’t load the pages (" + m[1] + ").";
+      },
+    ],
+    [
+      /^Abrir «(.*?)»( \(cerrado\))?$/,
+      function (m) {
+        return "Open “" + m[1] + "”" + (m[2] ? " (closed)" : "");
+      },
+    ],
+    [
+      /^¿Cerrar «(.*)»\? Conservará todas sus páginas y fotografías, pero no podrás modificarlo hasta reabrirlo\.$/,
+      function (m) {
+        return (
+          "Close “" +
+          m[1] +
+          "”? It will keep all its pages and photos, but you won’t be able to change it until you reopen it."
+        );
+      },
+    ],
+    [
+      /^Compartir «(.*)»$/,
+      function (m) {
+        return "Share “" + m[1] + "”";
+      },
+    ],
+    [
+      /^Listo: se añadieron (\d+) libros? con (\d+) páginas?\.(?: Se omitieron (\d+) con datos no válidos\.)?$/,
+      function (m) {
+        return (
+          "Done: added " +
+          m[1] +
+          (m[1] === "1" ? " book" : " books") +
+          " with " +
+          m[2] +
+          (m[2] === "1" ? " page" : " pages") +
+          "." +
+          (m[3] ? " Skipped " + m[3] + " with invalid data." : "")
+        );
+      },
+    ],
+    [
+      /^Creando «(.*)»…$/,
+      function (m) {
+        return "Creating “" + m[1] + "”…";
+      },
+    ],
+    [
+      /^Importando «(.*)»… (\d+) de (\d+) páginas$/,
+      function (m) {
+        return "Importing “" + m[1] + "”… " + m[2] + " of " + m[3] + " pages";
+      },
+    ],
+    [
+      /^No se pudo crear el libro «(.*)»\.$/,
+      function (m) {
+        return "Couldn’t create the book “" + m[1] + "”.";
+      },
+    ],
+    [
+      /^«(.*)» se importó solo en parte\. Revisa tu conexión e inténtalo de nuevo \(se creará como un libro aparte\)\.$/,
+      function (m) {
+        return (
+          "“" +
+          m[1] +
+          "” was only partly imported. Check your connection and try again (it will be created as a separate book)."
+        );
+      },
+    ],
+    [
+      /^Paso (\d+) de (\d+)$/,
+      function (m) {
+        return "Step " + m[1] + " of " + m[2];
+      },
+    ],
+    [
+      /^Casi llena · quedan (\d+) renglón(es)?$/,
+      function (m) {
+        return (
+          "Almost full · " +
+          m[1] +
+          (m[1] === "1" ? " line" : " lines") +
+          " left"
+        );
+      },
+    ],
+    [
+      /^(\d+) renglones libres$/,
+      function (m) {
+        return m[1] + " lines left";
+      },
+    ],
+    [
+      /^(\d+) resultados?$/,
+      function (m) {
+        return m[1] + (m[1] === "1" ? " result" : " results");
+      },
+    ],
+    [
+      /^El (.*) ya está finalizado\. ¿Quieres reabrirlo\?$/,
+      function (m) {
+        return m[1] + " is already finished. Do you want to reopen it?";
+      },
+    ],
+    [
+      /^¿Finalizar (.*)\? La siguiente página que crees será de otra fecha\. Podrás seguir consultando y editando este día\.$/,
+      function (m) {
+        return (
+          "Finish " +
+          m[1] +
+          "? The next page you create will have another date. You can keep reading and editing this day."
+        );
+      },
+    ],
+    [
+      /^¿Eliminar «(.*)» con todas sus páginas\? No se puede deshacer\.$/,
+      function (m) {
+        return (
+          "Delete “" + m[1] + "” with all its pages? This can’t be undone."
+        );
+      },
+    ],
+    [
+      /^¿Quitar el fondo de esta página\?$/,
+      function () {
+        return "Remove the background from this page?";
+      },
+    ],
+    [
+      /^¿Quitar el fondo de todo el libro\?$/,
+      function () {
+        return "Remove the background from the whole book?";
+      },
+    ],
+    [
+      /^continuar: «(.*)»$/,
+      function (m) {
+        return "continue: “" + m[1] + "”";
+      },
+    ],
+    [
+      /^(.*) · (\d+) libros?$/,
+      function (m) {
+        return m[1] + " · " + m[2] + (m[2] === "1" ? " book" : " books");
+      },
+    ],
+  ];
+  // Traduce un texto si el idioma es inglés (conserva los espacios de los extremos).
+  function tr(s) {
+    if (LANG !== "en" || typeof s !== "string") return s;
+    var k = s.trim(),
+      v = k ? EN[k] : undefined;
+    if (v === undefined && k)
+      for (var n = 0; n < PAT.length; n++) {
+        var m = k.match(PAT[n][0]);
+        if (m) {
+          v = PAT[n][1](m);
+          break;
+        }
+      }
+    return v === undefined
+      ? s
+      : s.replace(k, function () {
+          return v;
+        });
+  }
+  // Los avisos del navegador también se traducen.
+  var alert = function (m) {
+    window.alert(tr(String(m)));
+  };
+  var confirm = function (m) {
+    return window.confirm(tr(String(m)));
+  };
+  // Zonas con texto del usuario (páginas, portadas, títulos, índice): no se traducen.
+  var NOTR = ".tx,.idx,.bt,.ba,.by,.ct,.ca,.cy,textarea,script,style",
+    ATTRS = ["placeholder", "title", "aria-label"],
+    OPTS = {
+      childList: true,
+      subtree: true,
+      characterData: true,
+      attributes: true,
+      attributeFilter: ATTRS,
+    },
+    orig = new WeakMap(),
+    oattr = new WeakMap();
+  // Traduce (o devuelve al español) un nodo de texto, recordando el texto original.
+  function trText(n) {
+    var p = n.parentElement;
+    if (!p || p.closest(NOTR)) return;
+    var o = orig.get(n);
+    if (o === undefined || (n.data !== o && n.data !== tr(o))) {
+      o = n.data;
+      orig.set(n, o);
+    }
+    var v = tr(o);
+    if (n.data !== v) n.data = v;
+  }
+  // Lo mismo para placeholder, title y aria-label (menos el aria-label de los cuadros de escritura).
+  function trAttrs(e) {
+    ATTRS.forEach(function (a) {
+      var v = e.getAttribute(a);
+      if (v == null || (a === "aria-label" && e.tagName === "TEXTAREA")) return;
+      var st = oattr.get(e);
+      if (!st) oattr.set(e, (st = {}));
+      var o = st[a];
+      if (o === undefined || (v !== o && v !== tr(o))) o = st[a] = v;
+      var nv = tr(o);
+      if (nv !== v) e.setAttribute(a, nv);
+    });
+  }
+  // Recorre un nodo y todo lo que contiene.
+  function walk(n) {
+    if (n.nodeType === 3) return trText(n);
+    if (n.nodeType !== 1) return;
+    trAttrs(n);
+    var w = document.createTreeWalker(n, 5),
+      x;
+    while ((x = w.nextNode())) x.nodeType === 3 ? trText(x) : trAttrs(x);
+  }
+  var obs = new MutationObserver(function (recs) {
+    recs.forEach(function (r) {
+      if (r.type === "characterData") trText(r.target);
+      else if (r.type === "attributes") trAttrs(r.target);
+      else r.addedNodes.forEach(walk);
+    });
+  });
+  // Botón «ES · EN» fijo arriba a la derecha (fuera de #root, para que no se borre al cambiar de pantalla).
+  var lg = el("button", "lang");
+  lg.type = "button";
+  function paintLang() {
+    lg.replaceChildren(
+      el("span", LANG === "es" ? "on" : null, "ES"),
+      document.createTextNode(" · "),
+      el("span", LANG === "en" ? "on" : null, "EN"),
+    );
+    lg.setAttribute(
+      "aria-label",
+      LANG === "es" ? "Cambiar idioma" : "Change language",
+    );
+    document.documentElement.lang = LANG;
+  }
+  // Cambia de idioma, lo guarda en el dispositivo y vuelve a dibujar la pantalla actual (fechas incluidas).
+  function setLang(l) {
+    LANG = l;
+    sd("pd_lang", l);
+    if (l === "en") obs.observe(root, OPTS);
+    else obs.disconnect();
+    walk(root);
+    paintLang();
+    if (FW && FW.isConnected) remount();
+    else if (document.querySelector(".lib")) library();
+  }
+  lg.onclick = function () {
+    setLang(LANG === "es" ? "en" : "es");
+  };
+  paintLang();
+  document.body.appendChild(lg);
+  if (LANG === "en") obs.observe(root, OPTS);
+
   // Tipografías disponibles y su tamaño de letra en px.
   var FONTS = {
     Caveat: 26,
@@ -84,11 +682,14 @@
   }
   // Convierte «AAAA-MM-DD» en un texto como «Martes, 15 de diciembre».
   function fmt(d) {
-    var s = new Date(d + "T12:00:00").toLocaleDateString("es", {
-      weekday: "long",
-      day: "numeric",
-      month: "long",
-    });
+    var s = new Date(d + "T12:00:00").toLocaleDateString(
+      LANG === "en" ? "en" : "es",
+      {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+      },
+    );
     return s.charAt(0).toUpperCase() + s.slice(1);
   }
   // Fecha de hoy en formato «AAAA-MM-DD», con la hora local del dispositivo.
@@ -144,7 +745,7 @@
         ? '"Newsreader",Georgia,serif'
         : '"' + f + '","Segoe Script",cursive',
     );
-    root.style.setProperty("--fs", FONTS[f] + "px");
+    applyLook(f);
     root.style.setProperty("--pen", p.ink);
     root.style.setProperty("--cv", p.cover);
     measure();
@@ -777,6 +1378,7 @@
   async function openBook(b) {
     msgScreen("Cargando…");
     S.bk = b;
+    if (S.mine && S.user) sd("pd_last:" + S.user.id, b.id); // para «continuar» en la biblioteca
     var q = await pages(b.id);
     if (q.error) {
       msgScreen("No se pudieron cargar las páginas (" + q.error.message + ").");
@@ -815,6 +1417,28 @@
       st = el("p", "fmsg"),
       ft = el("div", "bar");
     h.append(el("h1", null, S.mine ? "Mi biblioteca" : "Biblioteca"));
+    // Fecha de hoy y número de libros; y, si hay un libro abierto antes, acceso directo para continuar.
+    if (S.mine) {
+      h.appendChild(
+        el(
+          "p",
+          "sub",
+          fmt(today()) +
+            " · " +
+            S.B.length +
+            (S.B.length === 1 ? " libro" : " libros"),
+        ),
+      );
+      var lastB = S.user ? ld("pd_last:" + S.user.id) : null;
+      S.B.forEach(function (x) {
+        if (x.id === lastB && !x.closed)
+          h.appendChild(
+            btn("acc cont", "continuar: «" + x.title + "»", function () {
+              openBook(x);
+            }),
+          );
+      });
+    }
     // Dibuja un libro en la estantería: portada con título, autor y año,
     //     // y (si es tuyo) los botones editar, compartir y cerrar / reabrir.
     S.B.forEach(function (b) {
@@ -955,6 +1579,123 @@
     library();
   }
 
+  // ---------- Apariencia (papel, letra y margen) ----------
+  // Es una preferencia de ESTE dispositivo: solo cambia cómo se ven los libros.
+  // El texto y los datos guardados no se modifican nunca.
+  var TONES = ["claro", "hueso", "noche"];
+  // Lee la apariencia guardada: tono del papel ("" = el del libro), cambio de tamaño de letra (-4 a 4 px) y margen lateral (16 a 48 px; 0 = el original, 29).
+  function look() {
+    var l = ld("pd_look") || {};
+    return {
+      tone: TONES.indexOf(l.tone) > -1 ? l.tone : "",
+      fs: l.fs ? cl(Math.round(+l.fs) || 0, -4, 4) : 0,
+      mx: l.mx ? cl(Math.round(+l.mx) || 0, 16, 48) : 0,
+    };
+  }
+  // true si la letra o el margen no son los originales (entonces no se reparte texto solo al abrir una página).
+  function lookOn() {
+    var l = look();
+    return l.fs !== 0 || l.mx !== 0;
+  }
+  // Aplica la apariencia como variables CSS: tono del papel, tamaño de letra y margen.
+  function applyLook(f) {
+    var l = look();
+    root.dataset.tone = l.tone;
+    root.style.setProperty("--fs", FONTS[f] + l.fs + "px");
+    if (l.mx) root.style.setProperty("--mx", l.mx + "px");
+    else root.style.removeProperty("--mx");
+  }
+  // Ventana de apariencia, con botón para volver al original.
+  function openLook() {
+    var m = modal(),
+      tone = el("select"),
+      fs = el("input"),
+      mx = el("input"),
+      fv = el("span", "val"),
+      mv = el("span", "val"),
+      f = S.bk && FONTS[S.bk.font] ? S.bk.font : "Caveat",
+      row = el("div", "row");
+    [
+      ["", "Del libro"],
+      ["claro", "Claro"],
+      ["hueso", "Hueso"],
+      ["noche", "Noche"],
+    ].forEach(function (o) {
+      var op = el("option", null, o[1]);
+      op.value = o[0];
+      tone.appendChild(op);
+    });
+    fs.type = mx.type = "range";
+    fs.min = -4;
+    fs.max = 4;
+    fs.step = 1;
+    mx.min = 16;
+    mx.max = 48;
+    mx.step = 1;
+    // Pone los controles según lo guardado.
+    function sync() {
+      var l = look();
+      tone.value = l.tone;
+      fs.value = l.fs;
+      mx.value = l.mx || 29;
+      fv.textContent = FONTS[f] + l.fs + " px";
+      mv.textContent = (l.mx || 29) + " px";
+    }
+    // Guarda y aplica lo elegido; «redraw» vuelve a dibujar las páginas (al soltar el control).
+    function change(redraw) {
+      var mxv = +mx.value;
+      sd("pd_look", {
+        tone: tone.value,
+        fs: +fs.value,
+        mx: mxv === 29 ? 0 : mxv,
+      });
+      if (S.bk) {
+        applyLook(f);
+        measure();
+        if (redraw) slots();
+      }
+      sync();
+    }
+    tone.onchange = function () {
+      change(true);
+    };
+    fs.oninput = mx.oninput = function () {
+      change(false);
+    };
+    fs.onchange = mx.onchange = function () {
+      change(true);
+    };
+    row.append(
+      btn(null, "Volver al original", function () {
+        sd("pd_look", null);
+        if (S.bk) {
+          applyLook(f);
+          measure();
+          slots();
+        }
+        sync();
+      }),
+      btn(null, "Cerrar", function () {
+        m.ov.remove();
+      }),
+    );
+    m.bx.append(
+      el("h2", null, "Apariencia"),
+      lab("Papel", tone),
+      lab("Tamaño de letra", fs),
+      fv,
+      lab("Margen", mx),
+      mv,
+      el(
+        "p",
+        "fmsg",
+        "Estos cambios solo afectan a cómo ves tus libros en este dispositivo; el texto guardado no se modifica.",
+      ),
+      row,
+    );
+    sync();
+  }
+
   // ---------- Importar una copia de seguridad ----------
   // Comprueba que una clave exista de verdad en un objeto (sin heredar propiedades).
   function has(o, k) {
@@ -1036,7 +1777,9 @@
     if (!d || !Array.isArray(d.libros) || !Array.isArray(d.paginas))
       throw new Error("Ese archivo no parece una copia de Pensamientos.");
     if (d.libros.length > 200 || d.paginas.length > 20000)
-      throw new Error("La copia es demasiado grande para importarla de una vez.");
+      throw new Error(
+        "La copia es demasiado grande para importarla de una vez.",
+      );
     var DAY = /^\d{4}-\d{2}-\d{2}$/,
       made = { libros: 0, paginas: 0, omitidas: 0 },
       byBook = {},
@@ -1086,7 +1829,8 @@
       if (b.bg && typeof b.bg === "object" && ok(b.bg.u)) brow.bg = b.bg;
       say("Creando «" + title + "»…");
       var rb = await sb.from("books").insert(brow).select("*").single();
-      if (rb.error) throw new Error("No se pudo crear el libro «" + title + "».");
+      if (rb.error)
+        throw new Error("No se pudo crear el libro «" + title + "».");
       var nb = rb.data;
       S.B.push(nb);
       made.libros++;
@@ -1166,14 +1910,39 @@
   // así el texto se puede seleccionar y buscar y el archivo pesa muy poco.
   // Las fotografías y fondos no se incluyen. Cada página del libro es una página del PDF.
   // Anchos de los caracteres 32–126 de Times-Roman (milésimas de la altura de letra).
-  var TW = [250, 333, 408, 500, 500, 833, 778, 333, 333, 333, 500, 564, 250, 333, 250, 278, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 278, 278, 564, 564, 564, 444, 921, 722, 667, 667, 722, 611, 556, 722, 722, 333, 389, 722, 611, 889, 722, 722, 556, 722, 667, 556, 611, 722, 722, 944, 722, 722, 611, 333, 278, 333, 469, 500, 333, 444, 500, 444, 500, 444, 333, 500, 500, 278, 278, 500, 278, 778, 500, 500, 500, 500, 333, 389, 278, 500, 500, 722, 500, 500, 444, 480, 200, 480, 541];
+  var TW = [
+    250, 333, 408, 500, 500, 833, 778, 333, 333, 333, 500, 564, 250, 333, 250,
+    278, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 278, 278, 564, 564,
+    564, 444, 921, 722, 667, 667, 722, 611, 556, 722, 722, 333, 389, 722, 611,
+    889, 722, 722, 556, 722, 667, 556, 611, 722, 722, 944, 722, 722, 611, 333,
+    278, 333, 469, 500, 333, 444, 500, 444, 500, 444, 333, 500, 500, 278, 278,
+    500, 278, 778, 500, 500, 500, 500, 333, 389, 278, 500, 500, 722, 500, 500,
+    444, 480, 200, 480, 541,
+  ];
   // Signos que el PDF (codificación WinAnsi) escribe con un código propio: [código, ancho].
-  var PDFSP = { "‘": [145, 333], "’": [146, 333], "“": [147, 444], "”": [148, 444], "•": [149, 350], "–": [150, 500], "—": [151, 1000], "…": [133, 1000], "€": [128, 500], "¿": [191, 444], "¡": [161, 333], "«": [171, 500], "»": [187, 500], "°": [176, 400], "·": [183, 250] };
+  var PDFSP = {
+    "‘": [145, 333],
+    "’": [146, 333],
+    "“": [147, 444],
+    "”": [148, 444],
+    "•": [149, 350],
+    "–": [150, 500],
+    "—": [151, 1000],
+    "…": [133, 1000],
+    "€": [128, 500],
+    "¿": [191, 444],
+    "¡": [161, 333],
+    "«": [171, 500],
+    "»": [187, 500],
+    "°": [176, 400],
+    "·": [183, 250],
+  };
   // Convierte un carácter en [código, ancho]; null si no hay que escribirlo (emojis, invisibles).
   function pdfEnc(c) {
     if (PDFSP[c]) return PDFSP[c];
     var k = c.charCodeAt(0);
-    if (k === 0x200b || k === 0x200d || k === 0xfe0f || k === 0xfeff) return null;
+    if (k === 0x200b || k === 0x200d || k === 0xfe0f || k === 0xfeff)
+      return null;
     if (k >= 32 && k < 127) return [k, TW[k - 32]];
     var kb = c.normalize("NFD").charCodeAt(0);
     var w = kb >= 32 && kb < 127 ? TW[kb - 32] : 600;
@@ -1203,7 +1972,8 @@
     return line
       .map(function (x) {
         var k = Array.isArray(x) ? x[0] : x;
-        if (k === 40 || k === 41 || k === 92) return "\\" + String.fromCharCode(k);
+        if (k === 40 || k === 41 || k === 92)
+          return "\\" + String.fromCharCode(k);
         if (k < 32 || k > 126) return "\\" + ("00" + k.toString(8)).slice(-3);
         return String.fromCharCode(k);
       })
@@ -1259,9 +2029,9 @@
   function buildPdf(b, rows) {
     var W = 440,
       H = 680,
-      M = 36,
-      TOP = H - 46,
-      BOT = 54,
+      M = 29,
+      TOP = H - 32,
+      BOT = 40,
       BW = W - 2 * M,
       pages = [],
       rgb = function (h) {
@@ -1274,8 +2044,17 @@
       },
       put = function (F, size, x, y, line) {
         return (
-          "BT /" + F + " " + size + " Tf " + x.toFixed(2) + " " + y.toFixed(2) +
-          " Td (" + pdfStr(line) + ") Tj ET"
+          "BT /" +
+          F +
+          " " +
+          size +
+          " Tf " +
+          x.toFixed(2) +
+          " " +
+          y.toFixed(2) +
+          " Td (" +
+          pdfStr(line) +
+          ") Tj ET"
         );
       },
       ink = rgb(hx(b.ink, "#243044")) + " rg",
@@ -1295,7 +2074,10 @@
       ["F1", 12, String(b.year || "")],
     ].forEach(function (a) {
       var l = pdfRun(a[2]);
-      if (l.length) cov.push(cc + " " + put(a[0], a[1], (W - pdfW(l, a[1], 1.05)) / 2, y, l));
+      if (l.length)
+        cov.push(
+          cc + " " + put(a[0], a[1], (W - pdfW(l, a[1], 1.05)) / 2, y, l),
+        );
       y -= 22;
     });
     pages.push(cov.join("\n"));
@@ -1306,34 +2088,36 @@
         py = TOP,
         num = pdfRun(String(k + 1));
       function close() {
-        cur.push(grey + " " + put("F2", 9, W - M - pdfW(num, 9, 1.05), 28, num));
+        cur.push(
+          grey + " " + put("F2", 14, W - 19 - pdfW(num, 14, 1.05), 16, num),
+        );
         pages.push(cur.join("\n"));
         cur = [];
         py = TOP;
       }
       if (!(e.cfg && e.cfg.nodate))
-        pdfWrap(fmt(e.d), 10.5, BW, 1.04).forEach(function (l) {
-          items.push({ F: "F2", s: 10.5, c: grey, l: l, ld: 15 });
+        pdfWrap(fmt(e.d), 17, BW, 1.04).forEach(function (l) {
+          items.push({ F: "F2", s: 17, c: grey, l: l, ld: 32 });
         });
       if (e.ti)
-        pdfWrap(e.ti, 16, BW, 1.1).forEach(function (l) {
-          items.push({ F: "F3", s: 16, c: ink, l: l, ld: 21 });
+        pdfWrap(e.ti, 24, BW, 1.1).forEach(function (l) {
+          items.push({ F: "F3", s: 24, c: ink, l: l, ld: 32 });
         });
       if (e.st)
-        pdfWrap(e.st, 11.5, BW, 1.04).forEach(function (l) {
-          items.push({ F: "F2", s: 11.5, c: grey, l: l, ld: 16 });
+        pdfWrap(e.st, 17, BW, 1.04).forEach(function (l) {
+          items.push({ F: "F2", s: 17, c: grey, l: l, ld: 32 });
         });
-      if (items.length) items.push({ gap: 8 });
-      pdfWrap(e.t, 12, BW, 1).forEach(function (l) {
-        items.push({ F: "F1", s: 12, c: ink, l: l, ld: 17 });
+      pdfWrap(e.t, 21, BW, 1).forEach(function (l) {
+        items.push({ F: "F1", s: 21, c: ink, l: l, ld: 32 });
       });
       items.forEach(function (it) {
         if (it.gap) {
           py -= it.gap;
           return;
         }
-        if (py - it.s < BOT && cur.length) close();
-        if (it.l.length) cur.push(it.c + " " + put(it.F, it.s, M, py - it.s, it.l));
+        if (py - 32 < BOT - 0.5 && cur.length) close();
+        if (it.l.length)
+          cur.push(it.c + " " + put(it.F, it.s, M, py - 24, it.l));
         py -= it.ld;
       });
       close();
@@ -1343,23 +2127,38 @@
       kids = [],
       objs = [],
       font = function (n) {
-        return "<< /Type /Font /Subtype /Type1 /BaseFont /" + n + " /Encoding /WinAnsiEncoding >>";
+        return (
+          "<< /Type /Font /Subtype /Type1 /BaseFont /" +
+          n +
+          " /Encoding /WinAnsiEncoding >>"
+        );
       };
     for (var i = 0; i < N; i++) kids.push(7 + 2 * i + " 0 R");
     objs[1] = "<< /Type /Catalog /Pages 2 0 R >>";
-    objs[2] = "<< /Type /Pages /Kids [" + kids.join(" ") + "] /Count " + N + " >>";
+    objs[2] =
+      "<< /Type /Pages /Kids [" + kids.join(" ") + "] /Count " + N + " >>";
     objs[3] = font("Times-Roman");
     objs[4] = font("Times-Italic");
     objs[5] = font("Times-Bold");
     objs[6] =
-      "<< /Title (" + pdfStr(pdfRun(b.title || "")) + ") /Author (" +
-      pdfStr(pdfRun(b.author || "")) + ") /Producer (Pensamientos) >>";
+      "<< /Title (" +
+      pdfStr(pdfRun(b.title || "")) +
+      ") /Author (" +
+      pdfStr(pdfRun(b.author || "")) +
+      ") /Producer (Pensamientos) >>";
     pages.forEach(function (c, n) {
       objs[7 + 2 * n] =
-        "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + W + " " + H +
+        "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " +
+        W * 0.75 +
+        " " +
+        H * 0.75 +
         "] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents " +
-        (8 + 2 * n) + " 0 R >>";
-      objs[8 + 2 * n] = "<< /Length " + c.length + " >>\nstream\n" + c + "\nendstream";
+        (8 + 2 * n) +
+        " 0 R >>";
+      // El diario mide 440 × 680 px; en el PDF (puntos) se escala a 0,75 para respetar su tamaño real.
+      c = "0.75 0 0 0.75 0 0 cm\n" + c;
+      objs[8 + 2 * n] =
+        "<< /Length " + c.length + " >>\nstream\n" + c + "\nendstream";
     });
     var out = "%PDF-1.4\n",
       off = [];
@@ -1371,7 +2170,12 @@
     out += "xref\n0 " + objs.length + "\n0000000000 65535 f \n";
     for (var q = 1; q < objs.length; q++)
       out += ("0000000000" + off[q]).slice(-10) + " 00000 n \n";
-    out += "trailer\n<< /Size " + objs.length + " /Root 1 0 R /Info 6 0 R >>\nstartxref\n" + xr + "\n%%EOF";
+    out +=
+      "trailer\n<< /Size " +
+      objs.length +
+      " /Root 1 0 R /Info 6 0 R >>\nstartxref\n" +
+      xr +
+      "\n%%EOF";
     return out;
   }
   // Descarga el PDF de un libro de la biblioteca. «button» es el botón pulsado (se desactiva mientras trabaja).
@@ -1382,6 +2186,7 @@
       button.textContent = "preparando…";
     }
     try {
+      await flushLive();
       var q = await pages(b.id);
       if (q.error) throw q.error;
       var url = URL.createObjectURL(
@@ -1415,13 +2220,34 @@
   // ---------- Tutorial de bienvenida ----------
   // Tarjetas del recorrido: título y texto de cada una.
   var TOUR = [
-    ["Te damos la bienvenida a Pensamientos", "Un cuaderno privado y tranquilo: libros con portada, páginas de papel y tu propia letra. Este recorrido dura un minuto y puedes omitirlo cuando quieras."],
-    ["Tus libros", "En la biblioteca, «+ nuevo libro» crea uno con título, autor, año, portada, papel y tinta. Puedes tener todos los que quieras y cambiarlos después con «editar»."],
-    ["Escribir", "Abre un libro tocando su portada y escribe directamente sobre la página. Cada hoja tiene un espacio limitado: cuando se llena, el texto sigue solo en la siguiente. Todo se guarda automáticamente."],
-    ["Pasar las páginas", "Toca el lado izquierdo o derecho de la página, desliza el dedo o usa las flechas del teclado. Con «‹ biblioteca» vuelves a tus libros."],
-    ["Editar una página", "El botón «editar» de cada página permite cambiar la fecha, añadir título y subtítulo, colocar fotografías y elegir un fondo. Los títulos aparecen en el «índice», y con «buscar» encuentras cualquier palabra."],
-    ["Compartir y cerrar", "«compartir» crea un enlace de solo lectura que puedes desactivar cuando quieras. «cerrar» un libro lo conserva intacto, sin poder modificarlo hasta que lo reabras."],
-    ["Tus copias de seguridad", "En la biblioteca, «descargar todo» guarda una copia de tus libros e «importar copia» la restaura sin borrar nada. Cada libro tiene además «pdf», con el texto seleccionable (sin fotografías)."],
+    [
+      "Te damos la bienvenida a Pensamientos",
+      "Un cuaderno privado y tranquilo: libros con portada, páginas de papel y tu propia letra. Este recorrido dura un minuto y puedes omitirlo cuando quieras.",
+    ],
+    [
+      "Tus libros",
+      "En la biblioteca, «+ nuevo libro» crea uno con título, autor, año, portada, papel y tinta. Puedes tener todos los que quieras y cambiarlos después con «editar».",
+    ],
+    [
+      "Escribir",
+      "Abre un libro tocando su portada y escribe directamente sobre la página. Cada hoja tiene un espacio limitado: cuando se llena, el texto sigue solo en la siguiente. Todo se guarda automáticamente.",
+    ],
+    [
+      "Pasar las páginas",
+      "Toca el lado izquierdo o derecho de la página, desliza el dedo o usa las flechas del teclado. Con «‹ biblioteca» vuelves a tus libros.",
+    ],
+    [
+      "Editar una página",
+      "El botón «editar» de cada página permite cambiar la fecha, añadir título y subtítulo, colocar fotografías y elegir un fondo. Los títulos aparecen en el «índice», y con «buscar» encuentras cualquier palabra.",
+    ],
+    [
+      "Compartir y cerrar",
+      "«compartir» crea un enlace de solo lectura que puedes desactivar cuando quieras. «cerrar» un libro lo conserva intacto, sin poder modificarlo hasta que lo reabras.",
+    ],
+    [
+      "Tus copias de seguridad",
+      "En la biblioteca, «descargar todo» guarda una copia de tus libros e «importar copia» la restaura sin borrar nada. Cada libro tiene además «pdf», con el texto seleccionable (sin fotografías).",
+    ],
   ];
   // Muestra el tutorial. Se puede omitir en cualquier momento (botón o tecla Escape);
   // al terminar u omitir se guarda en el dispositivo y no vuelve a aparecer para esta cuenta.
@@ -1817,7 +2643,8 @@
         e0 &&
         h > roomOf(ta, e0) + 1 &&
         document.fonts &&
-        document.fonts.status === "loaded"
+        document.fonts.status === "loaded" &&
+        !lookOn() // con letra o margen distintos al original no se toca el texto guardado
       )
         fitLive(k, ta, true);
     }, 0);
@@ -2118,21 +2945,39 @@
       a.href = base();
       b2.appendChild(a);
     }
-    b2.append(btn(null, "índice", openIndex), btn(null, "buscar", openSearch));
+    // Barra sencilla: biblioteca, página nueva y «más ⋯»; lo demás va dentro del menú.
+    var mo = el("div", "bar more"),
+      mbtn = btn(null, "más ⋯", function () {
+        mo.hidden = !mo.hidden;
+        mbtn.setAttribute("aria-expanded", String(!mo.hidden));
+      });
+    mo.hidden = true;
+    mbtn.setAttribute("aria-expanded", "false");
+    mo.append(btn(null, "índice", openIndex), btn(null, "buscar", openSearch));
     if (S.mine)
-      b2.appendChild(
+      mo.appendChild(
         btn(null, "compartir", function () {
           openShare(S.bk);
         }),
       );
-    if (ed)
-      b2.append(
-        btn("acc", "+ nueva página", newPage),
+    mo.appendChild(btn(null, "apariencia", openLook));
+    if (S.mine)
+      mo.appendChild(
+        btn(null, "pdf", function (ev) {
+          exportPdf(S.bk, ev.currentTarget);
+        }),
+      );
+    if (ed) {
+      b2.append(btn("acc", "+ nueva página", newPage), mbtn);
+      mo.appendChild(
         btn(null, "ajustes del libro", function () {
           openBookEd(S.bk);
         }),
       );
-    else if (S.bk.closed) b2.appendChild(el("span", null, "libro cerrado"));
+    } else {
+      b2.appendChild(mbtn);
+      if (S.bk.closed) b2.appendChild(el("span", null, "libro cerrado"));
+    }
     if (ed) {
       var sv = el("span", "sv");
       sv.id = "svs";
@@ -2144,7 +2989,7 @@
     var inn = el("div");
     inn.appendChild(stage);
     FW.appendChild(inn);
-    root.append(FW, hint, bar, b2);
+    root.append(FW, hint, bar, b2, mo);
     fitStage();
     // Clic en el lado izquierdo = página anterior; en el derecho = siguiente.
     spread.onclick = function (ev) {

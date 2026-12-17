@@ -1109,10 +1109,10 @@ a {
 }
 .page.r .pb {
   padding-left: 36px;
-  padding-right: 22px;
+  padding-right: calc(var(--mx, 29px) - 7px);
 }
 .page.l .pb {
-  padding-left: 22px;
+  padding-left: calc(var(--mx, 29px) - 7px);
   padding-right: 36px;
 }
 
@@ -1142,4 +1142,153 @@ a {
 }
 .tour .skip {
   margin-left: auto;
+}
+
+/* ===== Menú «más ⋯» del lector ===== */
+.bar[hidden] {
+  display: none;
+}
+.bar.more {
+  margin-top: 0;
+  animation: rise 0.25s ease both;
+}
+.bar button {
+  transition: color 0.2s;
+}
+.bar button:hover,
+.bar a:hover {
+  color: var(--accent);
+}
+
+/* ===== Papel de noche, hueso o claro (apariencia elegida en este dispositivo) ===== */
+#root[data-tone="claro"] .page {
+  --paper: #f8f7f2;
+  --line: #c5d0dc;
+  --pmute: #7b8794;
+}
+#root[data-tone="hueso"] .page {
+  --paper: #f1e8d4;
+  --line: #d8cbaa;
+  --pmute: #8a7a60;
+}
+#root[data-tone="noche"] .page {
+  --paper: #1e2226;
+  --pen: #d9dde1;
+  --line: #2f363d;
+  --pmute: #7c8791;
+}
+/* Margen lateral ajustable (por defecto 29 px) */
+.pb {
+  padding-left: var(--mx, 29px);
+  padding-right: var(--mx, 29px);
+}
+/* Controles de la ventana de apariencia */
+.box .val {
+  color: var(--mute);
+  font-style: italic;
+  font-size: 0.9rem;
+  margin-top: -0.4rem;
+}
+.box input[type="range"] {
+  accent-color: var(--accent);
+}
+
+/* ===== Selector de idioma ES · EN ===== */
+.lang {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 0.6rem);
+  right: 0.9rem;
+  z-index: 50;
+  background: none;
+  border: 0;
+  padding: 0.3rem 0.4rem;
+  cursor: pointer;
+  color: var(--mute);
+  font-family: inherit;
+  font-style: italic;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  transition: color 0.2s;
+}
+.lang:hover {
+  color: var(--accent);
+}
+.lang .on {
+  color: var(--ui);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ===== Un poco más de vida (sin perder lo minimalista) ===== */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+body {
+  background-image: radial-gradient(
+    ellipse 80% 45% at 50% 0%,
+    rgba(127, 140, 160, 0.1),
+    transparent 70%
+  );
+  background-repeat: no-repeat;
+}
+.lib {
+  animation: rise 0.5s ease both;
+}
+.lib .sub {
+  flex-basis: 100%;
+  order: 2;
+  margin: 0.1rem 0 0;
+  color: var(--mute);
+  font-style: italic;
+  font-size: 0.95rem;
+}
+.lib header .cont {
+  order: 1;
+  margin-left: auto;
+}
+/* Estante: una tabla bajo los libros */
+.lib .shelf {
+  padding: 1.6rem 1rem 1.4rem;
+  margin-top: 1.4rem;
+  border-bottom: 1px solid var(--rule);
+  background: linear-gradient(
+    to bottom,
+    transparent 70%,
+    rgba(127, 140, 160, 0.07)
+  );
+  border-radius: 0 0 6px 6px;
+}
+.vol .bkc {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.vol:hover .bkc {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 22px -14px rgba(0, 0, 0, 0.55);
+}
+.vol.new:hover .bkc {
+  box-shadow: none;
+}
+.vol .acts button {
+  transition: color 0.2s;
+}
+.vol .acts button:hover {
+  color: var(--accent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lib,
+  .bar.more {
+    animation: none;
+  }
+  .vol .bkc {
+    transition: none;
+  }
 }
