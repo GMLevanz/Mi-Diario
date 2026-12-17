@@ -1258,11 +1258,7 @@ body {
   padding: 1.6rem 1rem 1.4rem;
   margin-top: 1.4rem;
   border-bottom: 1px solid var(--rule);
-  background: linear-gradient(
-    to bottom,
-    transparent 70%,
-    rgba(127, 140, 160, 0.07)
-  );
+  background: linear-gradient(to bottom, transparent 70%, rgba(127, 140, 160, 0.07));
   border-radius: 0 0 6px 6px;
 }
 .vol .bkc {
