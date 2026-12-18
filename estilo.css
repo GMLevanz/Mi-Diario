@@ -1252,6 +1252,14 @@ body {
 .lib header .cont {
   order: 1;
   margin-left: auto;
+  background: none;
+  border: 0;
+  padding: 0.3rem 0.2rem;
+  cursor: pointer;
+  color: var(--accent);
+  font-style: italic;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 /* Estante: una tabla bajo los libros */
 .lib .shelf {
@@ -1287,4 +1295,17 @@ body {
   .vol .bkc {
     transition: none;
   }
+}
+
+/* Ajustes del libro: botones de papel en cuadrícula alineada */
+.box .row:has(> .seg) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
+  gap: 0.5rem;
+}
+.box .row > .seg {
+  min-width: 0;
+  padding: 0.5rem 0.2rem;
+  font-size: 0.9rem;
+  text-align: center;
 }
