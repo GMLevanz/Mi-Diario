@@ -1309,3 +1309,134 @@ body {
   font-size: 0.9rem;
   text-align: center;
 }
+
+/* ===== Pulido de «Mi biblioteca» ===== */
+
+/* 1) Portadas: marco simétrico, título con aire y volumen */
+.vol,
+.bkc.demo {
+  width: 10.5rem;
+}
+.bkc {
+  /* el marco ::before va a 24 px del lomo y 14 px del borde derecho:
+     el padding centra el texto dentro de ESE marco, no de la portada */
+  padding: 1.4rem 22px 1.4rem 32px;
+  --vol-in: inset -3px 0 0 rgba(238, 230, 208, 0.55),
+    /* hojas (crema) */ inset -4px 0 0 rgba(0, 0, 0, 0.18),
+    inset 5px 0 0 rgba(0, 0, 0, 0.25), inset 6px 0 0 rgba(255, 255, 255, 0.07);
+  box-shadow:
+    var(--vol-in),
+    0 18px 20px -14px rgba(0, 0, 0, 0.6),
+    0 2px 3px rgba(0, 0, 0, 0.25);
+}
+.vol:hover .bkc {
+  /* repite los biseles: antes el hover los perdía */
+  box-shadow:
+    var(--vol-in),
+    0 22px 24px -14px rgba(0, 0, 0, 0.6),
+    0 2px 3px rgba(0, 0, 0, 0.25);
+}
+.bkc .bt {
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  max-width: 100%;
+  text-align: center;
+  overflow-wrap: break-word;
+  hyphens: manual;
+}
+.bkc .ba,
+.bkc .by {
+  max-width: 100%;
+  text-align: center;
+}
+.bkc .bs {
+  left: 24px;
+  right: 14px;
+}
+
+/* Portada dentro del lector: mismo centrado respecto al marco */
+.cover {
+  padding: 0 14px 0 24px;
+}
+.cover .ct {
+  padding: 0 7%;
+  font-size: clamp(1.4rem, 4.8vw, 2rem);
+  overflow-wrap: break-word;
+  hyphens: manual;
+}
+.cover .ca,
+.cover .cy {
+  text-align: center;
+}
+
+/* 2) Distribución: encabezado arriba, estante al centro, barra abajo */
+.lib {
+  min-height: calc(100vh - 3.5rem);
+  min-height: calc(100dvh - 3.5rem);
+  grid-template-rows: auto 1fr auto;
+}
+.lib .shelf {
+  align-self: center;
+  margin-top: 0;
+  padding: 2.2rem 1rem 1.8rem;
+  background: linear-gradient(
+    to bottom,
+    transparent 60%,
+    rgba(127, 140, 160, 0.06) 80%,
+    rgba(0, 0, 0, 0.1)
+  );
+  border-bottom: 5px solid rgba(110, 86, 60, 0.45);
+  border-radius: 0 0 4px 4px;
+  box-shadow:
+    0 14px 18px -12px rgba(0, 0, 0, 0.45),
+    inset 0 -10px 14px -12px rgba(0, 0, 0, 0.35);
+}
+.lib > .bar {
+  margin-top: 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.95rem;
+}
+.lib > .bar button {
+  color: var(--mute);
+}
+.lib > .bar button:hover {
+  color: var(--accent);
+}
+
+/* Lámpara tenue de escritorio (solo cuando se ve la biblioteca) */
+body:has(.lib) {
+  background-image:
+    radial-gradient(ellipse 70% 42% at 50% -4%, rgba(255, 190, 110, 0.11), transparent 70%),
+    radial-gradient(ellipse 80% 45% at 50% 0%, rgba(127, 140, 160, 0.1), transparent 70%);
+}
+
+/* 3) «+ nuevo libro» discreto */
+.vol.new {
+  width: 7.5rem;
+}
+.vol.new .bkc {
+  padding: 1rem 0.6rem;
+  border: 1px dashed var(--rule);
+  color: var(--mute);
+  font-size: 0.9rem;
+  opacity: 0.55;
+  transition: opacity 0.25s;
+}
+.vol.new:hover .bkc,
+.vol.new .bkc:focus-visible {
+  opacity: 1;
+}
+
+/* 4) «continuar»: contraste propio, sin depender del estilo nativo del botón */
+.lib header .cont {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  padding: 0.35rem 0.8rem;
+  text-decoration: none;
+  font-style: italic;
+}
