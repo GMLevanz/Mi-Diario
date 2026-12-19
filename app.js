@@ -63,6 +63,11 @@
   "Un momento…": "One moment…",
   "¡Listo! Entrando…": "Done! Signing in…",
   "Enviando…": "Sending…",
+  "Recuperar contraseña": "Reset password",
+  "Escribe tu correo y te enviaremos un enlace para elegir una contraseña nueva.": "Enter your email and we’ll send you a link to choose a new password.",
+  "Enviar enlace": "Send link",
+  "Volver a entrar": "Back to sign in",
+  "Contraseña cambiada. Entra con tu contraseña nueva.": "Password changed. Sign in with your new password.",
   "Confirma tu correo": "Confirm your email",
   "Revisa tu correo": "Check your email",
   "Te enviamos un enlace para elegir una contraseña nueva.": "We sent you a link to choose a new password.",
@@ -450,13 +455,14 @@
     if (f) b.onclick = f;
     return b;
   }
-    // Solo se aceptan fotos guardadas en tu propio almacenamiento de Supabase
-    function ok(u) {
-        return (
-            typeof u === "string" &&
-            u.indexOf(CFG.url + "/storage/v1/object/public/diary/") === 0
-        );
-    }
+  // Comprueba que una dirección sea segura: solo se aceptan fotos guardadas en tu propio
+  // almacenamiento de Supabase (así nadie puede enlazar imágenes de otros servidores).
+  function ok(u) {
+    return (
+      typeof u === "string" &&
+      u.indexOf(CFG.url + "/storage/v1/object/public/diary/") === 0
+    );
+  }
   // Convierte «AAAA-MM-DD» en un texto como «Martes, 15 de diciembre».
   function fmt(d) {
     var s = new Date(d + "T12:00:00").toLocaleDateString(LANG === "en" ? "en" : "es", {
@@ -746,19 +752,58 @@
       if (r.error) ms.textContent = authErr(r.error);
       else renderSent(e, "link");
     };
-    // «¿Olvidaste tu contraseña?»: envía el correo para restablecerla.
-    fg.onclick = async function () {
-      var e = mail();
-      if (!e) return;
-      fg.disabled = true;
-      ms.textContent = "Enviando…";
-      var r = await sendMail(e, "reset");
-      fg.disabled = false;
-      if (r.error) ms.textContent = authErr(r.error);
-      else renderSent(e, "reset");
+    // «¿Olvidaste tu contraseña?»: abre la pantalla de recuperación (conserva el correo escrito).
+    fg.onclick = function () {
+      renderForgot(em.value.trim());
     };
     draw();
     if (notice) ms.textContent = notice;
+  }
+  // Pantalla para recuperar la contraseña: solo pide el correo (si ya lo habías escrito, lo conserva).
+  function renderForgot(prefill) {
+    root.replaceChildren();
+    var c = el("div", "auth"),
+      em = field("email", "Correo electrónico", "email"),
+      go = btn("go", "Enviar enlace"),
+      back = btn("lnk", "Volver a entrar"),
+      ms = el("p", "msg");
+    em.inputMode = "email";
+    em.autocapitalize = "off";
+    em.value = prefill || "";
+    c.append(
+      el("h1", null, "Recuperar contraseña"),
+      el(
+        "p",
+        "sub",
+        "Escribe tu correo y te enviaremos un enlace para elegir una contraseña nueva.",
+      ),
+      em,
+      go,
+      back,
+      ms,
+    );
+    root.appendChild(c);
+    back.onclick = function () {
+      renderAuth(false);
+    };
+    em.onkeydown = function (ev) {
+      if (ev.key === "Enter") go.click();
+    };
+    go.onclick = async function () {
+      var e = em.value.trim();
+      if (!/^\S+@\S+\.\S+$/.test(e)) {
+        ms.textContent = "Escribe un correo válido.";
+        em.focus();
+        return;
+      }
+      go.disabled = true;
+      ms.textContent = "Enviando…";
+      var r = await sendMail(e, "reset");
+      go.disabled = false;
+      if (r.error) ms.textContent = authErr(r.error);
+      else renderSent(e, "reset");
+    };
+    em.focus();
   }
   // Pantalla que confirma que se envió un correo (confirmación, enlace o recuperación).
   function renderSent(e, kind, unconfirmed) {
@@ -845,9 +890,14 @@
         go.disabled = false;
         return;
       }
+      // Por seguridad se cierran todas las sesiones y se pide entrar con la contraseña nueva.
+      try {
+        await sb.auth.signOut({ scope: "global" });
+      } catch (x) {}
+      S.user = null;
       recovering = false;
       history.replaceState(null, "", base());
-      route();
+      renderAuth(false, "Contraseña cambiada. Entra con tu contraseña nueva.");
     };
   }
 
