@@ -450,10 +450,13 @@
     if (f) b.onclick = f;
     return b;
   }
-  // Comprueba que una dirección sea segura: solo se aceptan las que empiezan por https://
-  function ok(u) {
-    return typeof u === "string" && u.indexOf("https://") === 0;
-  }
+    // Solo se aceptan fotos guardadas en tu propio almacenamiento de Supabase
+    function ok(u) {
+        return (
+            typeof u === "string" &&
+            u.indexOf(CFG.url + "/storage/v1/object/public/diary/") === 0
+        );
+    }
   // Convierte «AAAA-MM-DD» en un texto como «Martes, 15 de diciembre».
   function fmt(d) {
     var s = new Date(d + "T12:00:00").toLocaleDateString(LANG === "en" ? "en" : "es", {
