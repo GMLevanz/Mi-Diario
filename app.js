@@ -29,275 +29,613 @@
     return /^en/i.test(navigator.language || "") ? "en" : "es";
   })();
   var EN = {
-  "Manuscrita": "Handwritten",
-  "Bolígrafo": "Ballpoint",
-  "Redondita": "Rounded",
-  "Imprenta": "Print",
-  "Rayado": "Ruled",
-  "Cuadriculado": "Grid",
-  "Punteado": "Dotted",
-  "Liso": "Plain",
-  "Hueso": "Bone",
-  "Gris": "Grey",
-  "Ir al inicio": "Go to start",
-  "Correo o contraseña incorrectos. Si aún no tienes cuenta, toca “Crear cuenta”.": "Wrong email or password. If you don’t have an account yet, tap “Create account”.",
-  "Falta confirmar tu correo.": "Your email still needs to be confirmed.",
-  "Ese correo ya tiene cuenta. Toca “Entrar”.": "That email already has an account. Tap “Sign in”.",
-  "La contraseña es muy débil. Prueba con una más larga.": "The password is too weak. Try a longer one.",
-  "Supabase solo envía correos a miembros de tu proyecto hasta que configures un servidor de correo propio (SMTP), o puedes desactivar “Confirm email”.": "Supabase only sends emails to members of your project until you set up your own mail server (SMTP), or you can turn off “Confirm email”.",
-  "Se enviaron demasiados correos. Espera un rato e inténtalo de nuevo.": "Too many emails were sent. Wait a while and try again.",
-  "Ese correo no parece válido.": "That email doesn’t look valid.",
-  "El registro está desactivado en tu proyecto de Supabase.": "Sign-ups are turned off in your Supabase project.",
-  "No hay conexión con el servidor.": "No connection to the server.",
-  "Entrar": "Sign in",
-  "Crear cuenta": "Create account",
-  "Correo electrónico": "Email",
-  "Contraseña (mínimo 8 caracteres)": "Password (at least 8 characters)",
-  "¿Olvidaste tu contraseña?": "Forgot your password?",
-  "Entrar con un enlace al correo": "Sign in with an email link",
-  "Tu propio cuaderno, en cualquier dispositivo.": "Your own notebook, on any device.",
-  "Continuar con Google": "Continue with Google",
-  "Crear mi cuenta": "Create my account",
-  "Escribe un correo válido.": "Enter a valid email.",
-  "La contraseña necesita al menos 8 caracteres.": "The password needs at least 8 characters.",
-  "Un momento…": "One moment…",
-  "¡Listo! Entrando…": "Done! Signing in…",
-  "Enviando…": "Sending…",
-  "Recuperar contraseña": "Reset password",
-  "Escribe tu correo y te enviaremos un enlace para elegir una contraseña nueva.": "Enter your email and we’ll send you a link to choose a new password.",
-  "Enviar enlace": "Send link",
-  "Volver a entrar": "Back to sign in",
-  "Contraseña cambiada. Entra con tu contraseña nueva.": "Password changed. Sign in with your new password.",
-  "Confirma tu correo": "Confirm your email",
-  "Revisa tu correo": "Check your email",
-  "Te enviamos un enlace para elegir una contraseña nueva.": "We sent you a link to choose a new password.",
-  "Te enviamos un enlace para entrar.": "We sent you a link to sign in.",
-  "Tu cuenta existe, pero falta confirmar el correo.": "Your account exists, but the email still needs to be confirmed.",
-  "Te enviamos un mensaje para confirmar tu cuenta.": "We sent you a message to confirm your account.",
-  "Reenviar correo": "Resend email",
-  "Usar otro correo": "Use a different email",
-  "Ábrelo desde este dispositivo. Si no aparece, mira en la carpeta de spam.": "Open it on this device. If it doesn’t show up, check your spam folder.",
-  "Enviado de nuevo.": "Sent again.",
-  "Nueva contraseña (mínimo 8)": "New password (at least 8)",
-  "Guardar contraseña": "Save password",
-  "Nueva contraseña": "New password",
-  "Elige una contraseña nueva para tu cuenta.": "Choose a new password for your account.",
-  "Usa al menos 8 caracteres.": "Use at least 8 characters.",
-  "Guardando…": "Saving…",
-  "mostrar": "show",
-  "ocultar": "hide",
-  "Varios libros, cada uno con su título, su autor, su año y su portada.": "Several books, each with its own title, author, year and cover.",
-  "Escribes por días, página a página, con el espacio justo de una hoja.": "You write by day, page by page, with just the space of one sheet.",
-  "Fotografías junto al texto, como recuerdos pegados en el papel.": "Photos next to the text, like memories pasted onto the paper.",
-  "Cierras un libro cuando termina y lo conservas durante años.": "You close a book when it ends and keep it for years.",
-  "Un lugar tranquilo para escribir lo que piensas y guardar lo que no quieres olvidar.": "A quiet place to write what you think and keep what you don’t want to forget.",
-  "Cargando…": "Loading…",
-  "Este libro no existe o ya no está compartido.": "This book doesn’t exist or is no longer shared.",
-  "No se pudo conectar. Revisa tu URL y tu clave de Supabase.": "Couldn’t connect. Check your Supabase URL and key.",
-  "Este diario no existe o es privado.": "This diary doesn’t exist or is private.",
-  "Mi biblioteca": "My library",
-  "Biblioteca": "Library",
-  "+ nuevo libro": "+ new book",
-  "sonido: sí": "sound: on",
-  "sonido: no": "sound: off",
-  "descargar todo": "download all",
-  "importar copia": "import backup",
-  "ir a mi diario": "go to my diary",
-  "crear mi propio diario": "create my own diary",
-  "No se pudo descargar.": "Couldn’t download.",
-  "No se pudo completar.": "Couldn’t complete.",
-  "Cerrar": "Close",
-  "editar": "edit",
-  "compartir": "share",
-  "cerrar": "close",
-  "reabrir": "reopen",
-  "cerrado": "closed",
-  "salir": "sign out",
-  "pdf": "pdf",
-  "buscar": "search",
-  "Archivo de copia de seguridad": "Backup file",
-  "Importar copia": "Import backup",
-  "Elige el archivo «mis-libros.json» que descargaste con «descargar todo». Sus libros se añadirán como libros nuevos; no se borra ni se cambia nada de lo que ya tienes.": "Choose the “mis-libros.json” file you downloaded with “download all”. Its books will be added as new books; nothing you already have is deleted or changed.",
-  "El archivo es demasiado grande (máximo 25 MB).": "The file is too large (25 MB maximum).",
-  "Ese archivo no es una copia válida.": "That file is not a valid backup.",
-  "Ese archivo no parece una copia de Pensamientos.": "That file doesn’t look like a Pensamientos backup.",
-  "La copia es demasiado grande para importarla de una vez.": "The backup is too large to import at once.",
-  "No se pudo importar el archivo.": "Couldn’t import the file.",
-  "Sin título": "Untitled",
-  "preparando…": "preparing…",
-  "No se pudo crear el PDF.": "Couldn’t create the PDF.",
-  "Te damos la bienvenida a Pensamientos": "Welcome to Pensamientos",
-  "Un cuaderno privado y tranquilo: libros con portada, páginas de papel y tu propia letra. Este recorrido dura un minuto y puedes omitirlo cuando quieras.": "A private, quiet notebook: books with covers, paper pages and your own handwriting. This tour takes a minute and you can skip it whenever you like.",
-  "Tus libros": "Your books",
-  "En la biblioteca, «+ nuevo libro» crea uno con título, autor, año, portada, papel y tinta. Puedes tener todos los que quieras y cambiarlos después con «editar».": "In the library, “+ new book” creates one with a title, author, year, cover, paper and ink. You can have as many as you like and change them later with “edit”.",
-  "Escribir": "Writing",
-  "Abre un libro tocando su portada y escribe directamente sobre la página. Cada hoja tiene un espacio limitado: cuando se llena, el texto sigue solo en la siguiente. Todo se guarda automáticamente.": "Open a book by tapping its cover and write directly on the page. Each sheet has limited space: when it fills up, the text continues on the next one by itself. Everything is saved automatically.",
-  "Pasar las páginas": "Turning pages",
-  "Toca el lado izquierdo o derecho de la página, desliza el dedo o usa las flechas del teclado. Con «‹ biblioteca» vuelves a tus libros.": "Tap the left or right side of the page, swipe, or use the keyboard arrows. “‹ library” takes you back to your books.",
-  "Editar una página": "Editing a page",
-  "El botón «editar» de cada página permite cambiar la fecha, añadir título y subtítulo, colocar fotografías y elegir un fondo. Los títulos aparecen en el «índice», y con «buscar» encuentras cualquier palabra.": "The “edit” button on each page lets you change the date, add a title and subtitle, place photos and choose a background. Titles appear in the “index”, and “search” finds any word.",
-  "Compartir y cerrar": "Sharing and closing",
-  "«compartir» crea un enlace de solo lectura que puedes desactivar cuando quieras. «cerrar» un libro lo conserva intacto, sin poder modificarlo hasta que lo reabras.": "“share” creates a read-only link you can turn off whenever you like. “close” keeps a book intact, and it can’t be changed until you reopen it.",
-  "Tus copias de seguridad": "Your backups",
-  "En la biblioteca, «descargar todo» guarda una copia de tus libros e «importar copia» la restaura sin borrar nada. Cada libro tiene además «pdf», con el texto seleccionable (sin fotografías).": "In the library, “download all” saves a copy of your books and “import backup” restores it without deleting anything. Each book also has “pdf”, with selectable text (no photos).",
-  "Anterior": "Previous",
-  "Siguiente": "Next",
-  "Omitir tutorial": "Skip tutorial",
-  "Crear mi primer libro": "Create my first book",
-  "Tutorial de bienvenida": "Welcome tutorial",
-  "Compartir enlace": "Share link",
-  "Cualquier persona con el enlace puede leer este libro, sin cuenta": "Anyone with the link can read this book, no account needed",
-  "No se pudo cambiar. ¿Ejecutaste migration_3.sql?": "Couldn’t change it. Did you run migration_3.sql?",
-  "Compartido: solo pueden leerlo, nadie puede editarlo.": "Shared: they can only read it; nobody can edit it.",
-  "Este libro volvió a ser privado.": "This book is private again.",
-  "Enlace copiado.": "Link copied.",
-  "Sin guardar…": "Unsaved…",
-  "Guardado": "Saved",
-  "Conflicto: esta página cambió en otro dispositivo. Recarga para ver la última versión.": "Conflict: this page changed on another device. Reload to see the latest version.",
-  "Error al guardar. Tu texto está a salvo en este dispositivo.": "Couldn’t save. Your text is safe on this device.",
-  "fin del día": "end of day",
-  "Libro cerrado · solo lectura. Toca para abrir.": "Closed book · read-only. Tap to open.",
-  "Toca para abrir": "Tap to open",
-  "‹ anterior": "‹ previous",
-  "siguiente ›": "next ›",
-  "‹ biblioteca": "‹ library",
-  "índice": "index",
-  "+ nueva página": "+ new page",
-  "ajustes del libro": "book settings",
-  "libro cerrado": "closed book",
-  "No se pudo guardar.": "Couldn’t save.",
-  "Índice": "Index",
-  "Aún no hay títulos. Añádelos desde «editar» en cada página.": "There are no titles yet. Add them with “edit” on each page.",
-  "Palabra, frase o título…": "Word, phrase or title…",
-  "Buscar en este libro": "Search this book",
-  "Buscando…": "Searching…",
-  "No se pudo buscar.": "Couldn’t search.",
-  "Sin resultados.": "No results.",
-  "Buscar": "Search",
-  "Cualquier nombre o seudónimo": "Any name or pen name",
-  "Portada": "Cover",
-  "Tinta": "Ink",
-  "Otro color de portada": "Another cover color",
-  "Otro color de tinta": "Another ink color",
-  "Guardar": "Save",
-  "Cancelar": "Cancel",
-  "Eliminar libro": "Delete book",
-  "Elige un año entre 1900 y 2200 (puede ser futuro).": "Choose a year between 1900 and 2200 (it can be in the future).",
-  "Última confirmación: se borrará todo el contenido de este libro.": "Final confirmation: all the content of this book will be deleted.",
-  "No se pudo eliminar.": "Couldn’t delete.",
-  "Nuevo libro": "New book",
-  "Ajustes del libro": "Book settings",
-  "Título": "Title",
-  "Autor": "Author",
-  "Año (pasado, actual o futuro)": "Year (past, current or future)",
-  "Color de portada": "Cover color",
-  "Papel": "Paper",
-  "Letra": "Font",
-  "Color de tinta": "Ink color",
-  "Quitar fotografía": "Remove photo",
-  "Listo": "Done",
-  "Finalizar el día": "Finish the day",
-  "Página nueva": "New page",
-  "Borrar página": "Delete page",
-  "Título (opcional)": "Title (optional)",
-  "Subtítulo (opcional)": "Subtitle (optional)",
-  "Escribe tu pensamiento…": "Write your thought…",
-  "La página está llena: el resto del texto pasará a una página nueva.": "The page is full: the rest of the text will go to a new page.",
-  "Página llena. Para seguir escribiendo, pasa a la página siguiente.": "Page full. To keep writing, move on to the next page.",
-  "Seguir en la página siguiente": "Continue on the next page",
-  "Conflicto: esta página cambió en otro dispositivo. Tu texto sigue guardado aquí; reabre el libro para ver la versión más reciente.": "Conflict: this page changed on another device. Your text is still saved here; reopen the book to see the latest version.",
-  "Error al guardar. Tu texto está a salvo en este dispositivo; se reintentará solo.": "Couldn’t save. Your text is safe on this device; it will retry on its own.",
-  "No se pudo guardar. Tu texto queda en este dispositivo. ¿Salir de todos modos?": "Couldn’t save. Your text stays on this device. Leave anyway?",
-  "No se pudo crear la página nueva. Inténtalo de nuevo.": "Couldn’t create the new page. Try again.",
-  "Máximo 6 fotografías por página.": "Maximum 6 photos per page.",
-  "Subiendo fotografía…": "Uploading photo…",
-  "No se pudo subir la fotografía.": "Couldn’t upload the photo.",
-  "¿Quitar esta fotografía de la página?": "Remove this photo from the page?",
-  "No se pudo crear la página.": "Couldn’t create the page.",
-  "¿Borrar esta página? No se puede deshacer.": "Delete this page? This can’t be undone.",
-  "No se pudo borrar.": "Couldn’t delete.",
-  "Al frente": "In front",
-  "Detrás del texto": "Behind the text",
-  "Delante del texto": "In front of the text",
-  "A otra página": "To another page",
-  "Aplicar fondo": "Apply background",
-  "Quitar fondo": "Remove background",
-  "Usar el del libro": "Use the book’s",
-  "Tamaño": "Size",
-  "Giro": "Rotation",
-  "No se pudo mover la fotografía.": "Couldn’t move the photo.",
-  "Fotografía movida a una página nueva de este día.": "Photo moved to a new page of this day.",
-  "Fotografías de la página": "Page photos",
-  "Añadir fotografía · toca una foto para elegirla; un dedo la mueve, dos cambian tamaño y giro": "Add photo · tap a photo to select it; one finger moves it, two change size and rotation",
-  "No se pudo guardar el fondo del libro.": "Couldn’t save the book background.",
-  "Subiendo fondo…": "Uploading background…",
-  "Fondo listo: elige dónde y pulsa «Aplicar fondo».": "Background ready: choose where and tap “Apply background”.",
-  "No se pudo subir el fondo.": "Couldn’t upload the background.",
-  "Esta página": "This page",
-  "Todo el libro": "The whole book",
-  "Igual que el libro": "Same as the book",
-  "Fondo aplicado.": "Background applied.",
-  "Fondo quitado.": "Background removed.",
-  "Fondo y papel": "Background and paper",
-  "Imagen de fondo": "Background image",
-  "Opacidad": "Opacity",
-  "Velo de contraste": "Contrast veil",
-  "Posición horizontal": "Horizontal position",
-  "Posición vertical": "Vertical position",
-  "Aplicar a": "Apply to",
-  "Papel de esta página": "Paper for this page",
-  "Mostrar la fecha en esta página": "Show the date on this page",
-  "Editar página": "Edit page",
-  "Nueva página": "New page",
-  "Fecha": "Date",
-  "Recuperado de este dispositivo. Guardando…": "Recovered from this device. Saving…",
-  "No se pudo leer esa imagen.": "Couldn’t read that image.",
-  "Falta conectar Supabase: abre este archivo y pega tu URL y tu clave en la línea CFG, al principio del script.": "Supabase isn’t connected: open this file and paste your URL and key into the CFG line at the top of the script.",
-  "El enlace caducó o ya se usó. Pide uno nuevo.": "The link expired or was already used. Request a new one.",
-  "No se pudo validar el enlace. Inténtalo de nuevo.": "Couldn’t validate the link. Try again.",
-  "más ⋯": "more ⋯",
-  "apariencia": "appearance",
-  "Apariencia": "Appearance",
-  "Del libro": "As the book",
-  "Claro": "Light",
-  "Noche": "Night",
-  "Tamaño de letra": "Letter size",
-  "Margen": "Margin",
-  "Volver al original": "Back to original",
-  "Estos cambios solo afectan a cómo ves tus libros en este dispositivo; el texto guardado no se modifica.": "These changes only affect how you see your books on this device; your saved text is not modified.",
-  "Aún no tienes libros. Crea el primero con «+ nuevo libro».": "You have no books yet. Create the first one with “+ new book”."
-};
-  var PAT = [
+    "¿Qué sonido te acompañó hoy?": "What sound stayed with you today?",
+    "¿Qué te gustaría volver a hacer mañana?": "What would you like to do again tomorrow?",
+    "¿Qué conversación se te quedó dando vueltas?": "Which conversation stayed on your mind?",
+    "¿Qué viste al mirar por la ventana?": "What did you see out the window?",
+    "¿Qué te hizo reír últimamente?": "What made you laugh recently?",
+    "¿Qué te habría gustado escuchar hoy?": "What would you have liked to hear today?",
+    "¿En qué momento se te pasó el tiempo volando?": "When did you lose track of time?",
+    "¿Qué te gustaría decirle a alguien que echas de menos?":
+      "What would you say to someone you miss?",
+    "¿Qué pequeño gesto te alegró el día?": "What small gesture brightened your day?",
+    "¿Cómo contarías este día en tres líneas?": "How would you describe today in three lines?",
+    "Un lugar para escribir a tu ritmo.": "A place to write at your own pace.",
+    "‹ Volver": "‹ Back",
+    "Opciones del libro": "Book options",
+    Preferencias: "Preferences",
+    "Para hoy": "For today",
+    "Escribir hoy": "Write today",
+    Guía: "Guide",
+    "Encontrar páginas": "Find pages",
+    "Lectura y ambiente": "Reading and ambience",
+    "Libro y privacidad": "Book and privacy",
+    "Más opciones": "More options",
+    "Bienvenido a Pensamientos": "Welcome to Pensamientos",
+    "Qué bueno verte de nuevo": "Good to see you again",
+    "Te acompaño en tu primera página. Puedes saltarte esta guía y volver a ella desde la biblioteca.":
+      "I’ll walk you through your first page. You can skip this guide and find it again in the library.",
+    "Te enseño dónde está cada cosa. Puedes omitir la guía y volver a abrirla cuando quieras.":
+      "Let me show you around. You can skip the guide and reopen it whenever you like.",
+    "Elige tu primer cuaderno": "Choose your first notebook",
+    "Vuelve a tu cuaderno": "Return to your notebook",
+    "Pulsa «Crear mi primer libro» y ponle un título. Si aún no sabes qué papel o tinta elegir, podrás cambiarlos después.":
+      "Choose “Create my first book” and give it a title. If you’re unsure about the paper or ink, you can change them later.",
+    "Toca una portada para abrir el libro. Con «Escribir hoy» te llevo a la página de hoy de tu último libro abierto.":
+      "Tap a cover to open a book. Choose “Write today” and I’ll take you to today’s page in your last open book.",
+    "Tus libros están cerrados. Puedes leerlos, reabrir uno desde «Opciones del libro» o empezar otro.":
+      "Your books are closed. You can read them, reopen one from “Book options” or start another.",
+    "Empieza con una frase": "Start with a sentence",
+    "Escribe sobre los renglones. Si te cuesta empezar, prueba la pregunta del día. Tus palabras se guardan mientras escribes.":
+      "Write on the lines. If you’re unsure where to begin, try today’s question. Your words are saved as you write.",
+    "El resto puede esperar": "The rest can wait",
+    "En «editar» puedes guardar una foto o tu voz. Cuando quieras releer algo, abre «más» y elige «Encontrar páginas».":
+      "Choose “edit” to add a photo or your voice. To revisit an entry, open “more” and choose “Find pages”.",
+    "La página ya no existe. Recuperar como nueva": "The page is gone. Recover as a new page",
+    "Conflicto. Revisa el historial local para elegir una versión.":
+      "Conflict. Review local history to choose a version.",
+    "Pulsa Guardar acceso para aplicar los cambios.": "Choose Save access to apply changes.",
 
-  [/^No se pudo completar(.*)$/, function (m) { return "Couldn’t complete" + m[1]; }],
-  [/^Reenviar en (\d+) s$/, function (m) { return "Resend in " + m[1] + " s"; }],
-  [/^No se pudo leer tu perfil \((.*)\)\.?$/, function (m) { return "Couldn’t read your profile (" + m[1] + ")."; }],
-  [/^No se pudo crear tu perfil \((.*)\)\.?$/, function (m) { return "Couldn’t create your profile (" + m[1] + ")."; }],
-  [/^No se pudieron cargar los libros \((.*)\)\. ¿Ejecutaste migration\.sql en Supabase\?$/, function (m) { return "Couldn’t load the books (" + m[1] + "). Did you run migration.sql in Supabase?"; }],
-  [/^No se pudieron cargar las páginas \((.*)\)\.?$/, function (m) { return "Couldn’t load the pages (" + m[1] + ")."; }],
-  [/^Abrir «(.*?)»( \(cerrado\))?$/, function (m) { return "Open “" + m[1] + "”" + (m[2] ? " (closed)" : ""); }],
-  [/^¿Cerrar «(.*)»\? Conservará todas sus páginas y fotografías, pero no podrás modificarlo hasta reabrirlo\.$/, function (m) { return "Close “" + m[1] + "”? It will keep all its pages and photos, but you won’t be able to change it until you reopen it."; }],
-  [/^Compartir «(.*)»$/, function (m) { return "Share “" + m[1] + "”"; }],
-  [/^Listo: se añadieron (\d+) libros? con (\d+) páginas?\.(?: Se omitieron (\d+) con datos no válidos\.)?$/, function (m) { return "Done: added " + m[1] + (m[1] === "1" ? " book" : " books") + " with " + m[2] + (m[2] === "1" ? " page" : " pages") + "." + (m[3] ? " Skipped " + m[3] + " with invalid data." : ""); }],
-  [/^Creando «(.*)»…$/, function (m) { return "Creating “" + m[1] + "”…"; }],
-  [/^Importando «(.*)»… (\d+) de (\d+) páginas$/, function (m) { return "Importing “" + m[1] + "”… " + m[2] + " of " + m[3] + " pages"; }],
-  [/^No se pudo crear el libro «(.*)»\.$/, function (m) { return "Couldn’t create the book “" + m[1] + "”."; }],
-  [/^«(.*)» se importó solo en parte\. Revisa tu conexión e inténtalo de nuevo \(se creará como un libro aparte\)\.$/, function (m) { return "“" + m[1] + "” was only partly imported. Check your connection and try again (it will be created as a separate book)."; }],
-  [/^Paso (\d+) de (\d+)$/, function (m) { return "Step " + m[1] + " of " + m[2]; }],
-  [/^Casi llena · quedan (\d+) renglón(es)?$/, function (m) { return "Almost full · " + m[1] + (m[1] === "1" ? " line" : " lines") + " left"; }],
-  [/^(\d+) renglones libres$/, function (m) { return m[1] + " lines left"; }],
-  [/^(\d+) resultados?$/, function (m) { return m[1] + (m[1] === "1" ? " result" : " results"); }],
-  [/^El (.*) ya está finalizado\. ¿Quieres reabrirlo\?$/, function (m) { return m[1] + " is already finished. Do you want to reopen it?"; }],
-  [/^¿Finalizar (.*)\? La siguiente página que crees será de otra fecha\. Podrás seguir consultando y editando este día\.$/, function (m) { return "Finish " + m[1] + "? The next page you create will have another date. You can keep reading and editing this day."; }],
-  [/^¿Eliminar «(.*)» con todas sus páginas\? No se puede deshacer\.$/, function (m) { return "Delete “" + m[1] + "” with all its pages? This can’t be undone."; }],
-  [/^¿Quitar el fondo de esta página\?$/, function () { return "Remove the background from this page?"; }],
-  [/^¿Quitar el fondo de todo el libro\?$/, function () { return "Remove the background from the whole book?"; }],
-  [/^continuar: «(.*)»$/, function (m) { return "continue: “" + m[1] + "”"; }],
-  [/^(.*) · (\d+) libros?$/, function (m) { return m[1] + " · " + m[2] + (m[2] === "1" ? " book" : " books"); }],
-];
+    "Se descartará el audio sin subir. ¿Continuar?": "The unuploaded audio will be lost. Continue?",
+    "Recuperar página nueva": "Recover new page",
+    "Usar borrador y editar": "Use draft and edit",
+    "Conservar servidor": "Keep server version",
+    "Ver contexto": "Show context",
+    "Nota privada para el autor": "Private note to the author",
+
+    Salir: "Exit",
+    Archivo: "Archive",
+    "La apariencia se guarda en este libro y se comparte con sus lectores.":
+      "The look is saved with this book and shared with its readers.",
+    "Acceso finalizado": "Access ended",
+    "¿Incluir índice en el PDF?": "Include a contents page in the PDF?",
+    "Guardar acceso": "Save access",
+    "Revisa las fechas.": "Check the dates.",
+    "Ver como invitado": "Preview as guest",
+    "Sin fechas se comparte todo el libro. Guarda antes de previsualizar.":
+      "Leave dates blank to share the entire book. Save before previewing.",
+    Desde: "From",
+    Hasta: "Through",
+    Caduca: "Expires",
+    "Permitir notas privadas": "Allow private notes",
+    "Sin conexión": "Offline",
+    "Libro cerrado · actualizar": "Book closed · refresh",
+    "Cambios disponibles · actualizar": "Changes available · refresh",
+    "Notas al margen": "Margin notes",
+    "No se pudo conectar.": "Couldn’t connect.",
+    "Sin notas.": "No notes yet.",
+    "Inicia sesión para dejar una nota privada.": "Sign in to leave a private note.",
+    "Enviar al autor": "Send to the author",
+    Ambiente: "Ambience",
+    Silencio: "Off",
+    "Lluvia suave": "Soft rain",
+    "Cafetería lejana": "Distant café",
+    Ventilador: "Fan",
+    Volumen: "Volume",
+    "Solo papel": "Paper only",
+    "No enviar": "Unsent",
+    Colecciones: "Collections",
+    Ideas: "Prompts",
+    "Historial local": "Local history",
+    "¿Qué detalle de hoy te gustaría guardar?": "What detail from today would you like to keep?",
+    "¿Qué necesitas dejar ir?": "What do you need to let go of?",
+    "¿Qué te hizo sentir en casa?": "What made you feel at home?",
+    "Escribe una frase para tu yo de mañana.": "Write a line for your future self tomorrow.",
+    otra: "another",
+    "Solo en este dispositivo.": "Only on this device.",
+    "Pasar al libro": "Add to book",
+    Descartar: "Discard",
+    "¿Descartar borrador?": "Discard draft?",
+    "Libros leídos": "Books read",
+    Lugares: "Places",
+    Citas: "Quotes",
+    Canciones: "Songs",
+    Partidas: "Games",
+    "Revisa los cambios pendientes.": "Review pending changes.",
+    Pendiente: "Pending",
+    Recuperado: "Recovered",
+
+    Cápsula: "Time capsule",
+    "Hoy hace un año": "One year ago today",
+    "Tal día como hoy": "On this day",
+    "#etiqueta": "#tag",
+    "Toda la biblioteca": "Entire library",
+    "#lectura #viaje": "#reading #travel",
+    "Máximo tres cintas.": "Up to three ribbons.",
+    "Cintas, etiquetas y cápsulas": "Ribbons, tags and time capsules",
+    "Fijar con cinta": "Mark with a ribbon",
+    Etiquetas: "Tags",
+    "Recordar en una fecha o cumpleaños": "Remember on a date or birthday",
+    "En un mes": "In a month",
+    "En un año": "In a year",
+    "Una palabra, ánimo o frase breve (opcional)": "One word, mood or short sentence (optional)",
+    Deshacer: "Undo",
+    Rehacer: "Redo",
+    Clásica: "Classic",
+    "Recorte limpio": "Clean cut",
+    "Esquina con cinta": "Taped corner",
+    "Sin marco": "Frameless",
+    "Número de página o vacío para una nueva": "Page number or leave blank for a new page",
+    Marco: "Frame",
+    "Pie de foto": "Caption",
+    "Bajar capa": "Move down",
+    "Subir capa": "Move up",
+    "Tamaño o formato no admitido. Fotos JPG, PNG, GIF, WebP o AVIF hasta 20 MB. Voz WAV hasta 12 MB.":
+      "Unsupported size or format. JPG, PNG, GIF, WebP or AVIF photos up to 20 MB. WAV audio up to 12 MB.",
+    "No se pudo subir. Revisa la conexión y los permisos de Storage.":
+      "Upload failed. Check your connection and Storage permissions.",
+    Reproducir: "Play",
+    "No se pudo reproducir la nota.": "Couldn’t play this note.",
+    Grabar: "Record",
+    Reintentar: "Retry",
+    "Quitar nota": "Remove note",
+    "¿Quitar la nota de esta página?": "Remove this note from the page?",
+    "Nota de voz · 90 s": "Voice note · 90 s",
+    "Contexto o transcripción": "Context or transcript",
+    "Subiendo…": "Uploading…",
+    "Micrófono no disponible. Usa HTTPS y un navegador compatible.":
+      "Microphone unavailable. Use HTTPS and a supported browser.",
+    "No se detectó voz o el audio no es compatible.": "No voice detected or unsupported audio.",
+    Detener: "Stop",
+    "Grabando…": "Recording…",
+    "Revisa el permiso del micrófono.": "Check your microphone permission.",
+    "Tu diario personal": "Your personal journal",
+    "Ver ejemplo": "View example",
+    "Volver al inicio": "Back to home",
+    "Libros a tu gusto": "Make it yours",
+    "Elige la portada, el papel y la letra de cada libro.":
+      "Choose a cover, paper and handwriting for each book.",
+    "Una página al día": "A page a day",
+    "Escribe a tu ritmo y vuelve a cualquier fecha.":
+      "Write at your own pace and revisit any date.",
+    "Recuerdos en fotos": "Photo memories",
+    "Añade fotos junto a tus palabras.": "Keep photos alongside your words.",
+    "Domingo, 12 de abril": "Sunday, April 12",
+    "Lunes, 13 de abril": "Monday, April 13",
+    "Al llegar al lago, papá dejó los remos en el fondo de la barca. Nos quedamos allí un buen rato, viendo cómo se deshacía la niebla.":
+      "When we reached the lake, Dad set the oars down in the boat. We stayed there for a while, watching the mist lift.",
+    "Esta mañana encontré una hoja de pino en el bolsillo de la chaqueta. La guardé entre las páginas de este libro.":
+      "This morning I found a pine needle in my jacket pocket. I tucked it between the pages of this book.",
+    "Página siguiente": "Next page",
+    "Página anterior": "Previous page",
+    Manuscrita: "Handwritten",
+    Bolígrafo: "Ballpoint",
+    Redondita: "Rounded",
+    Imprenta: "Print",
+    Rayado: "Ruled",
+    Cuadriculado: "Grid",
+    Punteado: "Dotted",
+    Liso: "Plain",
+    Hueso: "Bone",
+    Gris: "Grey",
+    "Ir al inicio": "Go to start",
+    "Correo o contraseña incorrectos. Si aún no tienes cuenta, toca “Crear cuenta”.":
+      "Wrong email or password. If you don’t have an account yet, tap “Create account”.",
+    "Falta confirmar tu correo.": "Your email still needs to be confirmed.",
+    "Ese correo ya tiene cuenta. Toca “Entrar”.":
+      "That email already has an account. Tap “Sign in”.",
+    "La contraseña es muy débil. Prueba con una más larga.":
+      "The password is too weak. Try a longer one.",
+    "Supabase solo envía correos a miembros de tu proyecto hasta que configures un servidor de correo propio (SMTP), o puedes desactivar “Confirm email”.":
+      "Supabase only sends emails to members of your project until you set up your own mail server (SMTP), or you can turn off “Confirm email”.",
+    "Se enviaron demasiados correos. Espera un rato e inténtalo de nuevo.":
+      "Too many emails were sent. Wait a while and try again.",
+    "Ese correo no parece válido.": "That email doesn’t look valid.",
+    "El registro está desactivado en tu proyecto de Supabase.":
+      "Sign-ups are turned off in your Supabase project.",
+    "No hay conexión con el servidor.": "No connection to the server.",
+    Entrar: "Sign in",
+    "Crear cuenta": "Create account",
+    "Correo electrónico": "Email",
+    Contraseña: "Password",
+    "Mínimo 8 caracteres": "At least 8 characters",
+    "¿Olvidaste tu contraseña?": "Forgot your password?",
+    "Entrar con un enlace al correo": "Sign in with an email link",
+    "Tu propio cuaderno, en cualquier dispositivo.": "Your own notebook, on any device.",
+    "Continuar con Google": "Continue with Google",
+    "Crear mi cuenta": "Create my account",
+    "Escribe un correo válido.": "Enter a valid email.",
+    "La contraseña necesita al menos 8 caracteres.": "The password needs at least 8 characters.",
+    "Un momento…": "One moment…",
+    "¡Listo! Entrando…": "Done! Signing in…",
+    "Enviando…": "Sending…",
+    "Recuperar contraseña": "Reset password",
+    "Escribe tu correo y te enviaremos un enlace para elegir una contraseña nueva.":
+      "Enter your email and we’ll send you a link to choose a new password.",
+    "Enviar enlace": "Send link",
+    "Volver a entrar": "Back to sign in",
+    "Contraseña cambiada. Entra con tu contraseña nueva.":
+      "Password changed. Sign in with your new password.",
+    "Confirma tu correo": "Confirm your email",
+    "Revisa tu correo": "Check your email",
+    "Te enviamos un enlace para elegir una contraseña nueva.":
+      "We sent you a link to choose a new password.",
+    "Te enviamos un enlace para entrar.": "We sent you a link to sign in.",
+    "Tu cuenta existe, pero falta confirmar el correo.":
+      "Your account exists, but the email still needs to be confirmed.",
+    "Te enviamos un mensaje para confirmar tu cuenta.":
+      "We sent you a message to confirm your account.",
+    "Reenviar correo": "Resend email",
+    "Usar otro correo": "Use a different email",
+    "Ábrelo desde este dispositivo. Si no aparece, mira en la carpeta de spam.":
+      "Open it on this device. If it doesn’t show up, check your spam folder.",
+    "Enviado de nuevo.": "Sent again.",
+    "Nueva contraseña (mínimo 8)": "New password (at least 8)",
+    "Guardar contraseña": "Save password",
+    "Nueva contraseña": "New password",
+    "Elige una contraseña nueva para tu cuenta.": "Choose a new password for your account.",
+    "Usa al menos 8 caracteres.": "Use at least 8 characters.",
+    "Guardando…": "Saving…",
+    mostrar: "show",
+    ocultar: "hide",
+    "Un lugar tranquilo para escribir lo que piensas y guardar lo que no quieres olvidar.":
+      "A quiet place to write what you think and keep what you don’t want to forget.",
+    "Cargando…": "Loading…",
+    "Este libro no existe o ya no está compartido.":
+      "This book doesn’t exist or is no longer shared.",
+    "No se pudo conectar. Revisa tu URL y tu clave de Supabase.":
+      "Couldn’t connect. Check your Supabase URL and key.",
+    "Este diario no existe o es privado.": "This diary doesn’t exist or is private.",
+    "Mi biblioteca": "My library",
+    Biblioteca: "Library",
+    "+ nuevo libro": "+ new book",
+    "sonido: sí": "sound: on",
+    "sonido: no": "sound: off",
+    "descargar todo": "download all",
+    "importar copia": "import backup",
+    "ir a mi diario": "go to my diary",
+    "crear mi propio diario": "create my own diary",
+    "No se pudo descargar.": "Couldn’t download.",
+    "No se pudo completar.": "Couldn’t complete.",
+    Cerrar: "Close",
+    editar: "edit",
+    compartir: "share",
+    cerrar: "close",
+    reabrir: "reopen",
+    cerrado: "closed",
+    salir: "sign out",
+    pdf: "pdf",
+    buscar: "search",
+    "Archivo de copia de seguridad": "Backup file",
+    "Importar copia": "Import backup",
+    "Elige el archivo «mis-libros.json» que descargaste con «descargar todo». Sus libros se añadirán como libros nuevos; no se borra ni se cambia nada de lo que ya tienes.":
+      "Choose the “mis-libros.json” file you downloaded with “download all”. Its books will be added as new books; nothing you already have is deleted or changed.",
+    "El archivo es demasiado grande (máximo 25 MB).": "The file is too large (25 MB maximum).",
+    "Ese archivo no es una copia válida.": "That file is not a valid backup.",
+    "Ese archivo no parece una copia de Pensamientos.":
+      "That file doesn’t look like a Pensamientos backup.",
+    "La copia es demasiado grande para importarla de una vez.":
+      "The backup is too large to import at once.",
+    "No se pudo importar el archivo.": "Couldn’t import the file.",
+    "Sin título": "Untitled",
+    "preparando…": "preparing…",
+    "No se pudo crear el PDF.": "Couldn’t create the PDF.",
+    Escribir: "Writing",
+    Anterior: "Previous",
+    Siguiente: "Next",
+    "Omitir tutorial": "Skip tutorial",
+    "Crear mi primer libro": "Create my first book",
+    "Tutorial de bienvenida": "Welcome tutorial",
+    "Compartir enlace": "Share link",
+    "Cualquier persona con el enlace puede leer este libro, sin cuenta":
+      "Anyone with the link can read this book, no account needed",
+    "No se pudo cambiar. ¿Ejecutaste migration_3.sql?":
+      "Couldn’t change it. Did you run migration_3.sql?",
+    "Compartido: solo pueden leerlo, nadie puede editarlo.":
+      "Shared: they can only read it; nobody can edit it.",
+    "Este libro volvió a ser privado.": "This book is private again.",
+    "Enlace copiado.": "Link copied.",
+    "Sin guardar…": "Unsaved…",
+    Guardado: "Saved",
+    "Conflicto: esta página cambió en otro dispositivo. Recarga para ver la última versión.":
+      "Conflict: this page changed on another device. Reload to see the latest version.",
+    "Error al guardar. Tu texto está a salvo en este dispositivo.":
+      "Couldn’t save. Your text is safe on this device.",
+    "fin del día": "end of day",
+    "Libro cerrado · solo lectura. Toca para abrir.": "Closed book · read-only. Tap to open.",
+    "Toca para abrir": "Tap to open",
+    "‹ anterior": "‹ previous",
+    "siguiente ›": "next ›",
+    "‹ biblioteca": "‹ library",
+    índice: "index",
+    "+ nueva página": "+ new page",
+    "ajustes del libro": "book settings",
+    "libro cerrado": "closed book",
+    "No se pudo guardar.": "Couldn’t save.",
+    Índice: "Index",
+    "Aún no hay títulos. Añádelos desde «editar» en cada página.":
+      "There are no titles yet. Add them with “edit” on each page.",
+    "Palabra, frase o título…": "Word, phrase or title…",
+    "Buscar en este libro": "Search this book",
+    "Buscando…": "Searching…",
+    "No se pudo buscar.": "Couldn’t search.",
+    "Sin resultados.": "No results.",
+    Buscar: "Search",
+    "Cualquier nombre o seudónimo": "Any name or pen name",
+    Portada: "Cover",
+    Tinta: "Ink",
+    "Otro color de portada": "Another cover color",
+    "Otro color de tinta": "Another ink color",
+    Guardar: "Save",
+    Cancelar: "Cancel",
+    "Eliminar libro": "Delete book",
+    "Elige un año entre 1900 y 2200 (puede ser futuro).":
+      "Choose a year between 1900 and 2200 (it can be in the future).",
+    "Última confirmación: se borrará todo el contenido de este libro.":
+      "Final confirmation: all the content of this book will be deleted.",
+    "No se pudo eliminar.": "Couldn’t delete.",
+    "Nuevo libro": "New book",
+    "Ajustes del libro": "Book settings",
+    Título: "Title",
+    Autor: "Author",
+    "Año (pasado, actual o futuro)": "Year (past, current or future)",
+    "Color de portada": "Cover color",
+    Papel: "Paper",
+    Letra: "Font",
+    "Color de tinta": "Ink color",
+    "Quitar fotografía": "Remove photo",
+    Listo: "Done",
+    "Finalizar el día": "Finish the day",
+    "Página nueva": "New page",
+    "Borrar página": "Delete page",
+    "Título (opcional)": "Title (optional)",
+    "Subtítulo (opcional)": "Subtitle (optional)",
+    "Escribe tu pensamiento…": "Write your thought…",
+    "La página está llena: el resto del texto pasará a una página nueva.":
+      "The page is full: the rest of the text will go to a new page.",
+    "Página llena. Para seguir escribiendo, pasa a la página siguiente.":
+      "Page full. To keep writing, move on to the next page.",
+    "Seguir en la página siguiente": "Continue on the next page",
+    "Conflicto: esta página cambió en otro dispositivo. Tu texto sigue guardado aquí; reabre el libro para ver la versión más reciente.":
+      "Conflict: this page changed on another device. Your text is still saved here; reopen the book to see the latest version.",
+    "Error al guardar. Tu texto está a salvo en este dispositivo; se reintentará solo.":
+      "Couldn’t save. Your text is safe on this device; it will retry on its own.",
+    "No se pudo guardar. Tu texto queda en este dispositivo. ¿Salir de todos modos?":
+      "Couldn’t save. Your text stays on this device. Leave anyway?",
+    "No se pudo crear la página nueva. Inténtalo de nuevo.":
+      "Couldn’t create the new page. Try again.",
+    "Máximo 6 fotografías por página.": "Maximum 6 photos per page.",
+    "Subiendo fotografía…": "Uploading photo…",
+    "No se pudo subir la fotografía.": "Couldn’t upload the photo.",
+    "¿Quitar esta fotografía de la página?": "Remove this photo from the page?",
+    "No se pudo crear la página.": "Couldn’t create the page.",
+    "¿Borrar esta página? No se puede deshacer.": "Delete this page? This can’t be undone.",
+    "No se pudo borrar.": "Couldn’t delete.",
+    "Al frente": "In front",
+    "Detrás del texto": "Behind the text",
+    "Delante del texto": "In front of the text",
+    "A otra página": "To another page",
+    "Aplicar fondo": "Apply background",
+    "Quitar fondo": "Remove background",
+    "Usar el del libro": "Use the book’s",
+    Tamaño: "Size",
+    Giro: "Rotation",
+    "No se pudo mover la fotografía.": "Couldn’t move the photo.",
+    "Fotografía movida a una página nueva de este día.": "Photo moved to a new page of this day.",
+    "Fotografías de la página": "Page photos",
+    "Añadir fotografía · toca una foto para elegirla; un dedo la mueve, dos cambian tamaño y giro":
+      "Add photo · tap a photo to select it; one finger moves it, two change size and rotation",
+    "No se pudo guardar el fondo del libro.": "Couldn’t save the book background.",
+    "Subiendo fondo…": "Uploading background…",
+    "Fondo listo: elige dónde y pulsa «Aplicar fondo».":
+      "Background ready: choose where and tap “Apply background”.",
+    "No se pudo subir el fondo.": "Couldn’t upload the background.",
+    "Esta página": "This page",
+    "Todo el libro": "The whole book",
+    "Igual que el libro": "Same as the book",
+    "Fondo aplicado.": "Background applied.",
+    "Fondo quitado.": "Background removed.",
+    "Fondo y papel": "Background and paper",
+    "Imagen de fondo": "Background image",
+    Opacidad: "Opacity",
+    "Velo de contraste": "Contrast veil",
+    "Posición horizontal": "Horizontal position",
+    "Posición vertical": "Vertical position",
+    "Aplicar a": "Apply to",
+    "Papel de esta página": "Paper for this page",
+    "Mostrar la fecha en esta página": "Show the date on this page",
+    "Editar página": "Edit page",
+    "Nueva página": "New page",
+    Fecha: "Date",
+    "Recuperado de este dispositivo. Guardando…": "Recovered from this device. Saving…",
+    "No se pudo leer esa imagen.": "Couldn’t read that image.",
+    "Falta conectar Supabase: abre este archivo y pega tu URL y tu clave en la línea CFG, al principio del script.":
+      "Supabase isn’t connected: open this file and paste your URL and key into the CFG line at the top of the script.",
+    "El enlace caducó o ya se usó. Pide uno nuevo.":
+      "The link expired or was already used. Request a new one.",
+    "No se pudo validar el enlace. Inténtalo de nuevo.": "Couldn’t validate the link. Try again.",
+    "más ⋯": "more ⋯",
+    apariencia: "appearance",
+    Apariencia: "Appearance",
+    "Del libro": "As the book",
+    Claro: "Light",
+    Noche: "Night",
+    "Tamaño de letra": "Letter size",
+    Margen: "Margin",
+    "Volver al original": "Back to original",
+    "Estos cambios solo afectan a cómo ves tus libros en este dispositivo; el texto guardado no se modifica.":
+      "These changes only affect how you see your books on this device; your saved text is not modified.",
+    "Aún no tienes libros. Crea el primero con «+ nuevo libro».":
+      "You have no books yet. Create the first one with “+ new book”.",
+  };
+  var PAT = [
+    [/^Días activos · (\d+)$/, (m) => "Active days · " + m[1]],
+    [/^Pendientes · (\d+)$/, (m) => "Pending · " + m[1]],
+    [
+      /^No se pudo completar(.*)$/,
+      function (m) {
+        return "Couldn’t complete" + m[1];
+      },
+    ],
+    [
+      /^Reenviar en (\d+) s$/,
+      function (m) {
+        return "Resend in " + m[1] + " s";
+      },
+    ],
+    [
+      /^No se pudo leer tu perfil \((.*)\)\.?$/,
+      function (m) {
+        return "Couldn’t read your profile (" + m[1] + ").";
+      },
+    ],
+    [
+      /^No se pudo crear tu perfil \((.*)\)\.?$/,
+      function (m) {
+        return "Couldn’t create your profile (" + m[1] + ").";
+      },
+    ],
+    [
+      /^No se pudieron cargar los libros \((.*)\)\. ¿Ejecutaste migration\.sql en Supabase\?$/,
+      function (m) {
+        return "Couldn’t load the books (" + m[1] + "). Did you run migration.sql in Supabase?";
+      },
+    ],
+    [
+      /^No se pudieron cargar las páginas \((.*)\)\.?$/,
+      function (m) {
+        return "Couldn’t load the pages (" + m[1] + ").";
+      },
+    ],
+    [
+      /^Abrir «(.*?)»( \(cerrado\))?$/,
+      function (m) {
+        return "Open “" + m[1] + "”" + (m[2] ? " (closed)" : "");
+      },
+    ],
+    [
+      /^¿Cerrar «(.*)»\? Conservará todas sus páginas y fotografías, pero no podrás modificarlo hasta reabrirlo\.$/,
+      function (m) {
+        return (
+          "Close “" +
+          m[1] +
+          "”? It will keep all its pages and photos, but you won’t be able to change it until you reopen it."
+        );
+      },
+    ],
+    [
+      /^Compartir «(.*)»$/,
+      function (m) {
+        return "Share “" + m[1] + "”";
+      },
+    ],
+    [
+      /^Listo: se añadieron (\d+) libros? con (\d+) páginas?\.(?: Se omitieron (\d+) con datos no válidos\.)?$/,
+      function (m) {
+        return (
+          "Done: added " +
+          m[1] +
+          (m[1] === "1" ? " book" : " books") +
+          " with " +
+          m[2] +
+          (m[2] === "1" ? " page" : " pages") +
+          "." +
+          (m[3] ? " Skipped " + m[3] + " with invalid data." : "")
+        );
+      },
+    ],
+    [
+      /^Creando «(.*)»…$/,
+      function (m) {
+        return "Creating “" + m[1] + "”…";
+      },
+    ],
+    [
+      /^Importando «(.*)»… (\d+) de (\d+) páginas$/,
+      function (m) {
+        return "Importing “" + m[1] + "”… " + m[2] + " of " + m[3] + " pages";
+      },
+    ],
+    [
+      /^No se pudo crear el libro «(.*)»\.$/,
+      function (m) {
+        return "Couldn’t create the book “" + m[1] + "”.";
+      },
+    ],
+    [
+      /^«(.*)» se importó solo en parte\. Revisa tu conexión e inténtalo de nuevo \(se creará como un libro aparte\)\.$/,
+      function (m) {
+        return (
+          "“" +
+          m[1] +
+          "” was only partly imported. Check your connection and try again (it will be created as a separate book)."
+        );
+      },
+    ],
+    [
+      /^Paso (\d+) de (\d+)$/,
+      function (m) {
+        return "Step " + m[1] + " of " + m[2];
+      },
+    ],
+    [
+      /^Casi llena · quedan (\d+) renglón(es)?$/,
+      function (m) {
+        return "Almost full · " + m[1] + (m[1] === "1" ? " line" : " lines") + " left";
+      },
+    ],
+    [
+      /^(\d+) renglones libres$/,
+      function (m) {
+        return m[1] + " lines left";
+      },
+    ],
+    [
+      /^(\d+) resultados?$/,
+      function (m) {
+        return m[1] + (m[1] === "1" ? " result" : " results");
+      },
+    ],
+    [
+      /^El (.*) ya está finalizado\. ¿Quieres reabrirlo\?$/,
+      function (m) {
+        return m[1] + " is already finished. Do you want to reopen it?";
+      },
+    ],
+    [
+      /^¿Finalizar (.*)\? La siguiente página que crees será de otra fecha\. Podrás seguir consultando y editando este día\.$/,
+      function (m) {
+        return (
+          "Finish " +
+          m[1] +
+          "? The next page you create will have another date. You can keep reading and editing this day."
+        );
+      },
+    ],
+    [
+      /^¿Eliminar «(.*)» con todas sus páginas\? No se puede deshacer\.$/,
+      function (m) {
+        return "Delete “" + m[1] + "” with all its pages? This can’t be undone.";
+      },
+    ],
+    [
+      /^¿Quitar el fondo de esta página\?$/,
+      function () {
+        return "Remove the background from this page?";
+      },
+    ],
+    [
+      /^¿Quitar el fondo de todo el libro\?$/,
+      function () {
+        return "Remove the background from the whole book?";
+      },
+    ],
+    [
+      /^continuar: «(.*)»$/,
+      function (m) {
+        return "continue: “" + m[1] + "”";
+      },
+    ],
+    [
+      /^(.*) · (\d+) libros?$/,
+      function (m) {
+        return m[1] + " · " + m[2] + (m[2] === "1" ? " book" : " books");
+      },
+    ],
+  ];
   // Traduce un texto si el idioma es inglés (conserva los espacios de los extremos).
-  function tr(s) {
-    if (LANG !== "en" || typeof s !== "string") return s;
+  function tr(s, language = LANG) {
+    if (language !== "en" || typeof s !== "string") return s;
     var k = s.trim(),
       v = k ? EN[k] : undefined;
     if (v === undefined && k)
@@ -308,7 +646,11 @@
           break;
         }
       }
-    return v === undefined ? s : s.replace(k, function () { return v; });
+    return v === undefined
+      ? s
+      : s.replace(k, function () {
+          return v;
+        });
   }
   // Los avisos del navegador también se traducen.
   var alert = function (m) {
@@ -319,9 +661,15 @@
     return window.confirm(tr(String(m)));
   };
   // Zonas con texto del usuario (páginas, portadas, títulos, índice): no se traducen.
-  var NOTR = ".tx,.idx,.bt,.ba,.by,.ct,.ca,.cy,textarea,script,style",
+  var NOTR = ".raw,.tx,.idx,.bt,.ba,.by,.ct,.ca,.cy,textarea,script,style",
     ATTRS = ["placeholder", "title", "aria-label"],
-    OPTS = { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS },
+    OPTS = {
+      childList: true,
+      subtree: true,
+      characterData: true,
+      attributes: true,
+      attributeFilter: ATTRS,
+    },
     orig = new WeakMap(),
     oattr = new WeakMap();
   // Traduce (o devuelve al español) un nodo de texto, recordando el texto original.
@@ -329,7 +677,7 @@
     var p = n.parentElement;
     if (!p || p.closest(NOTR)) return;
     var o = orig.get(n);
-    if (o === undefined || (n.data !== o && n.data !== tr(o))) {
+    if (o === undefined || (n.data !== o && n.data !== tr(o, "en"))) {
       o = n.data;
       orig.set(n, o);
     }
@@ -344,7 +692,7 @@
       var st = oattr.get(e);
       if (!st) oattr.set(e, (st = {}));
       var o = st[a];
-      if (o === undefined || (v !== o && v !== tr(o))) o = st[a] = v;
+      if (o === undefined || (v !== o && v !== tr(o, "en"))) o = st[a] = v;
       var nv = tr(o);
       if (nv !== v) e.setAttribute(a, nv);
     });
@@ -354,7 +702,8 @@
     if (n.nodeType === 3) return trText(n);
     if (n.nodeType !== 1) return;
     trAttrs(n);
-    var w = document.createTreeWalker(n, 5), x;
+    var w = document.createTreeWalker(n, 5),
+      x;
     while ((x = w.nextNode())) x.nodeType === 3 ? trText(x) : trAttrs(x);
   }
   var obs = new MutationObserver(function (recs) {
@@ -368,6 +717,7 @@
   var lg = el("button", "lang");
   lg.type = "button";
   function paintLang() {
+    document.getElementById("leaveQuiet").textContent = tr("Salir");
     lg.replaceChildren(
       el("span", LANG === "es" ? "on" : null, "ES"),
       document.createTextNode(" · "),
@@ -375,6 +725,8 @@
     );
     lg.setAttribute("aria-label", LANG === "es" ? "Cambiar idioma" : "Change language");
     document.documentElement.lang = LANG;
+    document.title =
+      LANG === "es" ? "Pensamientos · Diario personal" : "Pensamientos · Personal journal";
   }
   // Cambia de idioma, lo guarda en el dispositivo y vuelve a dibujar la pantalla actual (fechas incluidas).
   function setLang(l) {
@@ -384,6 +736,7 @@
     else obs.disconnect();
     walk(root);
     paintLang();
+    if (document.querySelector(".ov,dialog[open]")) return;
     if (FW && FW.isConnected) remount();
     else if (document.querySelector(".lib")) library();
   }
@@ -451,6 +804,7 @@
   // Crea un botón (type=button) con clase, texto y la función que se ejecuta al pulsarlo.
   function btn(c, x, f) {
     var b = el("button", c, x);
+    if (c === "voiceNote") b.setAttribute("aria-label", "Ver contexto");
     b.type = "button";
     if (f) b.onclick = f;
     return b;
@@ -458,10 +812,7 @@
   // Comprueba que una dirección sea segura: solo se aceptan fotos guardadas en tu propio
   // almacenamiento de Supabase (así nadie puede enlazar imágenes de otros servidores).
   function ok(u) {
-    return (
-      typeof u === "string" &&
-      u.indexOf(CFG.url + "/storage/v1/object/public/diary/") === 0
-    );
+    return typeof u === "string" && u.indexOf(CFG.url + "/storage/v1/object/public/diary/") === 0;
   }
   // Convierte «AAAA-MM-DD» en un texto como «Martes, 15 de diciembre».
   function fmt(d) {
@@ -504,14 +855,11 @@
   function measure() {
     var p = el("div", "tx"),
       s = document.createElement("span");
-    p.style.cssText =
-      "position:absolute;visibility:hidden;left:0;top:0;width:200px";
+    p.style.cssText = "position:absolute;visibility:hidden;left:0;top:0;width:200px";
     s.style.cssText = "display:inline-block;width:0;height:0";
     p.append("Hg", s);
     root.appendChild(p);
-    var bl = Math.round(
-      s.getBoundingClientRect().bottom - p.getBoundingClientRect().top,
-    );
+    var bl = Math.round(s.getBoundingClientRect().bottom - p.getBoundingClientRect().top);
     p.remove();
     root.style.setProperty("--bl", bl + "px");
   }
@@ -521,9 +869,7 @@
     var f = FONTS[p.font] ? p.font : "Caveat";
     root.style.setProperty(
       "--hf",
-      f === "Newsreader"
-        ? '"Newsreader",Georgia,serif'
-        : '"' + f + '","Segoe Script",cursive',
+      f === "Newsreader" ? '"Newsreader",Georgia,serif' : '"' + f + '","Segoe Script",cursive',
     );
     applyLook(f);
     root.style.setProperty("--pen", p.ink);
@@ -533,8 +879,7 @@
       document.fonts.load(FONTS[f] + 'px "' + f + '"').then(function () {
         measure();
       });
-    if (document.fonts && document.fonts.ready)
-      document.fonts.ready.then(measure);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
     setTimeout(measure, 700);
   }
 
@@ -567,10 +912,7 @@
       return "Ese correo ya tiene cuenta. Toca “Entrar”.";
     if (c === "weak_password" || m.indexOf("password should") > -1)
       return "La contraseña es muy débil. Prueba con una más larga.";
-    if (
-      c === "email_address_not_authorized" ||
-      m.indexOf("not authorized") > -1
-    )
+    if (c === "email_address_not_authorized" || m.indexOf("not authorized") > -1)
       return "Supabase solo envía correos a miembros de tu proyecto hasta que configures un servidor de correo propio (SMTP), o puedes desactivar “Confirm email”.";
     if (
       c === "over_email_send_rate_limit" ||
@@ -578,26 +920,20 @@
       m.indexOf("rate limit") > -1
     )
       return "Se enviaron demasiados correos. Espera un rato e inténtalo de nuevo.";
-    if (
-      c === "email_address_invalid" ||
-      (m.indexOf("invalid") > -1 && m.indexOf("email") > -1)
-    )
+    if (c === "email_address_invalid" || (m.indexOf("invalid") > -1 && m.indexOf("email") > -1))
       return "Ese correo no parece válido.";
     if (c === "signup_disabled" || m.indexOf("signups not allowed") > -1)
       return "El registro está desactivado en tu proyecto de Supabase.";
     if (m.indexOf("fetch") > -1 || m.indexOf("network") > -1)
       return "No hay conexión con el servidor.";
-    return (
-      "No se pudo completar" +
-      (er && er.message ? " (" + er.message + ")" : "") +
-      "."
-    );
+    return "No se pudo completar" + (er && er.message ? " (" + er.message + ")" : "") + ".";
   }
   // Crea un campo de texto: tipo, texto de ayuda (placeholder) y tipo de autocompletado.
   function field(type, ph, ac) {
     var x = el("input");
     x.type = type;
     x.placeholder = ph;
+    x.setAttribute("aria-label", ph);
     x.autocomplete = ac;
     return x;
   }
@@ -624,8 +960,7 @@
         email: e,
         options: { emailRedirectTo: base() },
       });
-    if (kind === "reset")
-      return sb.auth.resetPasswordForEmail(e, { redirectTo: base() });
+    if (kind === "reset") return sb.auth.resetPasswordForEmail(e, { redirectTo: base() });
     return sb.auth.signInWithOtp({
       email: e,
       options: { emailRedirectTo: base() },
@@ -641,12 +976,15 @@
       bi = btn(null, "Entrar"),
       bc = btn(null, "Crear cuenta"),
       em = field("email", "Correo electrónico", "email"),
-      pf = pwField("Contraseña (mínimo 8 caracteres)", "current-password"),
+      pf = pwField("Contraseña", "current-password"),
+      hint = el("small", "note", "Mínimo 8 caracteres"),
       go = btn("go"),
       fg = btn("lnk", "¿Olvidaste tu contraseña?"),
       lk = btn("lnk", "Entrar con un enlace al correo"),
       ms = el("p", "msg"),
       more = el("div", "more");
+    hint.id = "password-hint";
+    pf.x.setAttribute("aria-describedby", hint.id);
     em.inputMode = "email";
     em.autocapitalize = "off";
     seg.append(bi, bc);
@@ -657,6 +995,7 @@
       seg,
       em,
       pf.w,
+      hint,
       go,
     );
     if (CFG.google)
@@ -668,13 +1007,20 @@
           });
         }),
       );
-    c.append(more, ms);
+    ms.setAttribute("role", "status");
+    c.append(more, ms, btn("lnk", "Volver al inicio", renderLanding));
+    [em, pf.x].forEach(function (input) {
+      input.onkeydown = function (event) {
+        if (event.key === "Enter" && !event.isComposing) go.click();
+      };
+    });
     root.appendChild(c);
     // Actualiza textos y estados de la pantalla según si se está entrando o registrando.
     function draw() {
       bi.setAttribute("aria-pressed", !reg);
       bc.setAttribute("aria-pressed", reg);
       go.textContent = reg ? "Crear mi cuenta" : "Entrar";
+      hint.hidden = !reg;
       fg.hidden = reg;
       pf.x.autocomplete = reg ? "new-password" : "current-password";
       ms.textContent = "";
@@ -718,11 +1064,7 @@
           });
           if (r.error) ms.textContent = authErr(r.error);
           else if (r.data.session) ms.textContent = "¡Listo! Entrando…";
-          else if (
-            r.data.user &&
-            r.data.user.identities &&
-            r.data.user.identities.length === 0
-          )
+          else if (r.data.user && r.data.user.identities && r.data.user.identities.length === 0)
             ms.textContent = "Ese correo ya tiene cuenta. Toca “Entrar”.";
           else renderSent(e, "signup");
         } else {
@@ -827,11 +1169,7 @@
       el("h1", null, ti),
       el("p", "sub", tx),
       el("p", "note", e),
-      el(
-        "p",
-        "note",
-        "Ábrelo desde este dispositivo. Si no aparece, mira en la carpeta de spam.",
-      ),
+      el("p", "note", "Ábrelo desde este dispositivo. Si no aparece, mira en la carpeta de spam."),
       again,
       back,
       ms,
@@ -976,7 +1314,18 @@
     lastSnd = {},
     VOL = 1; // volumen del sonido que se está generando (ver LEVEL)
   // Ajuste de volumen de cada sonido, para que todos suenen a un nivel parecido y cómodo.
-  var LEVEL = { page: 9, pageback: 9, open: 10, close: 14, new: 11, photo: 30, crumple: 4, ok: 3, err: 2.5, tap: 25 };
+  var LEVEL = {
+    page: 9,
+    pageback: 9,
+    open: 10,
+    close: 14,
+    new: 11,
+    photo: 30,
+    crumple: 4,
+    ok: 3,
+    err: 2.5,
+    tap: 25,
+  };
   // Prepara el audio (una sola vez) y lo reactiva si el navegador lo dejó en pausa.
   function audio() {
     if (!AC) {
@@ -1003,7 +1352,13 @@
       b = AC.createBuffer(1, n, AC.sampleRate),
       a = b.getChannelData(0),
       last = 0,
-      b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0,
+      b0 = 0,
+      b1 = 0,
+      b2 = 0,
+      b3 = 0,
+      b4 = 0,
+      b5 = 0,
+      b6 = 0,
       w;
     for (var j = 0; j < n; j++) {
       w = Math.random() * 2 - 1;
@@ -1028,7 +1383,7 @@
   //  t: inicio (s) · d: duración (s) · v: volumen · a: ataque (s) · pan: -1 (izq.) a 1 (der.)
   function burst(o) {
     var t0 = AC.currentTime + (o.t || 0),
-      d = o.d,
+      d = o.d * (0.93 + Math.random() * 0.14),
       src = AC.createBufferSource(),
       f = AC.createBiquadFilter(),
       g = AC.createGain(),
@@ -1036,7 +1391,8 @@
     src.buffer = noiseBuf(o.kind || "white");
     f.type = o.type || "bandpass";
     f.Q.value = o.q || 0.8;
-    f.frequency.setValueAtTime(o.f0, t0);
+    src.playbackRate.value = 0.94 + Math.random() * 0.12;
+    f.frequency.setValueAtTime(o.f0 * (0.92 + Math.random() * 0.16), t0);
     if (o.f1) f.frequency.exponentialRampToValueAtTime(o.f1, t0 + d);
     g.gain.setValueAtTime(0.0001, t0);
     g.gain.linearRampToValueAtTime(o.v * VOL, t0 + at);
@@ -1075,7 +1431,8 @@
         kind: "white",
         type: "bandpass",
         f0: lo + Math.random() * (hi - lo),
-        q: 1.2,
+        q: 0.8 + Math.random(),
+        pan: (Math.random() - 0.5) * 0.45,
         t: t + Math.random() * d,
         d: 0.004 + Math.random() * 0.012,
         v: v * 0.7 * (0.4 + Math.random() * 0.6), // crujidos discretos: que den textura sin molestar
@@ -1083,6 +1440,20 @@
       });
   }
   var SOUNDS = {
+    paste() {
+      burst({ kind: "pink", d: 0.14, f0: 2700, f1: 570, v: 0.025 });
+    },
+    erase() {
+      burst({ d: 0.064, f0: 800, f1: 2200, v: 0.007 });
+    },
+    sealed() {
+      SOUNDS.open();
+      burst({ kind: "brown", d: 0.42, f0: 150, f1: 380, v: 0.08 });
+    },
+    resolved() {
+      SOUNDS.ok();
+      crackle(0.04, 0.12, 6, 0.009, 500, 2100);
+    },
     // Pasar una hoja: roce con barrido de frecuencia, crujidos y el apoyo final sobre la otra página.
     // dir = 1 (hacia delante, de grave a agudo) o -1 (hacia atrás, de agudo a grave).
     page: function (dir) {
@@ -1090,35 +1461,131 @@
         d = 0.3 * r,
         up = dir >= 0,
         pan = (up ? 1 : -1) * 0.15;
-      burst({ kind: "pink", type: "bandpass", f0: up ? 1300 : 4200, f1: up ? 4200 : 1300, q: 0.7, d: d, v: 0.11, a: 0.05 * r, pan: pan });
-      burst({ kind: "white", type: "highpass", f0: 5200, q: 0.5, d: d * 0.8, v: 0.025, a: 0.04, pan: pan });
+      burst({
+        kind: "pink",
+        type: "bandpass",
+        f0: up ? 1300 : 4200,
+        f1: up ? 4200 : 1300,
+        q: 0.7,
+        d: d,
+        v: 0.11,
+        a: 0.05 * r,
+        pan: pan,
+      });
+      burst({
+        kind: "white",
+        type: "highpass",
+        f0: 5200,
+        q: 0.5,
+        d: d * 0.8,
+        v: 0.025,
+        a: 0.04,
+        pan: pan,
+      });
       crackle(0.02, d * 0.7, 7 + ((Math.random() * 5) | 0), 0.05, 2500, 7500);
-      burst({ kind: "brown", type: "lowpass", f0: 200, q: 0.7, t: d * 0.78, d: 0.09, v: 0.1, a: 0.004, pan: pan });
-      burst({ kind: "white", type: "bandpass", f0: 1100, q: 1.5, t: d * 0.8, d: 0.03, v: 0.03, a: 0.002, pan: pan });
+      burst({
+        kind: "brown",
+        type: "lowpass",
+        f0: 200,
+        q: 0.7,
+        t: d * 0.78,
+        d: 0.09,
+        v: 0.1,
+        a: 0.004,
+        pan: pan,
+      });
+      burst({
+        kind: "white",
+        type: "bandpass",
+        f0: 1100,
+        q: 1.5,
+        t: d * 0.8,
+        d: 0.03,
+        v: 0.03,
+        a: 0.002,
+        pan: pan,
+      });
     },
     // Abrir el libro: golpe sordo de la tapa, crujido del lomo y hojas que se abren.
     open: function () {
       burst({ kind: "brown", type: "lowpass", f0: 160, q: 0.7, d: 0.2, v: 0.16, a: 0.006 });
-      burst({ kind: "brown", type: "bandpass", f0: 200, f1: 330, q: 3, t: 0.02, d: 0.45, v: 0.04, a: 0.1 });
-      burst({ kind: "pink", type: "bandpass", f0: 1000, f1: 3400, q: 0.7, t: 0.12, d: 0.4, v: 0.08, a: 0.1 });
+      burst({
+        kind: "brown",
+        type: "bandpass",
+        f0: 200,
+        f1: 330,
+        q: 3,
+        t: 0.02,
+        d: 0.45,
+        v: 0.04,
+        a: 0.1,
+      });
+      burst({
+        kind: "pink",
+        type: "bandpass",
+        f0: 1000,
+        f1: 3400,
+        q: 0.7,
+        t: 0.12,
+        d: 0.4,
+        v: 0.08,
+        a: 0.1,
+      });
       crackle(0.15, 0.35, 10, 0.045, 2000, 7000);
     },
     // Cerrar el libro: golpe grave y un soplo de aire.
     close: function () {
       burst({ kind: "brown", type: "lowpass", f0: 130, q: 0.8, d: 0.22, v: 0.22, a: 0.004 });
       burst({ kind: "white", type: "bandpass", f0: 650, q: 1.2, d: 0.05, v: 0.05, a: 0.002 });
-      burst({ kind: "pink", type: "bandpass", f0: 2800, f1: 900, q: 0.7, d: 0.18, v: 0.05, a: 0.02 });
+      burst({
+        kind: "pink",
+        type: "bandpass",
+        f0: 2800,
+        f1: 900,
+        q: 0.7,
+        d: 0.18,
+        v: 0.05,
+        a: 0.02,
+      });
     },
     // Página o libro nuevo: una hoja limpia que se desliza y se apoya.
     new: function () {
-      burst({ kind: "pink", type: "bandpass", f0: 2000, f1: 5200, q: 0.8, d: 0.17, v: 0.09, a: 0.03 });
+      burst({
+        kind: "pink",
+        type: "bandpass",
+        f0: 2000,
+        f1: 5200,
+        q: 0.8,
+        d: 0.17,
+        v: 0.09,
+        a: 0.03,
+      });
       crackle(0.02, 0.12, 4, 0.04, 3000, 8000);
-      burst({ kind: "brown", type: "lowpass", f0: 300, q: 0.7, t: 0.16, d: 0.06, v: 0.04, a: 0.003 });
+      burst({
+        kind: "brown",
+        type: "lowpass",
+        f0: 300,
+        q: 0.7,
+        t: 0.16,
+        d: 0.06,
+        v: 0.04,
+        a: 0.003,
+      });
     },
     // Fotografía colocada: palmadita suave y roce de papel fotográfico.
     photo: function () {
       burst({ kind: "brown", type: "lowpass", f0: 420, q: 0.7, d: 0.07, v: 0.1, a: 0.003 });
-      burst({ kind: "pink", type: "bandpass", f0: 1800, f1: 2600, q: 0.8, t: 0.04, d: 0.12, v: 0.04, a: 0.02 });
+      burst({
+        kind: "pink",
+        type: "bandpass",
+        f0: 1800,
+        f1: 2600,
+        q: 0.8,
+        t: 0.04,
+        d: 0.12,
+        v: 0.04,
+        a: 0.02,
+      });
     },
     // Borrar: papel que se arruga (muchos crujidos que se van espaciando).
     crumple: function () {
@@ -1164,6 +1631,15 @@
       lastSnd[k] = now;
       audio();
       VOL = LEVEL[k] || 8;
+      if (["page", "pageback", "open", "close", "photo", "crumple"].includes(k))
+        burst({
+          kind: "pink",
+          d: 0.12 + Math.random() * 0.19,
+          t: 0.015,
+          f0: 350 + Math.random() * 230,
+          f1: 1800,
+          v: 0.008,
+        });
       if (k === "pageback") SOUNDS.page(-1);
       else (SOUNDS[k] || SOUNDS.open)(1);
     } catch (e) {}
@@ -1204,47 +1680,216 @@
 
   /* ---------- Pensamientos (página pública) ---------- */
   // Página pública de presentación («Pensamientos») para quien aún no ha entrado.
+  function landingIcon(name) {
+    var paths = {
+      feather: "M3 22 17 8M6 19C3 8 13 3 22 2c0 4-1 7-3 10l-5 1 3 1c-3 4-6 5-11 5Z",
+      book: "M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15",
+      journal: "M5 3h14v18H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM7 3v18m5-18v8l2-2 2 2V3",
+      photo: "M3 3h18v18H3zM3 17l6-6 4 4 3-3 5 5M17 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0",
+    };
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    var path = document.createElementNS(svg.namespaceURI, "path");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    path.setAttribute("d", paths[name]);
+    svg.append(path);
+    return svg;
+  }
+
+  function sampleJournal() {
+    var dialog = el("dialog", "sample"),
+      date = el("h2"),
+      entry = el("p"),
+      nav = el("div"),
+      prev = btn(null, "←", function () {
+        draw(0);
+      }),
+      next = btn(null, "→", function () {
+        draw(1);
+      }),
+      count = el("span"),
+      close = btn("dismiss", "×", function () {
+        dialog.close();
+      });
+    function draw(page) {
+      date.textContent = page ? "Lunes, 13 de abril" : "Domingo, 12 de abril";
+      entry.textContent = page
+        ? "Esta mañana encontré una hoja de pino en el bolsillo de la chaqueta. La guardé entre las páginas de este libro."
+        : "Al llegar al lago, papá dejó los remos en el fondo de la barca. Nos quedamos allí un buen rato, viendo cómo se deshacía la niebla.";
+      count.textContent = page + 1 + " / 2";
+      prev.disabled = !page;
+      next.disabled = !!page;
+    }
+    dialog.setAttribute("aria-labelledby", "sample-date");
+    date.id = "sample-date";
+    entry.setAttribute("aria-live", "polite");
+    close.setAttribute("aria-label", "Cerrar");
+    prev.setAttribute("aria-label", "Página anterior");
+    next.setAttribute("aria-label", "Página siguiente");
+    nav.append(prev, count, next);
+    dialog.append(close, date, entry, nav);
+    draw(0);
+    dialog.onclose = function () {
+      dialog.remove();
+    };
+    root.append(dialog);
+    dialog.showModal();
+  }
+
   function renderLanding() {
-    root.replaceChildren();
-    var w = el("main", "land"),
-      u = el("ul"),
-      c = el("div", "cta"),
-      dm = el("div", "bkc demo");
-    dm.style.background = "#14213d";
-    dm.style.color = "#d9d6cf";
-    dm.append(
-      el("span", "bt", "Pensamientos"),
-      el("span", "ba", "tú"),
-      el("span", "by", String(YEAR)),
+    const w = el("main", "land"),
+      volume = el("div", "vol"),
+      cover = btn("bkc", null, sampleJournal),
+      actions = el("div", "welcomeActions");
+    cover.setAttribute("aria-label", "Ver ejemplo");
+    cover.append(
+      landingIcon("feather"),
+      el("h1", "bt", "Pensamientos"),
+      el("span", "tagline", "Tu diario personal"),
+      el("span", "by", new Date().getFullYear()),
     );
-    [
-      "Varios libros, cada uno con su título, su autor, su año y su portada.",
-      "Escribes por días, página a página, con el espacio justo de una hoja.",
-      "Fotografías junto al texto, como recuerdos pegados en el papel.",
-      "Cierras un libro cuando termina y lo conservas durante años.",
-    ].forEach(function (s) {
-      u.appendChild(el("li", null, s));
-    });
-    c.append(
-      btn(null, "Crear cuenta", function () {
-        renderAuth(true);
-      }),
-      btn("sec", "Entrar", function () {
-        renderAuth(false);
-      }),
+    volume.append(cover);
+    actions.append(
+      btn("enter", "Entrar", () => renderAuth(false)),
+      btn(null, "Crear cuenta", () => renderAuth(true)),
     );
     w.append(
-      dm,
-      el("h1", null, "Pensamientos"),
-      el(
-        "p",
-        "lead",
-        "Un lugar tranquilo para escribir lo que piensas y guardar lo que no quieres olvidar.",
-      ),
-      u,
-      c,
+      volume,
+      el("p", "invitation", "Un lugar para escribir a tu ritmo."),
+      actions,
+      btn("preview", "Ver ejemplo", sampleJournal),
     );
-    root.appendChild(w);
+    root.replaceChildren(w);
+  }
+
+  // Cuadros nativos para mantener el foco en la guía y las opciones.
+  function sheet(name, title) {
+    const box = el("dialog", "sheet " + name);
+    box.setAttribute("aria-label", title);
+    box.onclose = () => box.remove();
+    box.onclick = (ev) => {
+      if (ev.target !== box) return;
+      const r = box.getBoundingClientRect();
+      if (
+        ev.clientX < r.left ||
+        ev.clientX > r.right ||
+        ev.clientY < r.top ||
+        ev.clientY > r.bottom
+      )
+        box.requestClose ? box.requestClose() : box.close();
+    };
+    root.append(box);
+    return box;
+  }
+  function menuSheet(title, groups) {
+    const box = sheet("tools", title),
+      head = el("header"),
+      label = el("h2"),
+      list = el("div", "toolList"),
+      close = btn("dismiss", "×", () => box.close()),
+      back = btn("toolBack", "‹ Volver", () => draw());
+    close.setAttribute("aria-label", "Cerrar");
+    head.append(label, close);
+    box.append(back, head, list);
+    function draw(group) {
+      label.textContent = group ? group[0] : title;
+      back.hidden = !group;
+      list.replaceChildren();
+      const rows = group ? group[1] : groups;
+      for (const [name, action] of rows) {
+        if (!action) continue;
+        const item = btn(null, name, (ev) => {
+          if (Array.isArray(action)) {
+            draw([name, action]);
+            return;
+          }
+          box.close();
+          action(ev);
+        });
+        if (Array.isArray(action)) item.className = "branch";
+        list.append(item);
+      }
+      box.scrollTop = 0;
+      if (box.open) list.firstElementChild?.focus();
+    }
+    draw();
+    box.showModal();
+    list.firstElementChild?.focus();
+  }
+  function bookOptions(b) {
+    menuSheet("Opciones del libro", [
+      ["editar", !b.closed && (() => openBookEd(b))],
+      ["compartir", () => openShare(b)],
+      ["pdf", () => exportPdf(b)],
+      [b.closed ? "reabrir" : "cerrar", () => toggleClose(b)],
+    ]);
+  }
+  function libraryOptions() {
+    menuSheet("Preferencias", [
+      [
+        "sonido: " + (soundOn() ? "sí" : "no"),
+        () => {
+          const on = !soundOn();
+          try {
+            localStorage.setItem("pd_snd", on ? "1" : "0");
+          } catch {}
+          snd("tap");
+          libraryOptions();
+        },
+      ],
+      ["descargar todo", exportAll],
+      ["importar copia", openImport],
+      [
+        "salir",
+        async () => {
+          await sb.auth.signOut();
+          location.href = base();
+        },
+      ],
+    ]);
+  }
+  function currentBook() {
+    const id = ld("pd_last:" + S.user.id);
+    return S.B.find((b) => b.id === id && !b.closed) || S.B.find((b) => !b.closed);
+  }
+  async function writeToday(question, book = currentBook()) {
+    if (!book) return openBookEd(null, { question });
+    await openBook(book);
+    if (!stage?.isConnected || S.bk !== book) return;
+    const day = today();
+    let k = S.E.length - 1;
+    while (k >= 0 && S.E[k].d !== day) k--;
+    if (k < 0) await newPage();
+    else {
+      jump(k);
+      const page = stage.querySelector('textarea[aria-label="Página ' + (k + 1) + '"]');
+      if (page) {
+        page.focus();
+        page.setSelectionRange(page.value.length, page.value.length);
+      }
+    }
+    if (question) suggest(true, question);
+  }
+  function dailyNote() {
+    const box = el("section", "daily"),
+      line = el("p"),
+      actions = el("div");
+    let n = Math.floor(Date.parse(today()) / 86400000) % prompts.length;
+    const question = () => prompts[n];
+    line.textContent = question();
+    actions.append(
+      btn(
+        null,
+        currentBook() ? "Escribir hoy" : S.B.length ? "+ nuevo libro" : "Crear mi primer libro",
+        () => writeToday(question()),
+      ),
+      btn(null, "otra", () => {
+        n = (n + 1) % prompts.length;
+        line.textContent = question();
+      }),
+    );
+    box.append(el("span", null, "Para hoy"), line, actions);
+    return box;
   }
 
   /* ---------- carga ---------- */
@@ -1255,39 +1900,35 @@
   //  sin sesión -> la página de presentación
   async function route() {
     msgScreen("Cargando…");
-    var bid = new URLSearchParams(location.search).get("b");
-    if (bid) {
-      var bb = await sb.from("books").select("*").eq("id", bid).maybeSingle();
-      if (bb.data && !(S.user && S.user.id === bb.data.user_id)) {
-        S.B = [bb.data];
-        S.p = null;
-        S.mine = false;
-        openBook(bb.data);
-        return;
-      }
-      if (!bb.data && !S.user) {
-        msgScreen("Este libro no existe o ya no está compartido.", true);
-        return;
-      }
-    }
-    // Busca el perfil del diario que toca mostrar (por «u» en la dirección o el del usuario).
-    var slug = new URLSearchParams(location.search).get("u"),
+    stopRoom();
+    quiet(false);
+    stage = null;
+    FW = null;
+    S.bk = null;
+    S.E = [];
+    S.B = [];
+    S.mine = false;
+    var params = new URLSearchParams(location.search),
+      bid = params.get("b"),
+      slug = params.get("u"),
       p = null,
       r;
+    S.preview = params.get("preview") === "1";
+    if (bid || slug) {
+      S.p = null;
+      r = await sharedRead(bid, slug);
+      if (r.error || !r.data?.length)
+        return msgScreen(
+          r.error ? "No se pudo conectar." : "Este libro no existe o ya no está compartido.",
+          true,
+        );
+      S.B = r.data;
+      if (S.B.length === 1) return openBook(S.B[0]);
+      return library();
+    }
     try {
-      if (slug) {
-        r = await sb
-          .from("profiles")
-          .select("*")
-          .eq("slug", slug)
-          .maybeSingle();
-        p = r.data;
-      } else if (S.user) {
-        r = await sb
-          .from("profiles")
-          .select("*")
-          .eq("id", S.user.id)
-          .maybeSingle();
+      if (S.user) {
+        r = await sb.from("profiles").select("*").eq("id", S.user.id).maybeSingle();
         if (r.error) {
           msgScreen("No se pudo leer tu perfil (" + r.error.message + ").");
           return;
@@ -1303,14 +1944,10 @@
             .select("*")
             .single();
           if (ins.error) {
-            msgScreen(
-              "No se pudo crear tu perfil (" + ins.error.message + ").",
-            );
+            msgScreen("No se pudo crear tu perfil (" + ins.error.message + ").");
             return;
           }
           p = ins.data;
-          // Perfil recién creado = primer acceso tras crear la cuenta: se mostrará el tutorial.
-          S.newUser = true;
         }
       } else {
         renderLanding();
@@ -1325,11 +1962,7 @@
       return;
     }
     // Carga los libros del dueño del diario.
-    var q = await sb
-      .from("books")
-      .select("*")
-      .eq("user_id", p.id)
-      .order("created_at");
+    var q = await sb.from("books").select("*").eq("user_id", p.id).order("created_at");
     if (q.error) {
       msgScreen(
         "No se pudieron cargar los libros (" +
@@ -1346,15 +1979,18 @@
       return;
     }
     library();
-    // Tutorial de bienvenida: solo tras crear la cuenta y si no se vio ya en este dispositivo.
-    if (S.newUser && S.mine) {
-      S.newUser = false;
-      if (!ld("pd_onb:" + S.user.id)) openTour();
-    }
+    if (S.mine && !ld(tourKey())) openTour();
   }
   // Descarga todas las páginas de un libro, de mil en mil (límite de Supabase),
   // ordenadas por fecha y por orden de creación.
   async function pages(bid) {
+    if (!S.mine) {
+      let r = await sharedRead(bid);
+      return {
+        data: r.data?.[0]?.pages,
+        error: r.error || (!r.data?.length ? { message: tr("Acceso finalizado") } : null),
+      };
+    }
     var all = [],
       n = 0,
       r;
@@ -1365,6 +2001,7 @@
         .eq("book_id", bid)
         .order("d")
         .order("created_at")
+        .order("id")
         .range(n, n + 999);
       if (r.error) return r;
       all = all.concat(r.data);
@@ -1375,14 +2012,25 @@
   // Abre un libro: carga sus páginas, dibuja el lector, aplica su tema y muestra la primera hoja.
   async function openBook(b) {
     msgScreen("Cargando…");
+    if (!S.mine && (!b.pages || !new URLSearchParams(location.search).get("b"))) {
+      let r = await sharedRead(b.id);
+      if (!r.data?.length) return msgScreen("Este libro no existe o ya no está compartido.", true);
+      b = r.data[0];
+    }
     S.bk = b;
+    if (S.mine && !b.look) {
+      b.look = look();
+      persistLook(b);
+    }
     if (S.mine && S.user) sd("pd_last:" + S.user.id, b.id); // para «continuar» en la biblioteca
-    var q = await pages(b.id);
+    var q = S.mine ? await pages(b.id) : { data: b.pages };
     if (q.error) {
       msgScreen("No se pudieron cargar las páginas (" + q.error.message + ").");
       return;
     }
     S.E = q.data;
+    if (S.mine && !b.closed) restorePending();
+    b.count = S.E.length;
     mount();
     theme(b);
     i = 0;
@@ -1390,9 +2038,17 @@
   }
   // Recarga las páginas del libro desde el servidor y vuelve a la página fid (si existe).
   async function reload(fid) {
-    var q = await pages(S.bk.id);
-    if (q.error) return;
+    let current = S.bk;
+    var q = await pages(current.id);
+    if (current !== S.bk) return;
+    if (q.error) {
+      slots();
+      stt("Sin conexión");
+      return;
+    }
     S.E = q.data;
+    S.bk.count = S.E.length;
+    depth(stage, S.E.length);
     var k = -1;
     S.E.forEach(function (x, n) {
       if (x.id === fid) k = n;
@@ -1404,6 +2060,8 @@
   /* ---------- biblioteca ---------- */
   // Biblioteca: estantería con los libros del diario (crear, abrir, ordenar, compartir).
   function library() {
+    stopRoom();
+    quiet(false);
     stage = null;
     FW = null;
     S.bk = null;
@@ -1412,12 +2070,17 @@
     var w = el("main", "lib"),
       h = el("header"),
       sh = el("div", "shelf"),
-      st = el("p", "fmsg"),
       ft = el("div", "bar");
     h.append(el("h1", null, S.mine ? "Mi biblioteca" : "Biblioteca"));
     // Fecha de hoy y número de libros; y, si hay un libro abierto antes, acceso directo para continuar.
     if (S.mine) {
-      h.appendChild(el("p", "sub", fmt(today()) + " · " + S.B.length + (S.B.length === 1 ? " libro" : " libros")));
+      h.appendChild(
+        el(
+          "p",
+          "sub",
+          fmt(today()) + " · " + S.B.length + (S.B.length === 1 ? " libro" : " libros"),
+        ),
+      );
       var lastB = S.user ? ld("pd_last:" + S.user.id) : null;
       S.B.forEach(function (x) {
         if (x.id === lastB && !x.closed)
@@ -1428,53 +2091,28 @@
           );
       });
     }
-    // Dibuja un libro en la estantería: portada con título, autor y año,
-    //     // y (si es tuyo) los botones editar, compartir y cerrar / reabrir.
+    // Cada portada agrupa sus acciones en un solo menú.
     S.B.forEach(function (b) {
       var v = el("div", "vol" + (b.closed ? " shut" : "")),
         cv = hx(b.cover, "#0b0b0b"),
         c = btn("bkc", null, function () {
           openBook(b);
         });
-      c.style.background = cv;
+      depth(c, b.count ?? b.entries?.[0]?.count);
+      c.style.backgroundColor = cv;
       c.style.color = tc(cv);
-      c.setAttribute(
-        "aria-label",
-        "Abrir «" + b.title + "»" + (b.closed ? " (cerrado)" : ""),
-      );
+      c.setAttribute("aria-label", "Abrir «" + b.title + "»" + (b.closed ? " (cerrado)" : ""));
       var bt = el("span", "bt", b.title);
       bt.style.zoom = tfit(b.title);
-      c.append(
-        bt,
-        el("span", "ba", b.author),
-        el("span", "by", String(b.year)),
-      );
+      c.append(bt, el("span", "ba", b.author), el("span", "by", String(b.year)));
       if (b.closed) c.appendChild(el("span", "bs", "cerrado"));
       v.appendChild(c);
       if (S.mine) {
-        var a = el("div", "acts");
-        if (!b.closed)
-          a.appendChild(
-            btn(null, "editar", function () {
-              openBookEd(b);
-            }),
-          );
-        a.appendChild(
-          btn(null, "compartir", function () {
-            openShare(b);
-          }),
+        const a = el("div", "acts");
+        a.append(
+          btn(null, "Opciones del libro", () => bookOptions(S.B.find((x) => x.id === b.id) || b)),
         );
-        a.appendChild(
-          btn(null, "pdf", function (ev) {
-            exportPdf(b, ev.currentTarget);
-          }),
-        );
-        a.appendChild(
-          btn(null, b.closed ? "reabrir" : "cerrar", function () {
-            toggleClose(b);
-          }),
-        );
-        v.appendChild(a);
+        v.append(a);
       }
       sh.appendChild(v);
     });
@@ -1488,35 +2126,27 @@
       );
       sh.appendChild(nv);
     }
-    // Pie de la biblioteca: sonido sí/no, descargar todo y salir (o un enlace a tu diario si miras el de otra persona).
     if (S.mine)
       ft.append(
-        btn(null, "sonido: " + (soundOn() ? "sí" : "no"), function (ev) {
-          var on = !soundOn();
-          try {
-            localStorage.setItem("pd_snd", on ? "1" : "0");
-          } catch (x) {}
-          ev.currentTarget.textContent = "sonido: " + (on ? "sí" : "no");
-          snd("tap");
-        }),
-        btn(null, "descargar todo", exportAll),
-        btn(null, "importar copia", openImport),
-        btn(null, "salir", async function () {
-          await sb.auth.signOut();
-          location.href = base();
-        }),
+        btn(null, "Archivo", () => archive(true)),
+        btn(null, "Guía", openTour),
+        btn(null, "Preferencias", libraryOptions),
       );
     else {
-      var a2 = el(
-        "a",
-        "acc",
-        S.user ? "ir a mi diario" : "crear mi propio diario",
-      );
+      var a2 = el("a", "acc", S.user && !S.preview ? "ir a mi diario" : "crear mi propio diario");
       a2.href = base();
       ft.appendChild(a2);
     }
-    w.append(h, sh, ft);
+    const desk = el("section", "desk");
+    desk.append(sh);
+    if (S.mine) desk.append(dailyNote());
+    w.append(h, desk, ft);
     root.appendChild(w);
+    if (S.mine) {
+      let corner = el("div", "whisper memories");
+      h.append(corner);
+      memories(corner);
+    }
   }
   // Descarga todos tus libros y todas tus páginas en un archivo «mis-libros.json».
   async function exportAll() {
@@ -1564,28 +2194,22 @@
       alert("No se pudo completar.");
       return;
     }
-    snd(b.closed ? "open" : "close");
+    snd(b.closed ? "sealed" : "close");
     setBk(r.data);
     library();
   }
 
   // ---------- Apariencia (papel, letra y margen) ----------
-  // Es una preferencia de ESTE dispositivo: solo cambia cómo se ven los libros.
-  // El texto y los datos guardados no se modifican nunca.
+  // La apariencia se guarda en el libro. El dueño importa una vez sus ajustes antiguos.
   var TONES = ["claro", "hueso", "noche"];
   // Lee la apariencia guardada: tono del papel ("" = el del libro), cambio de tamaño de letra (-4 a 4 px) y margen lateral (16 a 48 px; 0 = el original, 29).
   function look() {
-    var l = ld("pd_look") || {};
+    var l = S.bk?.look || (S.mine ? ld("pd_look") : null) || {};
     return {
       tone: TONES.indexOf(l.tone) > -1 ? l.tone : "",
       fs: l.fs ? cl(Math.round(+l.fs) || 0, -4, 4) : 0,
       mx: l.mx ? cl(Math.round(+l.mx) || 0, 16, 48) : 0,
     };
-  }
-  // true si la letra o el margen no son los originales (entonces no se reparte texto solo al abrir una página).
-  function lookOn() {
-    var l = look();
-    return l.fs !== 0 || l.mx !== 0;
   }
   // Aplica la apariencia como variables CSS: tono del papel, tamaño de letra y margen.
   function applyLook(f) {
@@ -1634,7 +2258,8 @@
     // Guarda y aplica lo elegido; «redraw» vuelve a dibujar las páginas (al soltar el control).
     function change(redraw) {
       var mxv = +mx.value;
-      sd("pd_look", { tone: tone.value, fs: +fs.value, mx: mxv === 29 ? 0 : mxv });
+      S.bk.look = { tone: tone.value, fs: +fs.value, mx: mxv === 29 ? 0 : mxv };
+      if (redraw) persistLook(S.bk);
       if (S.bk) {
         applyLook(f);
         measure();
@@ -1653,7 +2278,8 @@
     };
     row.append(
       btn(null, "Volver al original", function () {
-        sd("pd_look", null);
+        S.bk.look = {};
+        persistLook(S.bk);
         if (S.bk) {
           applyLook(f);
           measure();
@@ -1672,11 +2298,7 @@
       fv,
       lab("Margen", mx),
       mv,
-      el(
-        "p",
-        "fmsg",
-        "Estos cambios solo afectan a cómo ves tus libros en este dispositivo; el texto guardado no se modifica.",
-      ),
+      el("p", "fmsg", "La apariencia se guarda en este libro y se comparte con sus lectores."),
       row,
     );
     sync();
@@ -1726,9 +2348,7 @@
           r.paginas +
           (r.paginas === 1 ? " página" : " páginas") +
           "." +
-          (r.omitidas
-            ? " Se omitieron " + r.omitidas + " con datos no válidos."
-            : "");
+          (r.omitidas ? " Se omitieron " + r.omitidas + " con datos no válidos." : "");
       } catch (x) {
         changed = true;
         fm.textContent = (x && x.message) || "No se pudo importar el archivo.";
@@ -1805,11 +2425,11 @@
           ink: hx(b.ink, "#243044"),
           closed: false,
           shared: false,
-          done_days: (Array.isArray(b.done_days) ? b.done_days : []).filter(
-            function (x) {
-              return typeof x === "string" && DAY.test(x);
-            },
-          ),
+          look: b.look || {},
+          endings: b.endings || {},
+          done_days: (Array.isArray(b.done_days) ? b.done_days : []).filter(function (x) {
+            return typeof x === "string" && DAY.test(x);
+          }),
         };
       if (b.bg && typeof b.bg === "object" && ok(b.bg.u)) brow.bg = b.bg;
       say("Creando «" + title + "»…");
@@ -1836,14 +2456,9 @@
           st: str(p.st, 200) || null,
           t: typeof p.t === "string" ? p.t : "",
           img: ok(p.img) ? p.img : null,
-          photos: Array.isArray(p.photos) ? p.photos : [],
-          cfg:
-            p.cfg && typeof p.cfg === "object" && !Array.isArray(p.cfg)
-              ? p.cfg
-              : {},
-          created_at: when(p.created_at)
-            ? p.created_at
-            : new Date(t0 + n).toISOString(),
+          photos: Array.isArray(p.photos) ? p.photos.filter((q) => ok(q?.u)).slice(0, 6) : [],
+          cfg: p.cfg && typeof p.cfg === "object" && !Array.isArray(p.cfg) ? p.cfg : {},
+          created_at: when(p.created_at) ? p.created_at : new Date(t0 + n).toISOString(),
         });
       });
       for (var j = 0; j < rows.length; j += 40) {
@@ -1872,9 +2487,7 @@
           .from("books")
           .update({
             closed: true,
-            closed_at: when(b.closed_at)
-              ? b.closed_at
-              : new Date().toISOString(),
+            closed_at: when(b.closed_at) ? b.closed_at : new Date().toISOString(),
           })
           .eq("id", nb.id)
           .select("*")
@@ -1894,9 +2507,31 @@
   // así el texto se puede seleccionar y buscar y el archivo pesa muy poco.
   // Las fotografías y fondos no se incluyen. Cada página del libro es una página del PDF.
   // Anchos de los caracteres 32–126 de Times-Roman (milésimas de la altura de letra).
-  var TW = [250, 333, 408, 500, 500, 833, 778, 333, 333, 333, 500, 564, 250, 333, 250, 278, 500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 278, 278, 564, 564, 564, 444, 921, 722, 667, 667, 722, 611, 556, 722, 722, 333, 389, 722, 611, 889, 722, 722, 556, 722, 667, 556, 611, 722, 722, 944, 722, 722, 611, 333, 278, 333, 469, 500, 333, 444, 500, 444, 500, 444, 333, 500, 500, 278, 278, 500, 278, 778, 500, 500, 500, 500, 333, 389, 278, 500, 500, 722, 500, 500, 444, 480, 200, 480, 541];
+  var TW = [
+    250, 333, 408, 500, 500, 833, 778, 333, 333, 333, 500, 564, 250, 333, 250, 278, 500, 500, 500,
+    500, 500, 500, 500, 500, 500, 500, 278, 278, 564, 564, 564, 444, 921, 722, 667, 667, 722, 611,
+    556, 722, 722, 333, 389, 722, 611, 889, 722, 722, 556, 722, 667, 556, 611, 722, 722, 944, 722,
+    722, 611, 333, 278, 333, 469, 500, 333, 444, 500, 444, 500, 444, 333, 500, 500, 278, 278, 500,
+    278, 778, 500, 500, 500, 500, 333, 389, 278, 500, 500, 722, 500, 500, 444, 480, 200, 480, 541,
+  ];
   // Signos que el PDF (codificación WinAnsi) escribe con un código propio: [código, ancho].
-  var PDFSP = { "‘": [145, 333], "’": [146, 333], "“": [147, 444], "”": [148, 444], "•": [149, 350], "–": [150, 500], "—": [151, 1000], "…": [133, 1000], "€": [128, 500], "¿": [191, 444], "¡": [161, 333], "«": [171, 500], "»": [187, 500], "°": [176, 400], "·": [183, 250] };
+  var PDFSP = {
+    "‘": [145, 333],
+    "’": [146, 333],
+    "“": [147, 444],
+    "”": [148, 444],
+    "•": [149, 350],
+    "–": [150, 500],
+    "—": [151, 1000],
+    "…": [133, 1000],
+    "€": [128, 500],
+    "¿": [191, 444],
+    "¡": [161, 333],
+    "«": [171, 500],
+    "»": [187, 500],
+    "°": [176, 400],
+    "·": [183, 250],
+  };
   // Convierte un carácter en [código, ancho]; null si no hay que escribirlo (emojis, invisibles).
   function pdfEnc(c) {
     if (PDFSP[c]) return PDFSP[c];
@@ -1984,7 +2619,7 @@
     return lines;
   }
   // Monta el archivo PDF completo (portada + una página por cada página del libro) como texto ASCII.
-  function buildPdf(b, rows) {
+  function buildPdf(b, rows, index) {
     var W = 440,
       H = 680,
       M = 29,
@@ -2002,8 +2637,17 @@
       },
       put = function (F, size, x, y, line) {
         return (
-          "BT /" + F + " " + size + " Tf " + x.toFixed(2) + " " + y.toFixed(2) +
-          " Td (" + pdfStr(line) + ") Tj ET"
+          "BT /" +
+          F +
+          " " +
+          size +
+          " Tf " +
+          x.toFixed(2) +
+          " " +
+          y.toFixed(2) +
+          " Td (" +
+          pdfStr(line) +
+          ") Tj ET"
         );
       },
       ink = rgb(hx(b.ink, "#243044")) + " rg",
@@ -2027,7 +2671,32 @@
       y -= 22;
     });
     pages.push(cov.join("\n"));
-    // Páginas del libro: fecha, título, subtítulo y texto; el número va abajo a la derecha.
+    if (index)
+      for (let n = 0; n < rows.length; n += 22) {
+        let lines = [put("F2", 22, 42, H - 54, pdfRun(tr("índice")))];
+        rows
+          .slice(n, n + 22)
+          .forEach((e, j) =>
+            lines.push(
+              put(
+                "F2",
+                12,
+                42,
+                H - 88 - j * 22,
+                pdfRun(
+                  n +
+                    j +
+                    1 +
+                    "   " +
+                    e.d +
+                    "   " +
+                    (e.ti || e.st || e.t || "").replace(/\s+/g, " ").slice(0, 32),
+                ),
+              ),
+            ),
+          );
+        pages.push(lines.join("\n"));
+      }
     rows.forEach(function (e, k) {
       var items = [],
         cur = [],
@@ -2079,13 +2748,20 @@
     objs[4] = font("Times-Italic");
     objs[5] = font("Times-Bold");
     objs[6] =
-      "<< /Title (" + pdfStr(pdfRun(b.title || "")) + ") /Author (" +
-      pdfStr(pdfRun(b.author || "")) + ") /Producer (Pensamientos) >>";
+      "<< /Title (" +
+      pdfStr(pdfRun(b.title || "")) +
+      ") /Author (" +
+      pdfStr(pdfRun(b.author || "")) +
+      ") /Producer (Pensamientos) >>";
     pages.forEach(function (c, n) {
       objs[7 + 2 * n] =
-        "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + W * 0.75 + " " + H * 0.75 +
+        "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " +
+        W * 0.75 +
+        " " +
+        H * 0.75 +
         "] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents " +
-        (8 + 2 * n) + " 0 R >>";
+        (8 + 2 * n) +
+        " 0 R >>";
       // El diario mide 440 × 680 px; en el PDF (puntos) se escala a 0,75 para respetar su tamaño real.
       c = "0.75 0 0 0.75 0 0 cm\n" + c;
       objs[8 + 2 * n] = "<< /Length " + c.length + " >>\nstream\n" + c + "\nendstream";
@@ -2098,9 +2774,13 @@
     }
     var xr = out.length;
     out += "xref\n0 " + objs.length + "\n0000000000 65535 f \n";
-    for (var q = 1; q < objs.length; q++)
-      out += ("0000000000" + off[q]).slice(-10) + " 00000 n \n";
-    out += "trailer\n<< /Size " + objs.length + " /Root 1 0 R /Info 6 0 R >>\nstartxref\n" + xr + "\n%%EOF";
+    for (var q = 1; q < objs.length; q++) out += ("0000000000" + off[q]).slice(-10) + " 00000 n \n";
+    out +=
+      "trailer\n<< /Size " +
+      objs.length +
+      " /Root 1 0 R /Info 6 0 R >>\nstartxref\n" +
+      xr +
+      "\n%%EOF";
     return out;
   }
   // Descarga el PDF de un libro de la biblioteca. «button» es el botón pulsado (se desactiva mientras trabaja).
@@ -2115,7 +2795,9 @@
       var q = await pages(b.id);
       if (q.error) throw q.error;
       var url = URL.createObjectURL(
-          new Blob([buildPdf(b, q.data)], { type: "application/pdf" }),
+          new Blob([buildPdf(b, q.data, confirm("¿Incluir índice en el PDF?"))], {
+            type: "application/pdf",
+          }),
         ),
         a = el("a"),
         nm =
@@ -2144,74 +2826,101 @@
   }
 
   // ---------- Tutorial de bienvenida ----------
-  // Tarjetas del recorrido: título y texto de cada una.
-  var TOUR = [
-    ["Te damos la bienvenida a Pensamientos", "Un cuaderno privado y tranquilo: libros con portada, páginas de papel y tu propia letra. Este recorrido dura un minuto y puedes omitirlo cuando quieras."],
-    ["Tus libros", "En la biblioteca, «+ nuevo libro» crea uno con título, autor, año, portada, papel y tinta. Puedes tener todos los que quieras y cambiarlos después con «editar»."],
-    ["Escribir", "Abre un libro tocando su portada y escribe directamente sobre la página. Cada hoja tiene un espacio limitado: cuando se llena, el texto sigue solo en la siguiente. Todo se guarda automáticamente."],
-    ["Pasar las páginas", "Toca el lado izquierdo o derecho de la página, desliza el dedo o usa las flechas del teclado. Con «‹ biblioteca» vuelves a tus libros."],
-    ["Editar una página", "El botón «editar» de cada página permite cambiar la fecha, añadir título y subtítulo, colocar fotografías y elegir un fondo. Los títulos aparecen en el «índice», y con «buscar» encuentras cualquier palabra."],
-    ["Compartir y cerrar", "«compartir» crea un enlace de solo lectura que puedes desactivar cuando quieras. «cerrar» un libro lo conserva intacto, sin poder modificarlo hasta que lo reabras."],
-    ["Tus copias de seguridad", "En la biblioteca, «descargar todo» guarda una copia de tus libros e «importar copia» la restaura sin borrar nada. Cada libro tiene además «pdf», con el texto seleccionable (sin fotografías)."],
-  ];
-  // Muestra el tutorial. Se puede omitir en cualquier momento (botón o tecla Escape);
-  // al terminar u omitir se guarda en el dispositivo y no vuelve a aparecer para esta cuenta.
+  // Una vez por cuenta y dispositivo para esta edición, incluso si ya vio la anterior.
+  function tourKey() {
+    return "pd_onb:guia2:" + S.user.id;
+  }
   function openTour() {
-    var uid = S.user.id,
-      n = 0,
-      m = modal(),
-      tn = el("p", "tn"),
-      h = el("h2"),
-      tx = el("p"),
+    const first = !S.B.length,
+      book = currentBook(),
+      key = tourKey(),
+      cards = [
+        [
+          "feather",
+          first ? "Bienvenido a Pensamientos" : "Qué bueno verte de nuevo",
+          first
+            ? "Te acompaño en tu primera página. Puedes saltarte esta guía y volver a ella desde la biblioteca."
+            : "Te enseño dónde está cada cosa. Puedes omitir la guía y volver a abrirla cuando quieras.",
+        ],
+        [
+          "journal",
+          first ? "Elige tu primer cuaderno" : "Vuelve a tu cuaderno",
+          first
+            ? "Pulsa «Crear mi primer libro» y ponle un título. Si aún no sabes qué papel o tinta elegir, podrás cambiarlos después."
+            : "Toca una portada para abrir el libro. Con «Escribir hoy» te llevo a la página de hoy de tu último libro abierto.",
+        ],
+        [
+          "book",
+          "Empieza con una frase",
+          "Escribe sobre los renglones. Si te cuesta empezar, prueba la pregunta del día. Tus palabras se guardan mientras escribes.",
+        ],
+        [
+          "photo",
+          "El resto puede esperar",
+          "En «editar» puedes guardar una foto o tu voz. Cuando quieras releer algo, abre «más» y elige «Encontrar páginas».",
+        ],
+      ];
+    if (!first && !book)
+      cards[1][2] =
+        "Tus libros están cerrados. Puedes leerlos, reabrir uno desde «Opciones del libro» o empezar otro.";
+    const box = sheet("tour", "Tutorial de bienvenida"),
+      head = el("header"),
+      count = el("span", "tn"),
+      skip = btn("skip", "Omitir tutorial", () => finish(false)),
+      card = el("section", "tourCard"),
+      row = el("footer"),
       dots = el("div", "dots"),
-      row = el("div", "row"),
-      back = btn(null, "Anterior", function () {
-        snd("tap");
-        n--;
-        draw();
-      }),
-      fwd = btn("pri", "Siguiente", function () {
-        if (n < TOUR.length - 1) {
-          snd("tap");
-          n++;
-          draw();
-        } else finish(true);
-      }),
-      skip = btn("skip", "Omitir tutorial", function () {
-        finish(false);
-      });
-    m.bx.classList.add("tour");
-    m.ov.nox = true;
-    m.ov.addEventListener("keydown", function (ev) {
-      if (ev.key === "Escape") finish(false);
-    });
-    // Guarda que ya se vio, cierra la ventana y, si se pide, abre el formulario de nuevo libro.
-    function finish(create) {
-      sd("pd_onb:" + uid, 1);
-      snd(create ? "ok" : "tap");
-      m.ov.remove();
-      if (create) openBookEd(null);
+      back = btn(null, "Anterior", () => go(-1)),
+      next = btn("enter", "Siguiente", () => go(1));
+    let n = 0;
+    head.append(count, skip);
+    row.append(back, dots, next);
+    card.setAttribute("aria-live", "polite");
+    card.setAttribute("aria-atomic", "true");
+    box.append(head, card, row);
+    box.oncancel = () => sd(key, 1);
+    box.onclose = () => {
+      box.remove();
+    };
+    function finish(start) {
+      sd(key, 1);
+      box.close();
+      if (start) {
+        if (first || book) writeToday();
+      }
+    }
+    function go(dir) {
+      if (n + dir < 0) return;
+      if (n + dir >= cards.length) return finish(true);
+      n += dir;
+      draw();
+      next.focus();
     }
     function draw() {
-      var last = n === TOUR.length - 1;
-      tn.textContent = "Paso " + (n + 1) + " de " + TOUR.length;
-      h.textContent = TOUR[n][0];
-      tx.textContent = TOUR[n][1];
-      back.hidden = n === 0;
-      fwd.textContent = last ? "Crear mi primer libro" : "Siguiente";
-      skip.textContent = last ? "Cerrar" : "Omitir tutorial";
-      dots.replaceChildren();
-      TOUR.forEach(function (x, k) {
-        dots.appendChild(el("i", k === n ? "on" : null));
-      });
+      const [icon, title, copy] = cards[n];
+      count.textContent = "Paso " + (n + 1) + " de " + cards.length;
+      card.replaceChildren(landingIcon(icon), el("h2", null, title), el("p", null, copy));
+      dots.replaceChildren(...cards.map((_, i) => el("i", i === n ? "on" : null)));
+      back.disabled = n === 0;
+      next.textContent =
+        n < cards.length - 1
+          ? "Siguiente"
+          : first
+            ? "Crear mi primer libro"
+            : book
+              ? "Escribir hoy"
+              : "Mi biblioteca";
     }
-    row.append(back, fwd, skip);
-    m.bx.append(tn, h, tx, dots, row);
-    m.bx.setAttribute("aria-label", "Tutorial de bienvenida");
+    box.onkeydown = (ev) => {
+      if (ev.key === "ArrowLeft" || ev.key === "ArrowRight") {
+        ev.preventDefault();
+        go(ev.key === "ArrowLeft" ? -1 : 1);
+      }
+    };
     draw();
-    fwd.focus();
+    box.showModal();
+    next.focus();
   }
-
   // FW: marco que contiene el libro abierto y lo escala para que quepa en pantalla.
   var FW = null;
   // Escala el libro (440 px una página, 880 px dos) para que quepa en la ventana sin cortarse.
@@ -2221,6 +2930,7 @@
       nw = (one ? 440 : 880) + 18,
       nh = 698,
       k = Math.min(1, (innerWidth - 24) / nw, (innerHeight * 0.74) / nh);
+    root.style.setProperty("--reader-top", Math.max(36, (innerHeight - nh * k - 158) / 2) + "px");
     FW.style.width = nw * k + "px";
     FW.style.height = nh * k + "px";
     FW.firstChild.style.cssText =
@@ -2247,6 +2957,10 @@
       l = el("label", "chk");
     on.type = "checkbox";
     on.checked = !!b.shared;
+    on.onchange = () => {
+      cp.hidden = lk.hidden = true;
+      fm.textContent = "Pulsa Guardar acceso para aplicar los cambios.";
+    };
     lk.type = "text";
     lk.readOnly = true;
     lk.value = u;
@@ -2256,31 +2970,54 @@
     };
     l.append(
       on,
-      document.createTextNode(
-        "Cualquier persona con el enlace puede leer este libro, sin cuenta",
-      ),
+      document.createTextNode("Cualquier persona con el enlace puede leer este libro, sin cuenta"),
     );
-    on.onchange = async function () {
-      on.disabled = true;
+    const from = input("date", b.share_from),
+      to = input("date", b.share_to),
+      until = input("datetime-local", b.expires_at ? localTime(new Date(b.expires_at)) : ""),
+      allow = input("checkbox");
+    allow.checked = b.allow_notes;
+    let apply = btn("pri", "Guardar acceso", async () => {
+      if (
+        (on.checked || !b.shared) &&
+        ((from.value && to.value && from.value > to.value) ||
+          (until.value && new Date(until.value) <= new Date()))
+      )
+        return (fm.textContent = "Revisa las fechas.");
+      apply.disabled = true;
+
       var r = await sb
         .from("books")
-        .update({ shared: on.checked })
+        .update({
+          shared: on.checked,
+          look: b.look || look(),
+          ...(on.checked || !b.shared
+            ? {
+                share_from: from.value || null,
+                share_to: to.value || null,
+                expires_at: until.value ? new Date(until.value).toISOString() : null,
+                allow_notes: allow.checked,
+              }
+            : {}),
+        })
         .eq("id", b.id)
         .select("*")
         .single();
-      on.disabled = false;
+      apply.disabled = false;
       if (r.error) {
-        on.checked = !on.checked;
-        fm.textContent = "No se pudo cambiar. ¿Ejecutaste migration_3.sql?";
+        fm.textContent = "No se pudo guardar.";
+
         return;
       }
       b = r.data;
-      setBk(b);
+      if (!S.bk) b.count = S.B.find((x) => x.id === b.id)?.count;
+      S.B = S.B.map((x) => (x.id === b.id ? b : x));
+      if (S.bk?.id === b.id) S.bk = b;
       lk.hidden = cp.hidden = !b.shared;
       fm.textContent = b.shared
         ? "Compartido: solo pueden leerlo, nadie puede editarlo."
         : "Este libro volvió a ser privado.";
-    };
+    });
     cp.onclick = async function () {
       try {
         if (navigator.share) await navigator.share({ title: b.title, url: u });
@@ -2294,12 +3031,27 @@
       }
     };
     row.append(
+      apply,
+      btn(null, "Ver como invitado", () => {
+        window.open(u + "&preview=1", "_blank", "noopener");
+      }),
       cp,
       btn(null, "Cerrar", function () {
         m.ov.remove();
       }),
     );
-    m.bx.append(el("h2", null, "Compartir «" + b.title + "»"), l, lk, fm, row);
+    m.bx.append(
+      el("h2", null, "Compartir «" + b.title + "»"),
+      l,
+      el("p", "cap", "Sin fechas se comparte todo el libro. Guarda antes de previsualizar."),
+      lab("Desde", from),
+      lab("Hasta", to),
+      lab("Caduca", until),
+      lab("Permitir notas privadas", allow),
+      lk,
+      fm,
+      row,
+    );
   }
   if (document.fonts && document.fonts.addEventListener)
     document.fonts.addEventListener("loadingdone", function () {
@@ -2359,23 +3111,16 @@
     var w = el("div"),
       pg = el("div", "page"),
       pb = el("div", "pb p-plain");
-    w.style.cssText =
-      "position:absolute;visibility:hidden;width:var(--pw);height:var(--ph)";
+    w.style.cssText = "position:absolute;visibility:hidden;width:var(--pw);height:var(--ph)";
     pg.appendChild(pb);
     w.appendChild(pg);
     root.appendChild(w);
     var c = getComputedStyle(pb),
       o = {
         pw: w.offsetWidth,
-        w:
-          pb.clientWidth -
-          parseFloat(c.paddingLeft) -
-          parseFloat(c.paddingRight),
+        w: pb.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight),
         n: Math.floor(
-          (pb.clientHeight -
-            parseFloat(c.paddingTop) -
-            parseFloat(c.paddingBottom)) /
-            32,
+          (pb.clientHeight - parseFloat(c.paddingTop) - parseFloat(c.paddingBottom)) / 32,
         ),
       };
     w.remove();
@@ -2389,9 +3134,56 @@
   function stt(t) {
     var n = document.getElementById("svs");
     if (n) n.textContent = t;
+    queueStatus();
   }
   // Programa el guardado de una página 0,9 s después de la última pulsación
   // y, por seguridad, guarda una copia del texto en el dispositivo.
+  // Las hojas sin id se distinguen incluso si se pegan varias estando sin conexión.
+  function localId() {
+    return crypto.randomUUID?.() || Date.now() + "-" + Math.random().toString(36).slice(2);
+  }
+  function pendingKey() {
+    return "pd_queue:" + S.user.id + ":" + S.bk.id;
+  }
+  function checkpoint(e) {
+    let draft = {
+      ts: Date.now(),
+      book: S.bk.id,
+      base: e.updated_at,
+      t: e.t,
+      d: e.d,
+      revision: localId(),
+    };
+    e._revision = draft.revision;
+    if (e.id) sd("pd:" + e.id, draft);
+    else {
+      e._local ||= localId();
+      let list = ld(pendingKey()) || {};
+      list[e._local] = draft;
+      sd(pendingKey(), list);
+    }
+  }
+  function restorePending() {
+    let list = ld(pendingKey()) || {},
+      legacy = ld("pdn:" + S.bk.id);
+    if (legacy) {
+      list[localId()] = legacy;
+      sd(pendingKey(), list);
+      sd("pdn:" + S.bk.id, null);
+    }
+    for (let [id, draft] of Object.entries(list)) {
+      let e = {
+        _local: id,
+        _d: true,
+        t: draft.t || "",
+        d: draft.d || today(),
+        photos: [],
+        cfg: { nodate: true },
+      };
+      S.E.push(e);
+      queue(e);
+    }
+  }
   function queue(e) {
     e._d = true;
     clearTimeout(e._tm);
@@ -2400,16 +3192,19 @@
       push(e);
     }, 900);
     stt("Sin guardar…");
-    sd(e.id ? "pd:" + e.id : "pdn:" + S.bk.id, { ts: Date.now(), t: e.t });
+    checkpoint(e);
   }
   // Guarda la página e en Supabase (actualiza si ya existe, la crea si es nueva).
   //  - Si otra pestaña o dispositivo la cambió antes, avisa del conflicto y no la pisa.
   //  - Si falla (sin conexión), reintenta a los 8 s; el texto sigue a salvo en el dispositivo.
   async function push(e) {
+    if (e._conflict || !S.mine || !S.E.includes(e)) return;
     if (e._s) {
       e._again = true;
       return;
     }
+    if (!e.id && !e._local) checkpoint(e);
+    let localKey = pendingKey();
     e._s = true;
     e._d = false;
     stt("Guardando…");
@@ -2426,9 +3221,11 @@
         if (r.error) throw r.error;
         if (!r.data.length) {
           e._s = false;
-          stt(
-            "Conflicto: esta página cambió en otro dispositivo. Recarga para ver la última versión.",
-          );
+          e._conflict = true;
+          e._d = false;
+          checkpoint(e);
+          if (S.E.includes(e) && stage) slots();
+          stt("Conflicto. Revisa el historial local para elegir una versión.");
           return;
         }
         e.updated_at = r.data[0].updated_at;
@@ -2453,15 +3250,22 @@
         if (r.error) throw r.error;
         e.id = r.data.id;
         e.updated_at = r.data.updated_at;
-        sd("pdn:" + S.bk.id, null);
+        let list = ld(localKey) || {};
+        delete list[e._local];
+        sd(localKey, Object.keys(list).length ? list : null);
       }
       e._s = false;
       if (e._d || e._again) {
+        checkpoint(e);
         e._again = false;
         push(e);
         return;
       }
-      sd("pd:" + e.id, null);
+      if (ld("pd:" + e.id)?.revision === e._revision) sd("pd:" + e.id, null);
+      if (e._resolved) {
+        snd("resolved");
+        delete e._resolved;
+      }
       stt("Guardado");
     } catch (x) {
       e._s = false;
@@ -2474,8 +3278,12 @@
   }
   // Guarda dos páginas seguidas, en orden (la que se llenó y la que recibió el sobrante).
   async function chain(a, b) {
-    clearTimeout(a._tm);
-    a._tm = null;
+    for (let e of [a, b]) {
+      clearTimeout(e._tm);
+      e._tm = null;
+      e._d = true;
+      checkpoint(e);
+    }
     await push(a);
     await push(b);
   }
@@ -2514,10 +3322,7 @@
       c = getComputedStyle(pb),
       ph = 0;
     return (
-      Math.floor(
-        (pb.clientHeight - parseFloat(c.paddingBottom) - ph - ta.offsetTop) /
-          32,
-      ) * 32
+      Math.floor((pb.clientHeight - parseFloat(c.paddingBottom) - ph - ta.offsetTop) / 32) * 32
     );
   }
   // Ajusta la altura del cuadro de texto a su contenido, en renglones de 32 px. Devuelve la altura del contenido.
@@ -2533,11 +3338,22 @@
   // dispositivo si es más reciente que el del servidor, y detecta si el texto ya desborda.
   function liveTa(k, e) {
     var ta = el("textarea", "tx live"),
-      dr = e ? (e.id ? ld("pd:" + e.id) : null) : ld("pdn:" + S.bk.id);
+      dr = e?.id ? ld("pd:" + e.id) : null;
     ta.value = e ? e.t || "" : "";
     // (sin texto guía «Escribe aquí…»: la página en blanco se queda vacía)
     ta.setAttribute("aria-label", "Página " + (k + 1));
-    if (dr && (!e || dr.ts > Date.parse(e.updated_at)) && dr.t !== ta.value) {
+    if (dr && e && (e._conflict || dr.photos || (dr.base && dr.base !== e.updated_at))) {
+      ta.readOnly = true;
+      ta.placeholder = "Revisa los cambios pendientes.";
+      ta.onclick = historyView;
+    } else if (
+      dr &&
+      (!e || (dr.ts > Date.parse(e.updated_at) && dr.t !== ta.value && !e._d && !e._s))
+    ) {
+      if (e) {
+        remember(e, dr);
+        e._resolved = true;
+      }
       ta.value = dr.t || "";
       setTimeout(function () {
         if (ta.isConnected) ta.dispatchEvent(new Event("input"));
@@ -2546,21 +3362,24 @@
     ta._v = ta.value;
     setTimeout(function () {
       if (!ta.isConnected) return;
-      var e0 = S.E[k],
-        h = grow(ta, e0);
-      if (
-        e0 &&
-        h > roomOf(ta, e0) + 1 &&
-        document.fonts &&
-        document.fonts.status === "loaded" &&
-        !lookOn() // con letra o margen distintos al original no se toca el texto guardado
-      )
-        fitLive(k, ta, true);
+      // Abrir un libro nunca debe reescribir el contenido por diferencias de fuente.
+      let current = S.E[k],
+        height = grow(ta, current);
+      if (current?._spill && !ta.readOnly) {
+        delete current._spill;
+        if (height > roomOf(ta, current) + 1) fitLive(k, ta, true);
+      }
     }, 0);
     // Al escribir o pegar: ignora eventos de cuadros que ya no están en pantalla
     //       // (el navegador puede dispararlos tras redibujar la página) y reparte el texto.
     ta.oninput = function () {
-      if (!ta.isConnected) return;
+      if (!ta.isConnected || ta.readOnly) return;
+      if (S.E[k]?._conflict) {
+        ta.value = S.E[k].t;
+        historyView();
+        return;
+      }
+      if (ta.value) root.querySelector(".suggest")?.replaceChildren();
       if (!S.E[k])
         S.E[k] = {
           id: null,
@@ -2591,7 +3410,7 @@
       oi = i;
     e.t = ta.value;
     var h = grow(ta, e);
-    if (h <= room + 1) {
+    if (h <= room + 1 || room < 32) {
       ta._v = ta.value;
       if (!quiet) queue(e);
       return;
@@ -2613,7 +3432,8 @@
       tail = rest.replace(/^\s+/, ""),
       sk = rest.length - tail.length,
       nx = S.E[k + 1],
-      same = nx && nx.d === e.d,
+      same =
+        nx && nx.d === e.d && !nx._conflict && !(nx.id && !nx._d && !nx._s && ld("pd:" + nx.id)),
       ne;
     ta.value = s.slice(0, lo).replace(/\s+$/, "");
     e.t = ta.value;
@@ -2634,15 +3454,14 @@
       };
       S.E.splice(k + 1, 0, ne);
     }
+    ne._spill = true;
     var tg = !quiet && cp > lo ? k + 1 : k,
       cpos = cp > lo ? Math.max(0, cp - lo - sk) : Math.min(cp, e.t.length);
     if (quiet) keepFocus(slots);
     else {
       i = align(tg);
       slots();
-      var t2 = stage.querySelector(
-        'textarea[aria-label="Página ' + (tg + 1) + '"]',
-      );
+      var t2 = stage.querySelector('textarea[aria-label="Página ' + (tg + 1) + '"]');
       if (t2) {
         t2.focus();
         t2.setSelectionRange(cpos, cpos);
@@ -2655,7 +3474,8 @@
     chain(e, ne);
   }
   // Añade una página en blanco al final y pone el cursor en ella.
-  function newPage() {
+  async function newPage() {
+    if ((S.bk.done_days || []).includes(today()) && !(await finishDay(today()))) return;
     snd("new");
     var k = S.E.length;
     i = single ? k : align(k);
@@ -2665,22 +3485,14 @@
       hint.hidden = true;
     }
     slots();
-    var t = stage.querySelector(
-      'textarea[aria-label="Página ' + (k + 1) + '"]',
-    );
+    var t = stage.querySelector('textarea[aria-label="Página ' + (k + 1) + '"]');
     if (t) t.focus();
   }
   // Reduce una foto y la sube al almacenamiento de Supabase; devuelve su dirección pública.
   async function upl(file) {
     var blob = await shrink(file),
-      path =
-        S.user.id +
-        "/" +
-        (crypto.randomUUID ? crypto.randomUUID() : Date.now()) +
-        ".jpg",
-      r = await sb.storage
-        .from("diary")
-        .upload(path, blob, { contentType: "image/jpeg" });
+      path = S.user.id + "/" + (crypto.randomUUID ? crypto.randomUUID() : Date.now()) + ".jpg",
+      r = await sb.storage.from("diary").upload(path, blob, { contentType: "image/jpeg" });
     if (r.error) throw r.error;
     return sb.storage.from("diary").getPublicUrl(path).data.publicUrl;
   }
@@ -2690,10 +3502,19 @@
   }
   // Dibuja una fotografía pegada en la página (posición, tamaño y giro en %, grados).
   function phEl(q) {
-    var im = el("img", "ph");
-    im.alt = "";
-    im.loading = "lazy";
-    if (ok(q.u)) im.src = q.u;
+    let im = el("div", "ph"),
+      frame = el("div", "crop"),
+      pic = el("img");
+    im.dataset.frame = +q.frame || 0;
+    pic.alt = "";
+    pic.draggable = false;
+    if (ok(q.u)) pic.src = q.u;
+    pic.style.transform = "scale(" + cl(+q.zoom || 1, 1, 4) + ")";
+    pic.style.transformOrigin = cl(q.cx ?? 50, 0, 100) + "% " + cl(q.cy ?? 50, 0, 100) + "%";
+    frame.append(pic);
+    im.append(frame);
+    if (q.caption) im.append(el("span", "raw", q.caption));
+
     im.style.left = (+q.x || 0) + "%";
     im.style.top = (q.m ? +q.y || 0 : (384 + (+q.y || 0) * 2.56) / 6.8) + "%";
     im.style.width = (+q.w || 40) + "%";
@@ -2719,7 +3540,11 @@
   function page(k, side, ov) {
     var e = ov || S.E[k],
       ed0 =
-        S.mine && !S.bk.closed && !ov && k >= 0 && (!!e || k === S.E.length),
+        S.mine &&
+        !S.bk.closed &&
+        !ov &&
+        k >= 0 &&
+        (!!e || (k === S.E.length && !(S.bk.done_days || []).includes(today()))),
       pp = (e && e.cfg && e.cfg.paper) || S.bk.paper,
       p = el("div", "page " + side + " k-" + pp),
       b = el("div", "pb p-" + pp),
@@ -2754,13 +3579,29 @@
       p.appendChild(el("div", "no", String(k + 1)));
       // Si el día está finalizado y esta es su última página, muestra «fin del día».
       var nx = S.E[k + 1];
-      if ((S.bk.done_days || []).indexOf(e.d) > -1 && (!nx || nx.d !== e.d))
-        p.appendChild(el("div", "fin", "fin del día"));
+      if ((S.bk.done_days || []).indexOf(e.d) > -1 && (!nx || nx.d !== e.d)) {
+        let end = el("div", "fin", "fin del día");
+        if (S.bk.endings?.[e.d]) end.append(el("span", "raw", " · " + S.bk.endings[e.d]));
+        p.append(end);
+      }
+      if (!ov && e.cfg?.voice) {
+        let v = e.cfg.voice;
+        p.append(player(v));
+        if (v.note)
+          p.append(
+            btn("voiceNote", "…", () => {
+              let m = panel("Ver contexto");
+              m.bx.append(el("p", "raw", v.note), m.close);
+            }),
+          );
+      }
+      if (e.cfg?.pin) p.append(el("span", "ribbon"));
       if (!ov && S.mine && !S.bk.closed)
         p.appendChild(
           btn("ed", "editar", async function (ev) {
             ev.stopPropagation();
-            await flushLive();
+            if (!(await ready())) return;
+            if (ld("pd:" + S.E[k]?.id)) return historyView();
             openEd(k);
           }),
         );
@@ -2784,7 +3625,7 @@
               cfg: { nodate: true },
             });
           await push(ne);
-          await flushLive();
+          if (!(await ready())) return;
           openEd(k);
         }),
       );
@@ -2798,7 +3639,7 @@
     var cv = hx(S.bk.cover, "#0b0b0b");
     stage = el("div", "stage" + (single ? " one" : ""));
     cover = btn("cover", null, function () {
-      snd("open");
+      snd(S.bk.closed ? "sealed" : "open");
       stage.classList.add("open");
       bar.hidden = false;
       hint.hidden = true;
@@ -2811,20 +3652,14 @@
     cover.style.color = tc(cv);
     var ct = el("span", "ct", S.bk.title);
     ct.style.zoom = tfit(S.bk.title);
-    cover.append(
-      ct,
-      el("span", "ca", S.bk.author),
-      el("span", "cy", String(S.bk.year)),
-    );
+    cover.append(ct, el("span", "ca", S.bk.author), el("span", "cy", String(S.bk.year)));
     spread.append(L, R);
     book.appendChild(spread);
     stage.append(book, cover);
     hint = el(
       "p",
       "hint",
-      S.bk.closed
-        ? "Libro cerrado · solo lectura. Toca para abrir."
-        : "Toca para abrir",
+      S.bk.closed ? "Libro cerrado · solo lectura. Toca para abrir." : "Toca para abrir",
     );
     bar = el("div", "bar");
     bar.hidden = true;
@@ -2841,54 +3676,25 @@
     if (S.mine || S.B.length > 1)
       b2.appendChild(
         btn(null, "‹ biblioteca", async function () {
-          await flushLive();
+          if (!(await ready())) return;
           snd("close");
           library();
         }),
       );
     else {
-      var a = el(
-        "a",
-        "acc",
-        S.user ? "ir a mi diario" : "crear mi propio diario",
-      );
+      var a = el("a", "acc", S.user && !S.preview ? "ir a mi diario" : "crear mi propio diario");
       a.href = base();
       b2.appendChild(a);
     }
     // Barra sencilla: biblioteca, página nueva y «más ⋯»; lo demás va dentro del menú.
-    var mo = el("div", "bar more"),
-      mbtn = btn(null, "más ⋯", function () {
-        snd("tap");
-        mo.hidden = !mo.hidden;
-        mbtn.setAttribute("aria-expanded", String(!mo.hidden));
-      });
-    mo.hidden = true;
-    mbtn.setAttribute("aria-expanded", "false");
-    mo.append(btn(null, "índice", openIndex), btn(null, "buscar", openSearch));
-    if (S.mine)
-      mo.appendChild(
-        btn(null, "compartir", function () {
-          openShare(S.bk);
-        }),
-      );
-    mo.appendChild(btn(null, "apariencia", openLook));
-    if (S.mine)
-      mo.appendChild(
-        btn(null, "pdf", function (ev) {
-          exportPdf(S.bk, ev.currentTarget);
-        }),
-      );
-    if (ed) {
-      b2.append(btn("acc", "+ nueva página", newPage), mbtn);
-      mo.appendChild(
-        btn(null, "ajustes del libro", function () {
-          openBookEd(S.bk);
-        }),
-      );
-    } else {
-      b2.appendChild(mbtn);
-      if (S.bk.closed) b2.appendChild(el("span", null, "libro cerrado"));
-    }
+    const mbtn = btn(null, "más ⋯", () => {
+      snd("tap");
+      readerTools(ed);
+    });
+    mbtn.setAttribute("aria-haspopup", "dialog");
+    if (ed) b2.append(btn("acc", "+ nueva página", newPage));
+    b2.append(mbtn);
+    if (S.bk.closed) b2.append(el("span", null, "libro cerrado"));
     if (ed) {
       var sv = el("span", "sv");
       sv.id = "svs";
@@ -2900,7 +3706,18 @@
     var inn = el("div");
     inn.appendChild(stage);
     FW.appendChild(inn);
-    root.append(FW, hint, bar, b2, mo);
+    root.append(FW, hint, bar, b2);
+    if (ed) {
+      let pending = btn("pending whisper", "", async () => {
+        await flushLive();
+        historyView();
+      });
+      pending.hidden = true;
+      root.append(pending, el("div", "suggest whisper"));
+      queueStatus();
+    }
+    if (!S.mine) watchBook();
+    depth(stage, S.E.length);
     fitStage();
     // Clic en el lado izquierdo = página anterior; en el derecho = siguiente.
     spread.onclick = function (ev) {
@@ -2914,7 +3731,7 @@
     spread.addEventListener(
       "touchstart",
       function (ev) {
-        tx0 = ev.target.closest("textarea") ? null : ev.touches[0].clientX;
+        tx0 = ev.target.closest("textarea,button") ? null : ev.touches[0].clientX;
       },
       { passive: true },
     );
@@ -2954,13 +3771,7 @@
     d = d || pageDay();
     var dn = (S.bk.done_days || []).slice();
     if (dn.indexOf(d) > -1) {
-      if (
-        !confirm(
-          "El " +
-            fmt(d).toLowerCase() +
-            " ya está finalizado. ¿Quieres reabrirlo?",
-        )
-      )
+      if (!confirm("El " + fmt(d).toLowerCase() + " ya está finalizado. ¿Quieres reabrirlo?"))
         return false;
       dn = dn.filter(function (x) {
         return x !== d;
@@ -2973,9 +3784,16 @@
       )
     )
       return false;
+    let endings = { ...S.bk.endings };
+    if (!(S.bk.done_days || []).includes(d)) {
+      let word = window.prompt(tr("Una palabra, ánimo o frase breve (opcional)"), "");
+      if (word === null) return false;
+      dn.push(d);
+      if (word.trim()) endings[d] = word.trim().slice(0, 45);
+    } else delete endings[d];
     var r = await sb
       .from("books")
-      .update({ done_days: dn })
+      .update({ done_days: dn, endings })
       .eq("id", S.bk.id)
       .select("*")
       .single();
@@ -2995,27 +3813,25 @@
       ix = el("div", "idx"),
       n = 0;
     S.E.forEach(function (e, k) {
-      if (!e.ti && !e.st) return;
+      if (!e.ti && !e.st && !e.cfg?.pin) return;
       n++;
       var b = btn(null, null, function () {
           m.ov.remove();
           jump(k);
         }),
         l = el("span", "ixl");
-      if (e.ti) l.appendChild(el("span", "it", e.ti));
+      if (e.ti || e.cfg?.pin)
+        l.appendChild(
+          el("span", "it", (e.cfg?.pin ? "◆ " : "") + (e.ti || e.t?.slice(0, 30) || e.d)),
+        );
       if (e.st) l.appendChild(el("span", "is", e.st));
       b.append(l, el("span", "a", e.cfg && e.cfg.nodate ? "" : fmt(e.d)));
-      ix.appendChild(b);
+      if (e.cfg?.pin) ix.prepend(b);
+      else ix.appendChild(b);
     });
     m.bx.append(
       el("h2", null, "Índice"),
-      n
-        ? ix
-        : el(
-            "p",
-            "fmsg",
-            "Aún no hay títulos. Añádelos desde «editar» en cada página.",
-          ),
+      n ? ix : el("p", "fmsg", "Aún no hay títulos. Añádelos desde «editar» en cada página."),
       btn(null, "Cerrar", function () {
         m.ov.remove();
       }),
@@ -3049,15 +3865,12 @@
         return;
       }
       fm.textContent = "Buscando…";
-      var r = await sb
-        .from("entries")
-        .select("id,d,ti,st,t")
-        .eq("book_id", S.bk.id)
-        .or(
-          't.ilike."%' + s + '%",ti.ilike."%' + s + '%",st.ilike."%' + s + '%"',
-        )
-        .order("d")
-        .limit(50);
+      var r = {
+        data: S.E.filter((e) =>
+          [e.t, e.ti, e.st].join(" ").toLowerCase().includes(s.toLowerCase()),
+        ).slice(0, 50),
+      };
+
       if (my !== seq) return;
       if (r.error) {
         fm.textContent = "No se pudo buscar.";
@@ -3134,7 +3947,7 @@
   }
   // Ventana para crear un libro (b = null) o cambiar sus ajustes: título, autor, año,
   // portada, papel, letra y tinta. También permite eliminar el libro (con doble confirmación).
-  function openBookEd(b) {
+  function openBookEd(b, guided) {
     var neu = !b,
       p = Object.assign(
         {
@@ -3236,15 +4049,10 @@
         r = neu
           ? await sb
               .from("books")
-              .insert(Object.assign({ user_id: S.user.id }, f))
+              .insert(Object.assign({ user_id: S.user.id, look: look() }, f))
               .select("*")
               .single()
-          : await sb
-              .from("books")
-              .update(f)
-              .eq("id", b.id)
-              .select("*")
-              .single();
+          : await sb.from("books").update(f).eq("id", b.id).select("*").single();
       if (r.error) {
         fm.textContent = "No se pudo guardar.";
         sv.disabled = false;
@@ -3254,7 +4062,8 @@
       if (neu) {
         snd("new");
         S.B.push(r.data);
-        library();
+        if (guided) await writeToday(guided.question, r.data);
+        else library();
       } else {
         setBk(r.data);
         if (stage) remount();
@@ -3264,14 +4073,8 @@
     // Eliminar libro: pide dos confirmaciones y borra el libro con todas sus páginas.
     dx.onclick = async function () {
       if (
-        !confirm(
-          "¿Eliminar «" +
-            b.title +
-            "» con todas sus páginas? No se puede deshacer.",
-        ) ||
-        !confirm(
-          "Última confirmación: se borrará todo el contenido de este libro.",
-        )
+        !confirm("¿Eliminar «" + b.title + "» con todas sus páginas? No se puede deshacer.") ||
+        !confirm("Última confirmación: se borrará todo el contenido de este libro.")
       )
         return;
       var r = await sb.from("books").delete().eq("id", b.id);
@@ -3335,12 +4138,12 @@
       carry = "",
       lastId = null;
     m.ov.nox = true;
-    mir.style.cssText =
-      "position:absolute;visibility:hidden;left:0;top:0;pointer-events:none";
+    mir.style.cssText = "position:absolute;visibility:hidden;left:0;top:0;pointer-events:none";
     root.appendChild(mir);
     // dr: borrador guardado en el dispositivo; se usa si es más reciente que lo guardado en el servidor.
     //     // Debajo se normalizan las fotos antiguas al formato actual.
     var dr = pre ? null : ld(key);
+    if (pre?.review) dr = pre.review;
     e.photos = (e.photos || []).map(function (q) {
       return q.m
         ? Object.assign({}, q)
@@ -3351,13 +4154,17 @@
       e.photos = [{ u: e.img, x: 5, y: 58, w: 40, r: -1.4, m: 1, l: "b" }];
       e.img = null;
     }
-    if (dr && (!cur || dr.ts > Date.parse(cur.updated_at))) {
+    let recovered = false;
+    if (dr && (!cur || pre?.review || dr.ts > Date.parse(cur.updated_at))) {
+      remember(cur, dr);
+      recovered = true;
+      carry = dr.carry || "";
       e.d = dr.d || e.d;
-      e.ti = dr.ti || "";
-      e.st = dr.st || "";
+      e.ti = dr.ti ?? e.ti;
+      e.st = dr.st ?? e.st;
       e.t = dr.t || "";
-      e.photos = dr.photos || [];
-      e.cfg = dr.cfg || {};
+      e.photos = dr.photos || e.photos;
+      e.cfg = dr.cfg || e.cfg;
       e.img = null;
       dirty = true;
     }
@@ -3456,19 +4263,22 @@
         : left <= 0
           ? "Página llena. Para seguir escribiendo, pasa a la página siguiente."
           : left <= 3
-            ? "Casi llena · quedan " +
-              left +
-              (left === 1 ? " renglón" : " renglones")
+            ? "Casi llena · quedan " + left + (left === 1 ? " renglón" : " renglones")
             : left + " renglones libres";
-      np.textContent =
-        carry || left <= 3 ? "Seguir en la página siguiente" : "Página nueva";
+      np.textContent = carry || left <= 3 ? "Seguir en la página siguiente" : "Página nueva";
       np.classList.toggle("pri", full || !!carry);
     }
     // Marca la página como modificada: guarda una copia en el dispositivo y programa el guardado a los 0,9 s.
     function touch() {
+      trackPhotos();
       dirty = true;
+      e._revision = localId();
       sd(key, {
+        book: bid,
+        revision: e._revision,
         ts: Date.now(),
+        base: e.updated_at,
+        carry,
         d: e.d,
         ti: e.ti,
         st: e.st,
@@ -3484,8 +4294,9 @@
     //       // y, si falla la conexión, reintenta solo a los 8 s.
     async function save() {
       if (saving || conflict || !dirty) return;
-      if (!e.id && !e.t && !e.ti && !e.st && !e.photos.length) {
+      if (!e.id && !e.t && !e.ti && !e.st && !e.photos.length && !e.cfg.voice) {
         dirty = false;
+        if (ld(key)?.revision === e._revision) sd(key, null);
         stat("");
         return;
       }
@@ -3515,10 +4326,10 @@
           if (r.error) throw r.error;
           if (!r.data.length) {
             conflict = true;
+            touch();
+            clearTimeout(tm);
             saving = false;
-            stat(
-              "Conflicto: esta página cambió en otro dispositivo. Tu texto sigue guardado aquí; reabre el libro para ver la versión más reciente.",
-            );
+            stat("Conflicto. Revisa el historial local para elegir una versión.");
             return;
           }
           e.updated_at = r.data[0].updated_at;
@@ -3533,8 +4344,8 @@
           e.id = r.data.id;
           e.updated_at = r.data.updated_at;
           key = "pd:" + e.id;
-          if (!dirty) sd(old, null);
-          else sd(key, ld(old));
+          if (dirty) sd(key, ld(old));
+          sd(old, null);
           rm.hidden = false;
         }
         saving = false;
@@ -3542,14 +4353,17 @@
           save();
           return;
         }
-        sd(key, null);
+        if (!carry && ld(key)?.revision === e._revision) sd(key, null);
+        if (pre?.orphanKey) sd(pre.orphanKey, null);
+        if (recovered) {
+          snd("resolved");
+          recovered = false;
+        }
         stat("Guardado");
       } catch (x) {
         saving = false;
         dirty = true;
-        stat(
-          "Error al guardar. Tu texto está a salvo en este dispositivo; se reintentará solo.",
-        );
+        stat("Pendientes · 1");
         rt = setTimeout(save, 8000);
       }
     }
@@ -3580,6 +4394,9 @@
         if (r.error) throw r.error;
         lastId = r.data.id;
         s = s.slice(n).replace(/^\s+/, "");
+        carry = s;
+        let draft = ld(key);
+        if (draft?.revision === e._revision) sd(key, s ? { ...draft, carry: s } : null);
       }
     }
     // Limpia temporizadores, avisos del navegador y el elemento de medición al cerrar el editor.
@@ -3609,13 +4426,14 @@
     }
     // «Listo»: guarda, reparte el texto sobrante en páginas nuevas, cierra el editor y recarga el libro.
     async function done() {
+      if (f.disabled) return stat("Subiendo fotografía…");
+      if (voiceBox.hasPending() && !confirm("Se descartará el audio sin subir. ¿Continuar?"))
+        return;
       bdone.disabled = true;
       await flush();
       if (dirty || conflict) {
         if (
-          !confirm(
-            "No se pudo guardar. Tu texto queda en este dispositivo. ¿Salir de todos modos?",
-          )
+          !confirm("No se pudo guardar. Tu texto queda en este dispositivo. ¿Salir de todos modos?")
         ) {
           bdone.disabled = false;
           return;
@@ -3630,6 +4448,7 @@
           return;
         }
       }
+      if (pre?.scratchKey && !dirty && !conflict && e.id) sd(pre.scratchKey, null);
       cleanup();
       m.ov.remove();
       await reload(lastId || e.id);
@@ -3653,8 +4472,19 @@
     // Con la página llena se bloquea escribir más, pero se permite pegar (el sobrante irá a otra página).
     t.onbeforeinput = function (ev) {
       var ty = ev.inputType || "";
-      if (full && ty.indexOf("insert") === 0 && !/Paste|Drop/.test(ty))
+      if (
+        ty === "insertLineBreak" &&
+        e.cfg.collection &&
+        !full &&
+        t.selectionEnd === t.value.length
+      ) {
         ev.preventDefault();
+        t.setRangeText("\n— ", t.selectionStart, t.selectionEnd, "end");
+        fit();
+        touch();
+        return;
+      }
+      if (full && ty.indexOf("insert") === 0 && !/Paste|Drop/.test(ty)) ev.preventDefault();
     };
     // Al escribir: distingue entre teclear y pegar para decidir si se descarta o se reparte el exceso.
     t.oninput = function (ev) {
@@ -3674,19 +4504,13 @@
         return;
       }
       stat("Subiendo fotografía…");
+      f.disabled = true;
       try {
-        var blob = await shrink(file),
-          path =
-            S.user.id +
-            "/" +
-            (crypto.randomUUID ? crypto.randomUUID() : Date.now()) +
-            ".jpg",
-          up = await sb.storage
-            .from("diary")
-            .upload(path, blob, { contentType: "image/jpeg" });
-        if (up.error) throw up.error;
+        let url = await upl(file);
+        if (!m.ov.isConnected) return;
         e.photos.push({
-          u: sb.storage.from("diary").getPublicUrl(path).data.publicUrl,
+          u: url,
+
           x: 5,
           y: 20,
           w: 40,
@@ -3700,8 +4524,9 @@
         fit();
         touch();
       } catch (x) {
-        stat("No se pudo subir la fotografía.");
+        stat(uploadError(x));
       }
+      f.disabled = false;
       f.value = "";
     };
     // Quitar la fotografía seleccionada (con confirmación).
@@ -3719,11 +4544,12 @@
     // Finalizar el día: guarda, marca el día como cerrado y sale del editor.
     fd.onclick = async function () {
       await flush();
-      if (dirty || conflict) return;
+      if (dirty || conflict || voiceBox.hasPending() || f.disabled) return;
       if (await finishDay(e.d)) done();
     };
     // Página nueva / seguir en la siguiente: guarda, reparte el sobrante y abre el editor de la página siguiente.
     np.onclick = async function () {
+      if (f.disabled) return stat("Subiendo fotografía…");
       np.disabled = true;
       await flush();
       if (dirty || conflict) {
@@ -3759,7 +4585,13 @@
       dirty = false;
       while (saving) await sleep(80);
       if (e.id) {
-        var r = await sb.from("entries").delete().eq("id", e.id);
+        var r = await sb
+          .from("entries")
+          .delete()
+          .eq("id", e.id)
+          .eq("updated_at", e.updated_at)
+          .select("id")
+          .single();
         if (r.error) {
           stat("No se pudo borrar.");
           return;
@@ -3803,7 +4635,81 @@
     rz.max = 180;
     sz.setAttribute("aria-label", "Tamaño");
     rz.setAttribute("aria-label", "Giro");
-    // Guarda la posición, tamaño y giro de la foto al empezar un gesto, para calcular el cambio.
+    // Historial de composición independiente del texto y del guardado remoto
+    const thumbs = el("div", "chips thumbs"),
+      undo = btn(null, "Deshacer", () => restore(-1)),
+      redo = btn(null, "Rehacer", () => restore(1));
+    let states = [JSON.stringify(e.photos)],
+      pos = 0;
+    function trackPhotos() {
+      let s = JSON.stringify(e.photos);
+      if (s !== states[pos]) {
+        states.splice(pos + 1);
+        states.push(s);
+        if (states.length > 50) states.shift();
+        pos = states.length - 1;
+      }
+      undo.disabled = !pos;
+      redo.disabled = pos === states.length - 1;
+    }
+    function restore(dir) {
+      if (!states[pos + dir]) return;
+      e.photos = JSON.parse(states[(pos += dir)]);
+      sel = Math.min(sel, e.photos.length - 1);
+      drawPh();
+      touch();
+    }
+    trackPhotos();
+    const frame = choices([
+        "Clásica",
+        "Polaroid",
+        "Recorte limpio",
+        "Esquina con cinta",
+        "Sin marco",
+      ]),
+      caption = input("text"),
+      zoom = input("range"),
+      cx = input("range"),
+      cy = input("range");
+    caption.maxLength = 48;
+    zoom.min = 1;
+    zoom.max = 4;
+    zoom.step = 0.05;
+    const options = { frame, caption, zoom, cx, cy };
+    for (let [name, control] of Object.entries(options))
+      control.oninput = () => {
+        if (!e.photos[sel]) return;
+        e.photos[sel][name] = name === "caption" ? control.value : +control.value;
+        drawPh();
+        touch();
+      };
+    function reorder(dir) {
+      let to = sel + dir;
+      if (sel < 0 || !e.photos[to]) return;
+      e.photos.splice(to, 0, e.photos.splice(sel, 1)[0]);
+      sel = to;
+      drawPh();
+      touch();
+    }
+    function snap(q, im) {
+      let h = (100 * im.offsetHeight) / pvb.offsetHeight,
+        margin = (look().mx || 29) / 4.4;
+      for (let [axis, size, edge] of [
+        ["x", q.w, margin],
+        ["y", h, (100 * 32) / 680],
+      ]) {
+        let match = [
+          [50 - size / 2, 50],
+          [edge + (axis === "x" ? 7 / 4.4 : 0), edge + (axis === "x" ? 7 / 4.4 : 0)],
+          [
+            100 - edge - size + (axis === "x" ? 7 / 4.4 : 0),
+            100 - edge + (axis === "x" ? 7 / 4.4 : 0),
+          ],
+        ].find(([p]) => Math.abs(q[axis] - p) < 1.25);
+        pvb.style.setProperty("--guide-" + axis, match ? match[1] + "%" : "-2px");
+        if (match) q[axis] = match[0];
+      }
+    }
     function rb(q) {
       var k = Object.keys(pts),
         p = pts[k[0]] || [0, 0];
@@ -3818,11 +4724,14 @@
       });
       var q = e.photos[n];
       ctl.hidden = !q;
+      [...thumbs.children].forEach((x, k) => x.setAttribute("aria-pressed", String(k === sel)));
+      if (q)
+        for (let [key, x] of Object.entries(options))
+          x.value = q[key] ?? { zoom: 1, cx: 50, cy: 50, frame: 0, caption: "" }[key];
       if (q) {
         sz.value = q.w;
         rz.value = q.r;
-        lyr.textContent =
-          q.l === "f" ? "Delante del texto" : "Detrás del texto";
+        lyr.textContent = q.l === "f" ? "Delante del texto" : "Detrás del texto";
       }
     }
     // Coloca la foto dentro de la hoja, sin dejar que se salga de los bordes.
@@ -3836,17 +4745,14 @@
     // Dibuja la vista previa de la página con sus fotos, que se pueden arrastrar, girar y cambiar de tamaño.
     function drawPh() {
       pvbox.replaceChildren();
+      thumbs.replaceChildren();
       pvbox.hidden = !e.photos.length;
       if (!e.photos.length) {
         sel = -1;
         ctl.hidden = true;
         return;
       }
-      var k2 = Math.min(
-          1,
-          (m.bx.clientWidth - 40) / 440 || 1,
-          (innerHeight * 0.6) / 680,
-        ),
+      var k2 = Math.min(1, (m.bx.clientWidth - 40) / 440 || 1, (innerHeight * 0.6) / 680),
         wr = el("div"),
         pg = page(0, "r", Object.assign({}, e, { photos: [], img: null }));
       pvbox.style.height = 680 * k2 + "px";
@@ -3860,11 +4766,19 @@
       wr.appendChild(pg);
       pvbox.appendChild(wr);
       pvb = el("div", "fig");
+      pvb.classList.add("guides");
       pvb.style.pointerEvents = "auto";
       pg.appendChild(pvb);
       if (sel < 0 && e.photos.length === 1) sel = 0;
       e.photos.forEach(function (q, n) {
+        let thumb = btn(null, null, () => selPh(n)),
+          pic = el("img");
+        pic.alt = String(n + 1);
+        if (ok(q.u)) pic.src = q.u;
+        thumb.append(pic);
+        thumbs.append(thumb);
         var im = phEl(q);
+        im.style.zIndex = q.l === "f" ? 2 : 1;
         im.style.pointerEvents = "auto";
         if (q.l !== "f") im.style.mixBlendMode = "multiply";
         im.style.cursor = "move";
@@ -3890,21 +4804,15 @@
               bs.a = an;
             }
             q.w = cl((bs.w * dd) / bs.d, 15, 90);
-            q.r = cl(
-              Math.round(bs.r + ((an - bs.a) * 180) / Math.PI),
-              -180,
-              180,
-            );
+            q.r = cl(Math.round(bs.r + ((an - bs.a) * 180) / Math.PI), -180, 180);
             im.style.width = q.w + "%";
             im.style.transform = "rotate(" + q.r + "deg)";
-          } else if (
-            Math.hypot(v.clientX - bs.sx, v.clientY - bs.sy) > 3 ||
-            bs.mv
-          ) {
+          } else if (Math.hypot(v.clientX - bs.sx, v.clientY - bs.sy) > 3 || bs.mv) {
             bs.mv = 1;
             q.x = bs.x + ((v.clientX - bs.sx) / r.width) * 100;
             q.y = bs.y + ((v.clientY - bs.sy) / r.height) * 100;
           }
+          snap(q, im);
           place(q, im);
           sz.value = q.w;
           rz.value = q.r;
@@ -3913,7 +4821,11 @@
           delete pts[v.pointerId];
           var mv = bs.mv;
           rb(q);
-          if (!Object.keys(pts).length && mv) touch();
+          if (!Object.keys(pts).length) {
+            pvb.style.removeProperty("--guide-x");
+            pvb.style.removeProperty("--guide-y");
+            touch();
+          }
         };
         pvb.appendChild(im);
       });
@@ -3954,30 +4866,41 @@
     mv.onclick = async function () {
       if (sel < 0) return;
       await flush();
-      var q = Object.assign({}, e.photos[sel], { x: 5, y: 5 }),
-        r = await sb
-          .from("entries")
-          .insert({
-            user_id: S.user.id,
-            book_id: bid,
-            d: e.d,
-            t: "",
-            photos: [q],
-          })
-          .select("id")
-          .single();
-      if (r.error) {
-        stat("No se pudo mover la fotografía.");
-        return;
-      }
-      e.photos.splice(sel, 1);
-      sel = -1;
-      drawPh();
-      fit();
-      touch();
-      stat("Fotografía movida a una página nueva de este día.");
+      if (conflict || dirty || !e.id) return;
+      if (carry) return stat("La página está llena: el resto del texto pasará a una página nueva.");
+      let dest = window.prompt(tr("Número de página o vacío para una nueva"), "");
+      if (dest === null) return;
+      let other = dest.trim() ? S.E[Number(dest) - 1] : null;
+      if (dest.trim() && (!other?.id || other.id === e.id || other.photos?.length >= 6))
+        return stat("No se pudo mover la fotografía.");
+      m.bx.inert = true;
+      let r = await sb.rpc("pd_move", {
+        src: e.id,
+        dest: other?.id || null,
+        idx: sel,
+        stamp: e.updated_at,
+      });
+      m.bx.inert = false;
+      if (r.error) return stat("No se pudo mover la fotografía.");
+      cleanup();
+      m.ov.remove();
+      await reload(r.data);
     };
-    ctl.append(lab("Tamaño", sz), lab("Giro", rz), lyr, fr, mv, qi);
+    ctl.append(
+      lab("Tamaño", sz),
+      lab("Giro", rz),
+      lab("Marco", frame),
+      lab("Zoom", zoom),
+      lab("Horizontal", cx),
+      lab("Vertical", cy),
+      lab("Pie de foto", caption),
+      lyr,
+      btn(null, "Bajar capa", () => reorder(-1)),
+      btn(null, "Subir capa", () => reorder(1)),
+      fr,
+      mv,
+      qi,
+    );
     ctl.hidden = true;
     d1.append(
       el("summary", null, "Fotografías de la página"),
@@ -3985,6 +4908,9 @@
         "Añadir fotografía · toca una foto para elegirla; un dedo la mueve, dos cambian tamaño y giro",
         f,
       ),
+      thumbs,
+      undo,
+      redo,
       pvbox,
       ctl,
     );
@@ -4025,12 +4951,7 @@
       return lab(l, x);
     }
     async function setBook(v) {
-      var r = await sb
-        .from("books")
-        .update({ bg: v })
-        .eq("id", bid)
-        .select("*")
-        .single();
+      var r = await sb.from("books").update({ bg: v }).eq("id", bid).select("*").single();
       if (r.error) {
         stat("No se pudo guardar el fondo del libro.");
         return false;
@@ -4053,7 +4974,7 @@
         drawBg();
         stat("Fondo listo: elige dónde y pulsa «Aplicar fondo».");
       } catch (x) {
-        stat("No se pudo subir el fondo.");
+        stat(uploadError(x));
       }
       bf.value = "";
     };
@@ -4099,9 +5020,7 @@
     bq.onclick = async function () {
       if (
         !confirm(
-          "¿Quitar el fondo " +
-            (sc.value === "page" ? "de esta página" : "de todo el libro") +
-            "?",
+          "¿Quitar el fondo " + (sc.value === "page" ? "de esta página" : "de todo el libro") + "?",
         )
       )
         return;
@@ -4152,7 +5071,8 @@
       touch();
     };
     cl2.append(cd, document.createTextNode("Mostrar la fecha en esta página"));
-    row.append(bdone, rm);
+    row.append(bdone, fd, np, rm);
+    let voiceBox = recorder(e, touch, [bdone, fd, np, rm, mv]);
     m.bx.append(
       el("h2", null, cur ? "Editar página" : "Nueva página"),
       lab("Fecha", d),
@@ -4163,17 +5083,17 @@
       cap,
       d1,
       d2,
+      intentions(e, touch),
+      voiceBox,
       fm,
       row,
     );
-    // Se mide primero con el texto oculto y luego se muestra el editor; si había un borrador
-    //     // recuperado del dispositivo, se vuelve a guardar.
-    t.hidden = true;
-    cap.hidden = true;
-    fit(true);
+    // La medición respeta los renglones y el historial de recuperación.
+    fit(!pre?.scratchKey);
+    if (pre && !pre.review && (pre.t || pre.ti)) dirty = true;
     show();
     if (dirty) {
-      stat("Recuperado de este dispositivo. Guardando…");
+      if (recovered) stat("Recuperado de este dispositivo. Guardando…");
       touch();
     }
     t.focus();
@@ -4183,7 +5103,7 @@
   function upd() {
     prev.disabled = i - step() < 0;
     next.disabled = i + step() >= S.E.length;
-    if (!S.E.length) {
+    if (i >= S.E.length) {
       cnt.textContent = "";
       return;
     }
@@ -4199,6 +5119,8 @@
     if (!single) L.appendChild(page(i, "l"));
     R.appendChild(page(single ? i : i + 1, "r"));
     upd();
+    suggest();
+    queueStatus();
   }
   // Pasa de página (dir = 1 siguiente, -1 anterior) con la animación de la hoja que gira.
   //   // Se ignora si ya hay una animación en curso (busy) o si no hay más páginas.
@@ -4257,13 +5179,22 @@
   }
   // Flechas del teclado para pasar de página (si no se está escribiendo ni hay una ventana abierta).
   document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape" && document.body.classList.contains("quiet")) quiet(false);
+    if (ev.altKey || ev.ctrlKey || ev.metaKey || ev.isComposing || ev.target.isContentEditable)
+      return;
     if (
       !stage ||
       !stage.classList.contains("open") ||
-      document.querySelector(".ov") ||
-      /TEXTAREA|INPUT/.test(document.activeElement.tagName)
+      document.querySelector(".ov,dialog[open]") ||
+      /TEXTAREA|INPUT|SELECT/.test(document.activeElement.tagName)
     )
       return;
+    if (ev.key === "/") {
+      ev.preventDefault();
+      openSearch();
+    }
+    if (ev.key === "i") openIndex();
+    if (ev.key === "n" && S.mine && !S.bk.closed) newPage();
     if (ev.key === "ArrowRight") go(1);
     if (ev.key === "ArrowLeft") go(-1);
   });
@@ -4279,9 +5210,12 @@
 
   // Reduce una imagen a 1400 px como máximo y la convierte a JPG (calidad 0,82) para que pese menos.
   function shrink(f) {
+    if (f.size > 20 * 1024 * 1024 || !/^image\/(jpeg|png|webp|gif|avif)$/i.test(f.type))
+      return Promise.reject({ status: 413 });
     return new Promise(function (res, no) {
       var im = new Image();
       im.onload = function () {
+        URL.revokeObjectURL(im.src);
         var s = Math.min(1, 1400 / Math.max(im.width, im.height)),
           c = document.createElement("canvas");
         c.width = Math.round(im.width * s);
@@ -4296,12 +5230,855 @@
         );
       };
       im.onerror = function () {
-        no(new Error("No se pudo leer esa imagen."));
+        URL.revokeObjectURL(im.src);
+        no({ status: 415 });
       };
       im.src = URL.createObjectURL(f);
     });
   }
-  /* ---------- inicio ---------- */
+  // Lectura y apariencia
+  function input(type, value) {
+    let x = el("input");
+    x.type = type;
+    if (value != null) x.value = value;
+    return x;
+  }
+  function choices(names) {
+    let x = el("select");
+    names.forEach((n, i) => {
+      let o = el("option", null, n);
+      o.value = i;
+      x.append(o);
+    });
+    return x;
+  }
+  function fold(title, ...children) {
+    let box = el("details");
+    box.append(el("summary", null, title), ...children);
+    return box;
+  }
+  function panel(title) {
+    let m = modal();
+    m.bx.append(el("h2", null, title));
+    m.close = btn(null, "Cerrar", () => m.ov.remove());
+    return m;
+  }
+  function localTime(d) {
+    return dstr(d) + "T" + d.toTimeString().slice(0, 5);
+  }
+  function depth(node, n) {
+    node.style.setProperty("--edge", Math.min(10, 2 + Math.sqrt(n || 0) * 0.62) + "px");
+  }
+  function sharedRead(bid, slug, summary_only = false) {
+    return sb.rpc("pd_read", {
+      summary_only,
+      bid: bid || null,
+      diary_slug: slug || null,
+      preview: new URLSearchParams(location.search).get("preview") === "1",
+    });
+  }
+  let savingLook = Promise.resolve();
+  function persistLook(b) {
+    let look = b.look;
+    savingLook = savingLook.then(async () => {
+      let r = await sb.from("books").update({ look }).eq("id", b.id).select("id").single();
+      if (r.error) alert("No se pudo guardar.");
+    });
+  }
+  function watchBook() {
+    let original = S.bk,
+      view = stage,
+      notice = btn("whisper", "", () => location.reload());
+    notice.hidden = true;
+    root.append(notice);
+    async function poll() {
+      if (view !== stage || !view.isConnected) return;
+      let r = await sharedRead(original.id, null, true);
+      if (view !== stage || !view.isConnected) return;
+      if (!r.error && !r.data?.length) {
+        stopRoom();
+        stage = null;
+        FW = null;
+        S.B = [];
+        S.E = [];
+        S.bk = null;
+        return msgScreen("Acceso finalizado", true);
+      }
+      let b = r.data?.[0];
+      notice.hidden = !r.error && JSON.stringify(b) === JSON.stringify({ ...original, pages: [] });
+      notice.textContent = r.error
+        ? "Sin conexión"
+        : b?.closed && !original.closed
+          ? "Libro cerrado · actualizar"
+          : "Cambios disponibles · actualizar";
+      setTimeout(poll, 45000);
+    }
+    setTimeout(poll, 45000);
+  }
+  async function notes() {
+    let m = panel("Notas al margen"),
+      out = el("p", "cap");
+    m.bx.append(out, m.close);
+    for (let e of S.E.slice(i, i + step())) {
+      if (!e.id) continue;
+      let box = el("section");
+      m.bx.insertBefore(box, out);
+      box.append(el("h3", "raw", e.ti || e.d));
+      if (S.mine) {
+        let r = await sb
+          .from("margin_notes")
+          .select("body,created_at")
+          .eq("entry_id", e.id)
+          .order("created_at");
+        if (!r.data?.length)
+          box.append(el("p", "cap", r.error ? "No se pudo conectar." : "Sin notas."));
+        for (let n of r.data || []) box.append(el("p", "raw", n.body));
+      } else if (!S.user || S.preview)
+        out.textContent = "Inicia sesión para dejar una nota privada.";
+      else {
+        let t = el("textarea");
+        t.placeholder = "Nota privada para el autor";
+        t.maxLength = 280;
+        let send = btn(null, "Enviar al autor", async () => {
+          if (!t.value.trim()) return;
+          send.disabled = true;
+          let r = await sb.from("margin_notes").insert({ body: t.value.trim(), entry_id: e.id });
+          out.textContent = r.error ? "No se pudo guardar." : "Guardado";
+          send.disabled = false;
+          if (!r.error) t.value = "";
+        });
+        box.append(t, send);
+      }
+    }
+  }
+  // Ambiente independiente de los efectos breves
+  let room,
+    volume = 0.22,
+    scene = 0;
+  function stopRoom() {
+    if (room) {
+      room.sources.forEach((s) => s.stop());
+      room.g.disconnect();
+      room = null;
+    }
+    scene = 0;
+  }
+  function ambience() {
+    let m = panel("Ambiente"),
+      list = choices(["Silencio", "Lluvia suave", "Cafetería lejana", "Ventilador", "Noche"]),
+      level = input("range");
+    list.value = scene;
+    level.value = volume * 100;
+    level.oninput = () => {
+      volume = level.value / 100;
+      if (room) room.g.gain.setTargetAtTime(volume, AC.currentTime, 0.08);
+    };
+    list.onchange = () => {
+      stopRoom();
+      scene = +list.value;
+      if (!scene) return;
+      audio();
+      let g = AC.createGain();
+      room = { sources: [], g };
+      g.gain.value = volume;
+      g.connect(AC.destination);
+      function layer(kind, freq, q, gain, rate) {
+        let s = AC.createBufferSource(),
+          f = AC.createBiquadFilter(),
+          a = AC.createGain(),
+          l = AC.createOscillator(),
+          mod = AC.createGain();
+        s.buffer = noiseBuf(kind);
+        s.loop = true;
+        f.type = "bandpass";
+        f.frequency.value = freq;
+        f.Q.value = q;
+        a.gain.value = gain;
+        l.frequency.value = rate;
+        mod.gain.value = gain * 0.38;
+        l.connect(mod).connect(a.gain);
+        s.connect(f).connect(a).connect(g);
+        s.start();
+        l.start();
+        room.sources.push(s, l);
+      }
+      layer("brown", scene === 3 ? 118 : 340, 1, 0.53, 0.083);
+      if (scene === 1) layer("pink", 2600, 0.65, 0.62, 0.19);
+      if (scene === 2)
+        [310, 560, 910, 1500].forEach((f, k) => layer("pink", f, 4, 0.56, 0.39 + k * 0.18));
+      if (scene === 3) layer("pink", 185, 9, 0.8, 2.1);
+      if (scene === 4) layer("white", 4300, 65, 0.14, 3.4);
+    };
+    m.bx.append(list, lab("Volumen", level), m.close);
+  }
+  function quiet(on) {
+    document.body.classList.toggle("quiet", on);
+    document.getElementById("leaveQuiet").hidden = !on;
+  }
+  document.getElementById("leaveQuiet").onclick = () => quiet(false);
+  function readerTools(ed) {
+    const groups = [
+      [
+        "Encontrar páginas",
+        [
+          ["índice", openIndex],
+          ["buscar", openSearch],
+          ["Archivo", () => archive(false)],
+        ],
+      ],
+      [
+        "Escribir",
+        ed && [
+          [
+            "Ideas",
+            () => {
+              sd("pd_hide", null);
+              if (!stage.classList.contains("open")) jump(i);
+              suggest(true);
+            },
+          ],
+          ["No enviar", scratch],
+          ["Colecciones", collections],
+          ["Historial local", historyView],
+        ],
+      ],
+      [
+        "Lectura y ambiente",
+        [
+          [
+            "Solo papel",
+            () => {
+              if (!stage.classList.contains("open")) jump(i);
+              quiet(true);
+            },
+          ],
+          ["apariencia", S.mine && openLook],
+          ["Ambiente", ambience],
+        ],
+      ],
+      [
+        "Libro y privacidad",
+        S.mine && [
+          ["ajustes del libro", ed && (() => openBookEd(S.bk))],
+          ["compartir", () => openShare(S.bk)],
+          ["Notas al margen", notes],
+          ["pdf", () => exportPdf(S.bk)],
+        ],
+      ],
+      ["Notas al margen", !S.mine && S.bk.allow_notes && notes],
+    ];
+    menuSheet("Más opciones", groups);
+  }
+  const prompts = [
+    "¿Qué sonido te acompañó hoy?",
+    "¿Qué te gustaría volver a hacer mañana?",
+    "¿Qué conversación se te quedó dando vueltas?",
+    "¿Qué viste al mirar por la ventana?",
+    "¿Qué te hizo reír últimamente?",
+    "¿Qué te habría gustado escuchar hoy?",
+    "¿En qué momento se te pasó el tiempo volando?",
+    "¿Qué te gustaría decirle a alguien que echas de menos?",
+    "¿Qué pequeño gesto te alegró el día?",
+    "¿Cómo contarías este día en tres líneas?",
+    "¿Qué detalle de hoy te gustaría guardar?",
+    "¿Qué necesitas dejar ir?",
+    "¿Qué te hizo sentir en casa?",
+    "Escribe una frase para tu yo de mañana.",
+  ];
+  function suggest(force = false, question) {
+    let box = root.querySelector(".suggest");
+    if (!box) return;
+    box.replaceChildren();
+    if (
+      !S.mine ||
+      S.bk.closed ||
+      (!question && ld("pd_hide")) ||
+      (!force && ![...stage.querySelectorAll(".live")].some((x) => !x.value))
+    )
+      return;
+    let line = el("span"),
+      n = question ? prompts.indexOf(question) : Math.floor(Math.random() * prompts.length);
+    function change() {
+      line.textContent = prompts[n++ % prompts.length];
+    }
+    change();
+    box.append(
+      line,
+      btn(null, "otra", change),
+      btn(null, "ocultar", () => {
+        sd("pd_hide", true);
+        box.replaceChildren();
+      }),
+    );
+  }
+  function scratch() {
+    let m = panel("No enviar"),
+      key = "pd_free:" + S.user.id + ":" + S.bk.id,
+      t = el("textarea");
+    t.value = ld(key) || "";
+    t.oninput = () => sd(key, t.value);
+    t.rows = 8;
+    m.bx.append(
+      el("p", "cap", "Solo en este dispositivo."),
+      t,
+      btn(null, "Pasar al libro", async () => {
+        if (!t.value.trim() || !(await ready())) return;
+        if (ld("pd:n" + S.bk.id)) {
+          m.ov.remove();
+          return historyView();
+        }
+        if ((S.bk.done_days || []).includes(today()) && !(await finishDay(today()))) return;
+        m.ov.remove();
+        openEd(null, { t: t.value, scratchKey: key });
+      }),
+      btn(null, "Descartar", () => {
+        if (confirm("¿Descartar borrador?")) {
+          sd(key, null);
+          m.ov.remove();
+        }
+      }),
+      m.close,
+    );
+  }
+  function collections() {
+    if (ld("pd:n" + S.bk.id)) return historyView();
+    let m = panel("Colecciones");
+    ["Libros leídos", "Lugares", "Citas", "Canciones", "Partidas"].forEach((name, k) =>
+      m.bx.append(
+        btn(null, name, async () => {
+          if (!(await ready())) return;
+          if ((S.bk.done_days || []).includes(today()) && !(await finishDay(today()))) return;
+          m.ov.remove();
+          openEd(null, { ti: tr(name), t: "— ", cfg: { collection: k + 1 } });
+        }),
+      ),
+    );
+    m.bx.append(m.close);
+  }
+  async function ready() {
+    await flushLive();
+    if (S.E.some((e) => e._s || e._d || e._conflict)) {
+      alert("Revisa los cambios pendientes.");
+      return false;
+    }
+    return true;
+  }
+  function remember(e, draft) {
+    if (!e?.id) return;
+    let key = "pd_history:" + S.user.id + ":" + S.bk.id;
+    sd(
+      key,
+      [
+        { id: e.id, when: Date.now(), local: draft.t, remote: e.t, d: e.d },
+        ...(ld(key) || []),
+      ].slice(0, 15),
+    );
+  }
+  async function historyView() {
+    let m = panel("Historial local"),
+      log = ld("pd_history:" + S.user.id + ":" + S.bk.id) || [];
+    m.bx.append(m.close);
+    let r = await pages(S.bk.id);
+    if (r.error) m.bx.append(el("p", "cap", "Sin conexión"));
+    let missing = [];
+    if (r.data) {
+      let ids = new Set(r.data.map((e) => e.id));
+      try {
+        for (let key of Object.keys(localStorage)) {
+          if (!key.startsWith("pd:") || key === "pd:n" + S.bk.id || ids.has(key.slice(3))) continue;
+          let draft = ld(key);
+          if (draft?.book === S.bk.id) missing.push({ key, draft });
+        }
+      } catch {}
+    }
+    for (let e of S.E) {
+      let draft = ld("pd:" + e.id),
+        server = r.data?.find((x) => x.id === e.id);
+      if (draft && server)
+        log.unshift({
+          id: e.id,
+          d: e.d,
+          local: draft.t,
+          remote: server.t,
+          when: draft.ts,
+          pending: true,
+        });
+    }
+    let fresh = ld("pd:n" + S.bk.id);
+    if (fresh)
+      m.bx.append(
+        btn(null, "Recuperar página nueva", () => {
+          m.ov.remove();
+          openEd(null);
+        }),
+      );
+    if (!fresh)
+      for (let { key, draft } of missing) {
+        m.bx.append(
+          fold(
+            draft.d,
+            el("p", "raw", draft.t),
+            btn(null, "La página ya no existe. Recuperar como nueva", () => {
+              m.ov.remove();
+              S.E = S.E.filter((e) => "pd:" + e.id !== key);
+              openEd(null, { review: draft, orphanKey: key });
+            }),
+          ),
+        );
+      }
+    if (!log.length && !fresh && !missing.length) m.bx.append(el("p", "cap", "Sin resultados."));
+    for (let h of log) {
+      let box = fold(
+        h.d + " · " + new Date(h.when).toLocaleString(LANG),
+        el("h4", null, h.pending ? "Pendiente" : "Recuperado"),
+        el("p", "raw", h.local),
+        el("h4", null, "Supabase"),
+        el("p", "raw", h.remote),
+      );
+      m.bx.append(box);
+      if (h.pending)
+        box.append(
+          btn(null, "Conservar servidor", () => {
+            let k = S.E.findIndex((e) => e.id === h.id);
+            if (k < 0 || S.E[k]._s || S.E[k]._d || !confirm("¿Descartar borrador?")) return;
+            sd("pd:" + h.id, null);
+            S.E[k] = r.data.find((e) => e.id === h.id);
+            m.ov.remove();
+            slots();
+          }),
+          btn(null, "Usar borrador y editar", async () => {
+            let k = S.E.findIndex((e) => e.id === h.id);
+            if (k < 0 || S.E[k]._s || S.E[k]._d) return;
+            let server = r.data.find((e) => e.id === h.id);
+            S.E[k] = server;
+            m.ov.remove();
+            slots();
+            openEd(k, { review: ld("pd:" + h.id) });
+          }),
+        );
+    }
+  }
+
+  // Archivo, efemérides y actividad
+  async function libraryRows() {
+    let rows = [],
+      user = S.user?.id;
+    for (let n = 0; user && S.mine && user === S.user?.id; n += 1000) {
+      let r = await sb
+        .from("entries")
+        .select("id,book_id,d,ti,st,t,cfg")
+        .eq("user_id", user)
+        .order("d")
+        .order("id")
+        .range(n, n + 999);
+      if (r.error) return null;
+      rows.push(...r.data);
+      if (r.data.length < 1000) return rows;
+    }
+    return null;
+  }
+  async function visit(e, m) {
+    if (S.mine && !(await ready())) return;
+    m?.ov.remove();
+    if (e.book_id && e.book_id !== S.bk?.id) {
+      let b = S.B.find((b) => b.id === e.book_id);
+      if (!b) return;
+      await openBook(b);
+    }
+    let k = S.E.findIndex((x) => x === e || x.id === e.id);
+    if (k >= 0) jump(k);
+  }
+  async function memories(node) {
+    const now = today(),
+      { data } = await sb.rpc("pd_memories", { day_key: now });
+    if (!data || !node.isConnected) return;
+    S.B.forEach((b, k) => {
+      b.count = data.counts?.[b.id] || 0;
+      let c = root.querySelectorAll(".vol .bkc")[k];
+      if (c) depth(c, b.count);
+    });
+    node.append(btn(null, "Días activos · " + (data.days || 0), () => archive(true)));
+    for (let e of data.moments || []) {
+      let b = btn(
+        null,
+        e.capsule === now
+          ? "Cápsula"
+          : +now.slice(0, 4) - +e.d.slice(0, 4) === 1
+            ? "Hoy hace un año"
+            : "Tal día como hoy",
+        () => visit(e),
+      );
+      b.append(el("span", "raw", " · " + (e.ti || e.excerpt || e.d).slice(0, 44)));
+      node.append(b);
+    }
+  }
+  async function archive(all) {
+    let m = panel("Archivo"),
+      month = input("month", today().slice(0, 7)),
+      q = input("search"),
+      cal = el("div", "calendar"),
+      out = el("div", "results"),
+      tags = el("div", "chips"),
+      pins = el("div", "chips");
+    q.placeholder = "#etiqueta";
+    m.bx.append(pins, month, cal, q, tags, out, m.close);
+    if (!all && S.mine)
+      m.bx.append(
+        btn(null, "Toda la biblioteca", () => {
+          m.ov.remove();
+          archive(true);
+        }),
+      );
+    let rows = all ? await libraryRows() : S.E;
+    if (!rows) return (out.textContent = "Sin conexión");
+    let labels = (e) =>
+      [e.ti, e.st, e.t, e.cfg?.tags]
+        .join(" ")
+        .toLowerCase()
+        .match(/#[\p{L}\p{N}_-]+/gu) || [];
+    let link = (e) =>
+      btn(
+        "raw",
+        e.d +
+          " · " +
+          (all ? (S.B.find((x) => x.id === e.book_id)?.title || "") + " · " : "") +
+          (e.ti || e.t || "—").slice(0, 50),
+        () => visit(e, m),
+      );
+    for (let e of rows.filter((e) => e.cfg?.pin)) pins.append(link(e));
+    for (let tag of new Set(rows.flatMap(labels)))
+      tags.append(
+        btn("raw", tag, () => {
+          q.value = tag;
+          draw();
+        }),
+      );
+    function draw() {
+      let v = q.value.trim().toLowerCase(),
+        list = rows.filter((e) => !v || labels(e).includes(v)),
+        start = new Date(month.value + "-01T12:00:00");
+      cal.replaceChildren();
+      out.replaceChildren();
+      if (month.value)
+        for (
+          let d = 1;
+          d <= new Date(start.getFullYear(), start.getMonth() + 1, 0).getDate();
+          d++
+        ) {
+          let day = month.value + "-" + String(d).padStart(2, "0"),
+            hits = list.filter((e) => e.d === day),
+            b = btn(null, String(d), () => visit(hits[0], m));
+          b.disabled = !hits.length;
+          if (d === 1) b.style.gridColumnStart = ((start.getDay() + 6) % 7) + 1;
+          b.style.setProperty("--heat", Math.min(0.55, 0.14 * hits.length));
+          cal.append(b);
+        }
+      list.filter((e) => v || e.d.startsWith(month.value)).forEach((e) => out.append(link(e)));
+    }
+    month.onchange = q.oninput = draw;
+    draw();
+  }
+  function intentions(e, touch) {
+    let date = input("date", e.cfg.capsule),
+      pin = input("checkbox"),
+      tags = input("text", e.cfg.tags || "");
+    let now = new Date();
+    date.min = dstr(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1));
+    pin.checked = !!e.cfg.pin;
+    tags.placeholder = "#lectura #viaje";
+    tags.maxLength = 160;
+    tags.oninput = () => {
+      e.cfg.tags = tags.value;
+      touch();
+    };
+    pin.onchange = () => {
+      if (pin.checked && S.E.filter((x) => x.id !== e.id && x.cfg?.pin).length >= 3) {
+        pin.checked = false;
+        return alert("Máximo tres cintas.");
+      }
+      e.cfg.pin = pin.checked;
+      touch();
+    };
+    date.onchange = () => {
+      if (date.value && !date.validity.valid) {
+        date.value = e.cfg.capsule || "";
+        return alert("Revisa las fechas.");
+      }
+      e.cfg.capsule = date.value;
+      touch();
+    };
+    function later(n) {
+      let y = now.getFullYear(),
+        m = now.getMonth() + n;
+      date.value = dstr(new Date(y, m, Math.min(now.getDate(), new Date(y, m + 1, 0).getDate())));
+      date.onchange();
+    }
+    return fold(
+      "Cintas, etiquetas y cápsulas",
+      lab("Fijar con cinta", pin),
+      lab("Etiquetas", tags),
+      lab("Recordar en una fecha o cumpleaños", date),
+      btn(null, "En un mes", () => later(1)),
+      btn(null, "En un año", () => later(12)),
+    );
+  }
+  function localExists(key) {
+    try {
+      return !!localStorage.getItem(key);
+    } catch {
+      return false;
+    }
+  }
+  function queueStatus() {
+    let box = root.querySelector(".pending");
+    if (!box) return;
+    let count =
+      S.E.filter((e) => e._d || e._s || e._conflict || (e.id && localExists("pd:" + e.id))).length +
+      Number(!!ld("pd:n" + S.bk.id));
+    box.textContent = count ? "Pendientes · " + count : navigator.onLine ? "" : "Sin conexión";
+    box.hidden = !box.textContent;
+  }
+  addEventListener("offline", queueStatus);
+  addEventListener("online", queueStatus);
+  root.addEventListener("beforeinput", (ev) => {
+    if (ev.target.matches("textarea")) {
+      if (ev.inputType === "insertFromPaste") snd("paste");
+      else if (ev.inputType?.startsWith("delete")) snd("erase");
+    }
+  });
+
+  // Voz. El navegador decodifica el formato nativo de MediaRecorder.
+  // Se conservan 120 ms a cada lado de la voz, sin cortar pausas internas.
+  function uploadError(x) {
+    return /413|415|mime|format|size|large|limit/i.test(
+      [x.status, x.statusCode, x.message].join(" "),
+    )
+      ? "Tamaño o formato no admitido. Fotos JPG, PNG, GIF, WebP o AVIF hasta 20 MB. Voz WAV hasta 12 MB."
+      : "No se pudo subir. Revisa la conexión y los permisos de Storage.";
+  }
+  function encodeVoice(buffer) {
+    let a = buffer.getChannelData(0),
+      rate = buffer.sampleRate,
+      start = 0,
+      end = a.length;
+    while (start < end && Math.abs(a[start]) < 0.012) start++;
+    if (start === end) return null;
+    while (end > start && Math.abs(a[end - 1]) < 0.012) end--;
+    a = a.subarray(Math.max(0, start - Math.floor(0.12 * rate)), end + Math.floor(0.12 * rate));
+    let bytes = a.length * 2,
+      v = new DataView(new ArrayBuffer(44 + bytes)),
+      bars = Array(32).fill(0);
+    function ascii(p, s) {
+      [...s].forEach((c, i) => v.setUint8(p + i, c.charCodeAt(0)));
+    }
+    ascii(0, "RIFF");
+    ascii(8, "WAVEfmt ");
+    ascii(36, "data");
+    for (let [p, x] of [
+      [4, 36 + bytes],
+      [16, 16],
+      [24, rate],
+      [28, rate * 2],
+      [40, bytes],
+    ])
+      v.setUint32(p, x, true);
+    for (let [p, x] of [
+      [20, 1],
+      [22, 1],
+      [32, 2],
+      [34, 16],
+    ])
+      v.setUint16(p, x, true);
+    for (let i = 0; i < a.length; i++) {
+      let k = Math.floor((i * 32) / a.length);
+      bars[k] = Math.max(bars[k], Math.abs(a[i]));
+      v.setInt16(44 + i * 2, cl(a[i], -1, 1) * 32767, true);
+    }
+    let peak = Math.max(...bars);
+    return {
+      blob: new Blob([v.buffer], { type: "audio/wav" }),
+      meta: {
+        bars: bars.map((x) => Math.round((x / peak) * 16)),
+        seconds: Math.max(1, Math.round(a.length / rate)),
+      },
+    };
+  }
+  function duration(seconds) {
+    return Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
+  }
+  let playing;
+  function player(v) {
+    let b = btn("voice"),
+      icon = el("span", null, "▷"),
+      wave = el("span", "wave"),
+      sound;
+    b.title = v.note || "Reproducir";
+    b.setAttribute("aria-label", tr("Reproducir") + " " + duration(v.seconds));
+    for (let h of Array.isArray(v.bars) ? v.bars.slice(0, 32) : []) {
+      let bar = el("i");
+      bar.style.height = cl(+h || 2, 2, 16) + "px";
+      wave.append(bar);
+    }
+    b.append(icon, wave, el("span", null, duration(v.seconds)));
+    b.onclick = async () => {
+      if (sound && !sound.paused) {
+        sound.pause();
+        return;
+      }
+      b.disabled = true;
+      try {
+        if (!sound) {
+          if (!/^[a-f0-9-]+\/[a-f0-9-]+\.wav$/i.test(v.path)) throw Error();
+          let r = await sb.storage.from("diary-voice").download(v.path);
+          if (r.error) throw r.error;
+          if (!b.isConnected) return;
+          sound = new Audio(URL.createObjectURL(r.data));
+          sound.onpause = () => (icon.textContent = "▷");
+          let observer = new MutationObserver(() => {
+            if (!b.isConnected) {
+              observer.disconnect();
+              sound.pause();
+              URL.revokeObjectURL(sound.src);
+              if (playing === sound) playing = null;
+            }
+          });
+          observer.observe(root, { childList: true, subtree: true });
+        }
+        playing?.pause();
+        playing = sound;
+        await sound.play();
+        icon.textContent = "Ⅱ";
+      } catch {
+        alert("No se pudo reproducir la nota.");
+      } finally {
+        b.disabled = false;
+      }
+    };
+    return b;
+  }
+  function recorder(e, touch, actions) {
+    let rec,
+      stream,
+      timer,
+      pending,
+      recBtn = btn(null, "Grabar"),
+      retry = btn(null, "Reintentar", upload),
+      note = input("text", e.cfg.voice?.note || ""),
+      sample = el("div"),
+      msg = el("p", "cap"),
+      remove = btn(null, "Quitar nota", () => {
+        if (!confirm("¿Quitar la nota de esta página?")) return;
+        delete e.cfg.voice;
+        note.value = "";
+        show();
+        touch();
+      });
+    let box = fold("Nota de voz · 90 s", sample, note, recBtn, retry, remove, msg);
+    note.maxLength = 160;
+    note.placeholder = "Contexto o transcripción";
+    note.oninput = () => {
+      if (e.cfg.voice) {
+        e.cfg.voice = { ...e.cfg.voice, note: note.value };
+        touch();
+      }
+    };
+    function show() {
+      sample.replaceChildren();
+      remove.hidden = !e.cfg.voice;
+      retry.hidden = !pending;
+      if (e.cfg.voice) sample.append(player(e.cfg.voice));
+    }
+    function lock(b) {
+      for (let x of [...actions, recBtn, retry, remove]) x.disabled = b;
+      if (!b && pending) for (let x of actions.slice(1)) x.disabled = true;
+    }
+    function release() {
+      clearTimeout(timer);
+      stream?.getTracks().forEach((t) => t.stop());
+      stream = null;
+    }
+    let observer = new MutationObserver(() => {
+      if (!box.isConnected) {
+        observer.disconnect();
+        release();
+      }
+    });
+    observer.observe(root, { childList: true, subtree: true });
+    async function upload() {
+      if (!pending) return;
+      lock(true);
+      msg.textContent = "Subiendo…";
+      try {
+        let path = S.user.id + "/" + crypto.randomUUID() + ".wav",
+          r = await sb.storage
+            .from("diary-voice")
+            .upload(path, pending.blob, { contentType: "audio/wav" });
+        if (r.error) throw r.error;
+        if (!box.isConnected) return;
+        e.cfg.voice = { ...pending.meta, path, note: note.value };
+        pending = null;
+        touch();
+        msg.textContent = "";
+      } catch (x) {
+        msg.textContent = uploadError(x);
+      } finally {
+        lock(false);
+        show();
+      }
+    }
+    recBtn.onclick = async () => {
+      if (rec?.state === "recording") {
+        recBtn.disabled = true;
+        rec.stop();
+        release();
+        return;
+      }
+      if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
+        msg.textContent = "Micrófono no disponible. Usa HTTPS y un navegador compatible.";
+        return;
+      }
+      lock(true);
+      try {
+        audio();
+        playing?.pause();
+        stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        if (!box.isConnected) return release();
+        let chunks = [];
+        rec = new MediaRecorder(stream);
+        rec.ondataavailable = (ev) => {
+          if (ev.data.size) chunks.push(ev.data);
+        };
+        rec.onstop = async () => {
+          release();
+          lock(true);
+          recBtn.textContent = "Grabar";
+          if (!box.isConnected) return;
+          try {
+            let data = await AC.decodeAudioData(await new Blob(chunks).arrayBuffer());
+            pending = encodeVoice(data);
+            if (!pending) throw Error();
+            await upload();
+          } catch {
+            msg.textContent = "No se detectó voz o el audio no es compatible.";
+            lock(false);
+          }
+        };
+        rec.start();
+        recBtn.textContent = "Detener";
+        recBtn.disabled = false;
+        msg.textContent = "Grabando…";
+        timer = setTimeout(() => recBtn.click(), 90000);
+      } catch {
+        release();
+        lock(false);
+        msg.textContent = "Revisa el permiso del micrófono.";
+      }
+    };
+    box.hasPending = () => !!pending;
+    show();
+    return box;
+  }
+
   // Arranque: si faltan las claves de Supabase, avisa; si no, comprueba la sesión y muestra
   //   // la pantalla que toca (acceso, recuperar contraseña o diario).
   if (!sb) {
@@ -4311,9 +6088,7 @@
     return;
   }
   // Error que Supabase deja en la dirección cuando un enlace del correo caducó o ya se usó.
-  var hashErr = new URLSearchParams(location.hash.replace(/^#/, "")).get(
-    "error_code",
-  );
+  var hashErr = new URLSearchParams(location.hash.replace(/^#/, "")).get("error_code");
   sb.auth.getSession().then(function (r) {
     S.user = r.data.session ? r.data.session.user : null;
     if (hashErr && !S.user) {

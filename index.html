@@ -7,23 +7,26 @@
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
     <!-- Título de la pestaña del navegador -->
-    <title>Pensamientos</title>
+    <title>Pensamientos · Diario personal</title>
+    <meta name="description" content="Escribe tu diario personal, añade fotos y organiza tus recuerdos en libros con portada propia." />
+    <link rel="preload" as="font" type="font/woff2" href="newsreader.woff2" crossorigin />
     <!-- Tipografías de Google Fonts: Caveat, Shadows Into Light, Patrick Hand y Newsreader -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&family=Shadows+Into+Light&family=Patrick+Hand&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap"
-      rel="stylesheet"
+      rel="stylesheet" media="print" onload="this.media='all'"
     />
-    <!-- Librería de Supabase (base de datos y cuentas). Debe cargarse antes de app.js -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+    <!-- Supabase JS 2.119.2. Librería de Supabase (base de datos y cuentas). Debe cargarse antes de app.js -->
+    <script defer src="supabase.js"></script>
     <!-- Diseño de toda la aplicación -->
     <link rel="stylesheet" href="estilo.css" />
   </head>
   <body>
     <!-- Aquí dibuja app.js toda la interfaz -->
     <div id="root"></div>
+    <button type="button" id="leaveQuiet" hidden>Salir</button>
     <!-- Lógica de la aplicación (se carga al final para que #root ya exista) -->
-    <script src="app.js"></script>
+    <script defer src="app.js"></script>
   </body>
 </html>
