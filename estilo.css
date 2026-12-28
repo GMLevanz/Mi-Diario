@@ -177,6 +177,12 @@ a {
 .p-plain {
   background-image: none;
 }
+@font-face {
+  font-family: Caveat;
+  src: url("caveat.ttf") format("truetype");
+  font-weight: 400 500;
+  font-display: swap;
+}
 /* La hoja se escala entera. Mantener el texto alineado con la cuadrícula. */
 .tx,
 .box textarea {

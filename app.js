@@ -851,19 +851,37 @@
     return align(Math.max(0, S.E.length - 1));
   }
 
-  // Algunos navegadores integrados escalan el texto incluso con text-size-adjust.
-  // Medir 1 em y un renglón fuera del libro, sin su transform ni correcciones previas.
+  // En Caveat regular la M avanza 720 de 1000 unidades. Medimos diez letras
+  // a 25 px (180 px) y un renglón, sin la escala del libro ni ajustes previos.
+  var caveatReady = false, textProbe;
+  var textObserver = window.ResizeObserver && new ResizeObserver(function () {
+    if (FW && textProbe.isConnected) measure();
+  });
+  if (document.fonts && document.fonts.load) {
+    document.fonts.load('400 25px "Caveat"', "M").then(function (faces) {
+      caveatReady = faces.length > 0;
+      if (FW) measure();
+    }).catch(function () {
+      // Si la fuente local falla, conservar la medición en em.
+    });
+  }
   function calibrateText() {
-    var probe = el("div", "tx", ".");
-    probe.style.cssText =
-      "position:absolute;visibility:hidden;left:0;top:0;width:1em;white-space:nowrap;" +
-      "--fs:100px;--lh:100px;--font-factor:1;--line-factor:1";
-    root.appendChild(probe);
-    var size = probe.getBoundingClientRect();
-    probe.remove();
+    if (!FW) return;
+    if (!textProbe) {
+      textProbe = el("div", "tx", "MMMMMMMMMM");
+      textProbe.style.cssText =
+        "position:absolute;visibility:hidden;left:0;top:0;white-space:nowrap;" +
+        "font-family:Caveat;font-weight:400;font-kerning:none;letter-spacing:0;" +
+        "--fs:25px;--lh:32px;--font-factor:1;--line-factor:1";
+      // Detectar cambios tardíos del navegador sin observar el texto ya corregido.
+      if (textObserver) textObserver.observe(textProbe);
+    }
+    textProbe.style.width = caveatReady ? "max-content" : "1em";
+    if (!textProbe.isConnected) root.appendChild(textProbe);
+    var size = textProbe.getBoundingClientRect();
     if (!size.width || !size.height) return;
-    root.style.setProperty("--font-factor", 100 / size.width);
-    root.style.setProperty("--line-factor", 100 / size.height);
+    root.style.setProperty("--font-factor", (caveatReady ? 180 : 25) / size.width);
+    root.style.setProperty("--line-factor", 32 / size.height);
   }
 
   /* medir dónde cae la línea base de la letra para que los renglones coincidan */
@@ -892,9 +910,7 @@
     root.style.setProperty("--cv", p.cover);
     measure();
     if (document.fonts && document.fonts.load)
-      document.fonts.load(FONTS[f] + 'px "' + f + '"').then(function () {
-        measure();
-      });
+      document.fonts.load(FONTS[f] + 'px "' + f + '"').then(measure, measure);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
     setTimeout(measure, 700);
   }
