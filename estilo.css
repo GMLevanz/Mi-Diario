@@ -177,11 +177,17 @@ a {
 .p-plain {
   background-image: none;
 }
+/* La hoja se escala entera. Mantener el texto alineado con la cuadrícula. */
+.tx,
+.box textarea {
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+}
 /* Texto manuscrito de la página, fecha (.dt) y fotografías (.fig) */
 .tx {
   font-family: var(--hf, "Caveat", "Segoe Script", cursive);
-  font-size: var(--fs, 26px);
-  line-height: var(--lh);
+  font-size: calc(var(--fs, 26px) * var(--font-factor, 1));
+  line-height: calc(var(--lh) * var(--line-factor, 1));
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -515,7 +521,7 @@ a {
   border: 1px solid var(--rule);
   border-radius: 4px;
   padding: 0 12px;
-  font: var(--fs, 26px)/32px var(--hf, "Caveat", cursive);
+  font: calc(var(--fs, 26px) * var(--font-factor, 1)) / calc(var(--lh) * var(--line-factor, 1)) var(--hf, "Caveat", cursive);
   color: var(--pen);
   background-color: var(--paper);
   background-image: linear-gradient(

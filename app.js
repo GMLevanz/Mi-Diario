@@ -851,8 +851,24 @@
     return align(Math.max(0, S.E.length - 1));
   }
 
+  // Algunos navegadores integrados escalan el texto incluso con text-size-adjust.
+  // Medir 1 em y un renglón fuera del libro, sin su transform ni correcciones previas.
+  function calibrateText() {
+    var probe = el("div", "tx", ".");
+    probe.style.cssText =
+      "position:absolute;visibility:hidden;left:0;top:0;width:1em;white-space:nowrap;" +
+      "--fs:100px;--lh:100px;--font-factor:1;--line-factor:1";
+    root.appendChild(probe);
+    var size = probe.getBoundingClientRect();
+    probe.remove();
+    if (!size.width || !size.height) return;
+    root.style.setProperty("--font-factor", 100 / size.width);
+    root.style.setProperty("--line-factor", 100 / size.height);
+  }
+
   /* medir dónde cae la línea base de la letra para que los renglones coincidan */
   function measure() {
+    calibrateText();
     var p = el("div", "tx"),
       s = document.createElement("span");
     p.style.cssText = "position:absolute;visibility:hidden;left:0;top:0;width:200px";
@@ -2941,6 +2957,9 @@
       "px";
   }
   addEventListener("resize", fitStage);
+  addEventListener("resize", function () {
+    if (FW) measure();
+  });
   // Ventana para compartir un libro: activa o desactiva el enlace público de solo lectura.
   function openShare(b) {
     b =
