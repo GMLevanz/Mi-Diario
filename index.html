@@ -2,32 +2,35 @@
 <html lang="es">
   <head>
     <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover"
-    />
-    <!-- Título de la pestaña del navegador -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- Datos del diario -->
     <title>Pensamientos · Diario personal</title>
-    <meta name="description" content="Escribe tu diario personal, añade fotos y organiza tus recuerdos en libros con portada propia." />
-    <link rel="preload" as="font" type="font/woff2" href="newsreader.woff2" crossorigin />
-    <link rel="preload" as="font" type="font/ttf" href="caveat.ttf" crossorigin />
+    <meta
+      name="description"
+      content="Escribe tu diario personal, añade fotos y organiza tus recuerdos en libros con portada propia."
+    />
+
+    <!-- Fuentes locales de la interfaz y de las páginas manuscritas -->
+    <link rel="preload" as="font" type="font/woff2" href="fuentes/newsreader.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/ttf" href="fuentes/caveat.ttf" crossorigin />
     <!-- Tipografías adicionales de Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Shadows+Into+Light&family=Patrick+Hand&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap"
-      rel="stylesheet" media="print" onload="this.media='all'"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
-    <!-- Supabase JS 2.119.2. Librería de Supabase (base de datos y cuentas). Debe cargarse antes de app.js -->
-    <script defer src="supabase.js"></script>
-    <!-- Diseño de toda la aplicación -->
-    <link rel="stylesheet" href="estilo.css?v=lector-2" />
+
+    <link rel="stylesheet" href="estilo.css?v=modulos-1" />
   </head>
   <body>
-    <!-- Aquí dibuja app.js toda la interfaz -->
     <div id="root"></div>
     <button type="button" id="leaveQuiet" hidden>Salir</button>
-    <!-- Lógica de la aplicación (se carga al final para que #root ya exista) -->
-    <script defer src="app.js?v=lector-2"></script>
+
+    <!-- Los scripts diferidos se ejecutan en orden. El diario necesita el cliente de Supabase. -->
+    <script defer src="supabase.js"></script>
+    <script type="module" src="app.js?v=modulos-1"></script>
   </body>
 </html>
