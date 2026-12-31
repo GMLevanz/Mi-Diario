@@ -21,7 +21,7 @@
     <script defer src="vendor/supabase.js"></script>
     <!-- Diseño de toda la aplicación -->
     <link rel="stylesheet" href="css/base.css" />
-    <link rel="stylesheet" href="css/lector.css?v=20261231" />
+    <link rel="stylesheet" href="css/lector.css?v=20261231-2" />
     <link rel="stylesheet" href="css/acceso.css" />
     <link rel="stylesheet" href="css/formularios.css" />
     <link rel="stylesheet" href="css/portada.css" />
@@ -30,6 +30,14 @@
     <link rel="stylesheet" href="css/interfaz.css" />
     <link rel="stylesheet" href="css/adaptaciones.css" />
     <link rel="stylesheet" href="css/guia.css" />
+    <style>
+      /* La corrección se aplica al texto, sin mover la cuadrícula ni las fotos. */
+      #root .tx {
+        line-height: var(--reader-line, var(--lh));
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+      }
+    </style>
   <link rel='stylesheet' href='css/vocabulario.css' />
     <script defer src='js/vocabulario.js'></script>
   </head>
@@ -47,6 +55,6 @@
     <script defer src="js/borrador-guia.js"></script>
     <script defer src="js/pdf.js"></script>
     <script defer src="js/guia.js"></script>
-    <script defer src="js/app.js?v=20261231"></script>
+    <script defer src="js/app.js?v=20261231-2"></script>
   </body>
 </html>
