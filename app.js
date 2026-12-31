@@ -312,6 +312,7 @@
     "No se pudo conectar. Revisa tu URL y tu clave de Supabase.":
       "Couldn’t connect. Check your Supabase URL and key.",
     "Este diario no existe o es privado.": "This diary doesn’t exist or is private.",
+    "Tus escritos están cifrados de extremo a extremo.": "Your writing is end-to-end encrypted.",
     "Mi biblioteca": "My library",
     Biblioteca: "Library",
     "+ nuevo libro": "+ new book",
@@ -1720,6 +1721,7 @@
   // Página pública de presentación («Pensamientos») para quien aún no ha entrado.
   function landingIcon(name) {
     var paths = {
+      lock: "M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3",
       feather: "M3 22 17 8M6 19C3 8 13 3 22 2c0 4-1 7-3 10l-5 1 3 1c-3 4-6 5-11 5Z",
       book: "M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15",
       journal: "M5 3h14v18H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM7 3v18m5-18v8l2-2 2 2V3",
@@ -1953,6 +1955,14 @@
         page.setSelectionRange(page.value.length, page.value.length);
       }
     }
+    if (coaching && stage.classList.contains("open")) {
+      const advance=coachAt(root,[
+        [null,"Escribe en los renglones de hoy. Tu texto se guardará automáticamente."],
+        [null,"Toca «editar» en tu página para añadir un título, una foto o una nota de voz."]
+      ]);
+      stage.addEventListener("input",ev=>{if(ev.target.matches(".live"))advance(0);},{once:true});
+      root.scrollTop=0;
+    }
     if (question) suggest(true, question);
   }
   function dailyNote() {
@@ -1998,9 +2008,9 @@
       go=btn("go",data?"Desbloquear":"Cifrar mi diario");
     root.replaceChildren(card);
     card.append(el("h1",null,data?"Diario bloqueado":"Protege tu diario"),
-      el("p","sub",data?"Introduce tu frase de cifrado.":"Elige una frase única de 16 caracteres o más, distinta de tu contraseña. Guárdala en un gestor. Si la pierdes, no podrás recuperar tus escritos."),
+      el("p","sub",data?"Introduce tu frase de cifrado.":"Elige una frase única de 16 caracteres o más, distinta de tu contraseña. Guárdala en un gestor de contraseñas."),
       pass);
-    if (!data) card.append(repeat,el("p","note","Se cifrarán tus libros y adjuntos. Conserva tu respaldo. Los enlaces anteriores dejarán de funcionar. Los originales seguirán en Storage. Los adjuntos cifrados sin vínculos se eliminan al desbloquear tras 24 h. Sincroniza tus otros equipos."));
+    if (!data) card.append(repeat,el("p","keyWarning",LANG==="en"?"If you lose this phrase, you will permanently lose access to your encrypted diary. Neither we nor a password reset can recover it.":"Si pierdes esta frase, perderás para siempre el acceso a tu diario cifrado. No podemos recuperarla, ni siquiera si restableces tu contraseña."),el("p","note","Se cifrarán tus libros y adjuntos. Conserva tu respaldo. Los enlaces anteriores dejarán de funcionar. Los originales seguirán en Storage. Los adjuntos cifrados sin vínculos se eliminan al desbloquear tras 24 h. Sincroniza tus otros equipos."));
     card.append(go,status,btn("lnk","Salir",()=>sb.auth.signOut()));
     pass.focus();
     return new Promise(resolve=>{
@@ -2219,6 +2229,7 @@
   /* ---------- biblioteca ---------- */
   // Biblioteca: estantería con los libros del diario (crear, abrir, ordenar, compartir).
   function library() {
+    stopCoach();
     stopRoom();
     quiet(false);
     stage = null;
@@ -2299,6 +2310,7 @@
     const desk = el("section", "desk");
     desk.append(sh);
     if (S.mine) desk.append(dailyNote());
+    if (S.mine) ft.append(privacyLine());
     w.append(h, desk, ft);
     root.appendChild(w);
     if (S.mine) {
@@ -2989,98 +3001,178 @@
   // ---------- Tutorial de bienvenida ----------
   // Una vez por cuenta y dispositivo para esta edición, incluso si ya vio la anterior.
   function tourKey() {
-    return "pd_onb:guia2:" + S.user.id;
+    return "pd_onb:guia3:" + S.user.id;
   }
+  let coaching = false;
+  function stopCoach() {
+    coaching=false;
+    root.querySelectorAll(".coach").forEach(node=>node.remove());
+    root.querySelectorAll(".coached").forEach(node=>node.classList.remove("coached"));
+  }
+  function coachAt(parent, steps) {
+    if(!coaching) return;
+    const panel=el("aside","coach"), msg=el("span"), onward=btn(null,"Siguiente",()=>show(step+1));
+    let step=0;
+    panel.append(msg,onward,btn(null,"Omitir guía",stopCoach));
+    parent.prepend(panel);
+    function show(i){
+      if(!coaching || !panel.isConnected) return;
+      const previous=steps[step][0];
+      previous?.classList.remove("coached");
+      if(i>=steps.length) return stopCoach();
+      step=i;
+      const [target,copy]=steps[i];
+      msg.textContent=copy;
+      onward.hidden=steps.length===1;
+      onward.textContent=i===steps.length-1?"Terminar":"Siguiente";
+      if(target?.tagName==="DETAILS")target.open=true;
+      target?.classList.add("coached");
+      if(i && target) target.scrollIntoView({block:"center"});
+    }
+    show(0);
+    return (from)=>{if(step===from && step+1<steps.length)show(step+1);};
+  }
+
+  function privacyLine() {
+    const line = el("p", "privacyLine", "Tus escritos están cifrados de extremo a extremo.");
+    line.prepend(landingIcon("lock"));
+    return line;
+  }
+
+  // La práctica usa solo memoria. Nunca asigna su contenido a los libros de S.
   function openTour() {
-    const first = !S.B.length,
-      book = currentBook(),
-      key = tourKey(),
-      cards = [
-        [
-          "feather",
-          first ? "Bienvenido a Pensamientos" : "Qué bueno verte de nuevo",
-          first
-            ? "Te acompaño en tu primera página. Puedes saltarte esta guía y volver a ella desde la biblioteca."
-            : "Te enseño dónde está cada cosa. Puedes omitir la guía y volver a abrirla cuando quieras.",
-        ],
-        [
-          "journal",
-          first ? "Elige tu primer cuaderno" : "Vuelve a tu cuaderno",
-          first
-            ? "Pulsa «Crear mi primer libro» y ponle un título. Si aún no sabes qué papel o tinta elegir, podrás cambiarlos después."
-            : "Toca una portada para abrir el libro. Con «Escribir hoy» te llevo a la página de hoy de tu último libro abierto.",
-        ],
-        [
-          "book",
-          "Empieza con una frase",
-          "Escribe sobre los renglones. Si te cuesta empezar, prueba la pregunta del día. Tus palabras se guardan mientras escribes.",
-        ],
-        [
-          "photo",
-          "El resto puede esperar",
-          "En «editar» puedes guardar una foto o tu voz. Cuando quieras releer algo, abre «más» y elige «Encontrar páginas».",
-        ],
-      ];
-    if (!first && !book)
-      cards[1][2] =
-        "Tus libros están cerrados. Puedes leerlos, reabrir uno desde «Opciones del libro» o empezar otro.";
-    const box = sheet("tour", "Tutorial de bienvenida"),
-      head = el("header"),
-      count = el("span", "tn"),
-      skip = btn("skip", "Omitir tutorial", () => finish(false)),
-      card = el("section", "tourCard"),
-      row = el("footer"),
-      dots = el("div", "dots"),
-      back = btn(null, "Anterior", () => go(-1)),
-      next = btn("enter", "Siguiente", () => go(1));
-    let n = 0;
-    head.append(count, skip);
-    row.append(back, dots, next);
-    card.setAttribute("aria-live", "polite");
-    card.setAttribute("aria-atomic", "true");
-    box.append(head, card, row);
-    box.oncancel = () => sd(key, 1);
-    box.onclose = () => {
-      box.remove();
-    };
-    function finish(start) {
-      sd(key, 1);
+    const key = tourKey(), box = sheet("tour practice", "Tutorial de bienvenida");
+    let n = 0, title = "", text = "", heading = "", color = "#344d48", photo = "", size = 65, lined = true;
+    const count = el("span","tn"), head = el("header"), body = el("section"),
+      foot = el("footer"), back = btn(null,"Anterior",()=>go(n-1)),
+      next = btn("enter","Siguiente",()=>go(n+1)), index = el("select"),
+      progress = el("progress"), status = el("p","practiceStatus");
+    head.append(count,btn("skip","Omitir guía",()=>box.close()));
+    foot.append(back,next);
+    status.setAttribute("role","status");
+    index.setAttribute("aria-label","Ir a una sección de la guía");
+    progress.setAttribute("aria-label","Progreso de la guía");
+    const say = s => status.textContent = s;
+    const action = (s,f) => btn("tryIt",s,f);
+    function fieldFor(label,value,change) {
+      const x = input("text",value);
+      x.autocomplete = "off";
+      x.maxLength = 90;
+      x.oninput = ()=>change(x.value);
+      return lab(label,x);
+    }
+    function paper() {
+      const p = el("div","practicePaper raw" + (lined?" ruled":""));
+      p.append(el("strong",null,heading || title || "Hoy"),el("div",null,text || "La luz entró por la ventana."));
+      return p;
+    }
+    function explore(items) {
+      const group = el("div","practiceChoices");
+      for(const [name,copy] of items) {
+        const b = btn(null,name,()=>{
+          for(const item of group.children) item.setAttribute("aria-pressed",String(item===b));
+          say(copy);
+        });
+        group.append(b);
+      }
+      body.append(group);
+    }
+    function startGuided(){
       box.close();
-      if (start) {
-        if (first || book) writeToday();
-      }
+      coaching=true;
+      writeToday();
     }
-    function go(dir) {
-      if (n + dir < 0) return;
-      if (n + dir >= cards.length) return finish(true);
-      n += dir;
-      draw();
-      next.focus();
+    const steps = [
+      ["Mi biblioteca","Aquí se reúnen tus libros. Vamos a probar uno de principio a fin. Nada de lo que escribas o elijas en esta práctica se guardará ni se enviará.",()=>{
+        body.append(privacyLine(), action("Crear un libro de prueba",()=>go(1)),btn(null,"Guiarme en mi diario · los cambios se guardan",startGuided));
+      }],
+      ["Portada","Dale un título y toca el color para cambiar la portada. En tu biblioteca, «Opciones del libro» te permite volver a editarla.",()=>{
+        const cover = action("",()=>go(2)), ink = input("color",color);
+        cover.className="practiceCover raw";
+        function paint(){cover.textContent=title.trim() || "Mi cuaderno";cover.style.backgroundColor=color;cover.style.color=tc(color);}
+        ink.oninput=()=>{color=ink.value;paint();};
+        paint();
+        body.append(fieldFor("Título",title,v=>{title=v;paint();}),lab("Color de portada",ink),cover);
+        say("Toca la portada para abrir el libro.");
+      }],
+      ["Escribir hoy","Escribe en los renglones. En tu diario, «Escribir hoy» abre la página del día y guarda tus cambios automáticamente. Aquí solo estás practicando.",()=>{
+        const t=el("textarea","practicePaper ruled");
+        t.value=text;
+        t.placeholder="¿Qué momento de hoy te gustaría recordar?";
+        t.setAttribute("aria-label","Texto de práctica");
+        t.oninput=()=>{text=t.value;say(text.trim()?"Ahora pulsa «editar» para darle un título.":"");};
+        body.append(t,action("editar",()=>go(3)));
+      }],
+      ["Editar página","Cambia el título y el texto. En el editor completo también puedes ajustar la fecha y el subtítulo. Pulsa «Listo» para ver el resultado.",()=>{
+        const t=el("textarea","practicePaper ruled");
+        t.value=text;t.placeholder="Escribe una frase…";t.setAttribute("aria-label","Editar texto de práctica");
+        t.oninput=()=>text=t.value;
+        body.append(fieldFor("Título de la página",heading,v=>heading=v),t,action("Listo",()=>go(4)));
+      }],
+      ["Fondo y papel","Abre «Fondo y papel» en el editor. Prueba a quitar los renglones y observa tu página.",()=>{
+        const p=paper();
+        body.append(p,action(lined?"Papel liso":"Papel rayado",()=>{lined=!lined;go(n);}));
+      }],
+      ["Fotografías de la página","En «editar», abre «Fotografías de la página». Elige una imagen o prueba con la muestra. Ajusta el tamaño. En el diario también puedes moverla y girarla.",()=>{
+        const file=input("file"), img=el("img"), range=input("range"), preview=el("div","practicePhoto");
+        file.accept="image/jpeg,image/png,image/webp";
+        img.alt="Vista previa";range.min=25;range.max=100;range.value=size;
+        range.oninput=()=>{size=range.value;img.style.width=size+"%";};
+        const controls=lab("Tamaño",range);
+        function show(src){
+          if(photo && photo!==src) URL.revokeObjectURL(photo);
+          photo=src;preview.hidden=controls.hidden=!src;
+          if(src){img.src=src;range.oninput();say("Solo se muestra en este dispositivo.");}
+        }
+        img.onerror=()=>{show("");say("No se pudo abrir la foto. Prueba con otra.");};
+        file.onchange=()=>{if(file.files[0])show(URL.createObjectURL(file.files[0]));};
+        preview.append(img);
+        body.append(lab("Añadir fotografía",file),action("Usar imagen de muestra",()=>show("data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240"><rect width="400" height="240" fill="#efcfad"/><circle cx="265" cy="92" r="48" fill="#fff2cd"/><path fill="#819490" d="M0 100 70 48 192 136 320 85 400 115V240H0Z"/><path fill="#35565b" d="M0 73 180 158 400 125V240H0Z"/><path fill="#94b6b7" d="M0 160H400V240H0Z"/><path stroke="#fff2cd" stroke-width="3" d="M230 171h72m-61 9h46m-64 12h87m-66 15h39"/></svg>'))),preview,controls);
+        show(photo);
+      }],
+      ["Nota de voz","En «editar», abre «Nota de voz · 90 s». Prueba el orden de los controles sin encender el micrófono.",()=>{
+        const b=action("Grabar",()=>{b.textContent="Detener";say("Simulación en curso. Pulsa Detener.");b.onclick=()=>{b.remove();say("Al terminar, escucha la toma antes de decidir.");const options=el("div","practiceChoices");options.append(action("Guardar audio",()=>{say("En el diario se adjuntaría la toma a esta página.");options.remove();}),action("Descartar toma",()=>go(n)));body.append(options);};});
+        body.append(b);
+      }],
+      ["Pasar páginas","Usa «+ nueva página» para seguir escribiendo. Vuelve a la primera con «anterior».",()=>{
+        const p=paper(), prev=btn(null,"‹ anterior",()=>go(n)), add=action("+ nueva página",()=>{p.replaceChildren(el("em",null,"Página 2"));prev.disabled=false;add.disabled=true;say("Pulsa «‹ anterior» para volver.");});
+        prev.disabled=true;body.append(p,add,prev);
+      }],
+      ["Encontrar páginas","En «más ⋯», elige «Encontrar páginas». Prueba «buscar» con una palabra de tu página.",()=>{
+        const p=paper(), q=input("search");
+        q.oninput=()=>{p.hidden=!p.textContent.toLowerCase().includes(q.value.trim().toLowerCase());say(p.hidden?"Sin coincidencias. Prueba otra palabra.":"1 página encontrada.");};
+        body.append(lab("buscar",q),p);
+        explore([["índice","Salta a una página de este libro."],["Archivo","Consulta el calendario. Desde la biblioteca, el Archivo reúne todos los libros."]]);
+      }],
+      ["Escribir","Abre «más ⋯» y luego «Escribir». Toca cada opción para conocerla.",()=>explore([
+        ["Ideas","Elige una pregunta para empezar cuando te falten palabras."],["No enviar","Escribe un borrador aparte antes de decidir si lo llevas al diario."],["Colecciones","Reúne páginas por etiquetas. Añade etiquetas como #viaje al editar."],["Historial local","Revisa versiones y cambios pendientes en este dispositivo."]])],
+      ["Lectura y ambiente","En «más ⋯», abre «Lectura y ambiente». Explora las tres opciones.",()=>explore([
+        ["Solo papel","Oculta los controles para leer sin distracciones. Pulsa «Salir» para volver."],["apariencia","Ajusta el aspecto de la lectura."],["Ambiente","Elige el ambiente que prefieras para escribir."]])],
+      ["Libro y privacidad","En «más ⋯», abre «Libro y privacidad». Aquí puedes explorar sin compartir ni descargar nada.",()=>explore([
+        ["ajustes del libro","Cambia la portada, la letra, el papel o la tinta del libro."],["compartir","El enlace contiene la clave del libro. Compártelo solo con personas de confianza. Para separar páginas privadas, usa otro libro."],["Notas al margen","Consulta las notas asociadas al libro."],["pdf","El PDF descargado queda sin cifrar. Guárdalo en un lugar seguro."]])],
+      ["Preferencias","Vuelve a «‹ biblioteca» y abre «Preferencias». Toca una opción para conocerla.",()=>explore([
+        ["Bloquear diario","Para volver a leer tendrás que introducir la frase. En equipos compartidos cierra también las demás pestañas."],["descargar todo","El JSON no está cifrado y no incluye los archivos adjuntos. Protege la copia y conserva los originales."],["importar copia","Usa una copia JSON compatible para importar tus escritos."],["Limpiar adjuntos sin uso","Revisa los cambios pendientes en tus otros dispositivos antes de limpiar archivos."]])],
+      ["Tu primera página","La práctica se descartará al salir. Si eliges escribir, te guiaré en tu diario real y los cambios se guardarán. Abre «Guía» en tu biblioteca para repetir cualquier sección. Guarda tu frase de cifrado fuera del diario. Si la pierdes, no podremos recuperarla.",()=>{
+        body.append(privacyLine(),action(currentBook()?"Escribir hoy":S.B.length?"+ nuevo libro":"Crear mi primer libro",startGuided));
+      }]
+    ];
+    steps.forEach(([name],i)=>index.add(new Option((i+1)+" · "+name,String(i))));
+    index.onchange=()=>go(Number(index.value));
+    progress.max=steps.length;
+    box.append(head,progress,index,body,status,foot);
+    function go(i) {
+      if(i>=steps.length) return box.close();
+      n=i;index.value=String(n);progress.value=n+1;
+      count.textContent="Práctica · "+(n+1)+" / "+steps.length;
+      back.disabled=!n;next.textContent=n===steps.length-1?"Mi biblioteca":"Siguiente";
+      const [name,copy,draw]=steps[n], h=el("h2",null,name);
+      h.tabIndex=-1;
+      body.replaceChildren(h,el("p",null,copy));say("");draw();
+      if(box.open) h.focus({preventScroll:true});
+      box.scrollTop=0;
     }
-    function draw() {
-      const [icon, title, copy] = cards[n];
-      count.textContent = "Paso " + (n + 1) + " de " + cards.length;
-      card.replaceChildren(landingIcon(icon), el("h2", null, title), el("p", null, copy));
-      dots.replaceChildren(...cards.map((_, i) => el("i", i === n ? "on" : null)));
-      back.disabled = n === 0;
-      next.textContent =
-        n < cards.length - 1
-          ? "Siguiente"
-          : first
-            ? "Crear mi primer libro"
-            : book
-              ? "Escribir hoy"
-              : "Mi biblioteca";
-    }
-    box.onkeydown = (ev) => {
-      if (ev.key === "ArrowLeft" || ev.key === "ArrowRight") {
-        ev.preventDefault();
-        go(ev.key === "ArrowLeft" ? -1 : 1);
-      }
-    };
-    draw();
-    box.showModal();
-    next.focus();
+    box.onclose=()=>{if(photo) URL.revokeObjectURL(photo);sd(key,1);box.remove();};
+    go(0);box.showModal();
   }
   // FW: marco que contiene el libro abierto y lo escala para que quepa en pantalla.
   var FW = null;
@@ -3864,6 +3956,7 @@
     inn.appendChild(stage);
     FW.appendChild(inn);
     root.append(FW, hint, bar, b2);
+    if (S.mine) root.append(privacyLine());
     if (ed) {
       let pending = btn("pending whisper", "", async () => {
         await flushLive();
@@ -4259,6 +4352,17 @@
       fm,
       row,
     );
+    if (guided && coaching) {
+      coachAt(m.bx,[
+        [tt,"Pon un título a tu libro. Estos cambios son reales."],
+        [cv.row,"Elige el color de la portada. También puedes ajustar la letra, el papel y la tinta."],
+        [sv,"Pulsa Guardar para abrir la página de hoy."]
+      ]);
+
+
+      cx.addEventListener("click",stopCoach);
+      m.ov.addEventListener("keydown",e=>{if(e.key==="Escape")stopCoach();});
+    }
     tt.focus();
   }
 
@@ -5248,6 +5352,18 @@
       fm,
       row,
     );
+    if(coaching){
+      coachAt(m.bx,[
+        [ti,"Pon un título a esta página o pasa al siguiente paso."],
+        [d1,"Elige una foto para subirla a tu diario. Puedes saltarte este paso."],
+        [d2,"Prueba otro papel o elige un fondo para esta página."],
+        [voiceBox,"Si quieres, graba una nota de voz. Escúchala y decide si guardarla."],
+        [bdone,"Pulsa Listo. En «más ⋯» encontrarás el índice, la búsqueda y las opciones del libro."]
+      ]);
+
+
+      bdone.addEventListener("click",stopCoach);
+    }
     // La medición respeta los renglones y el historial de recuperación.
     fit(!pre?.scratchKey);
     if (pre && !pre.review && (pre.t || pre.ti)) dirty = true;
