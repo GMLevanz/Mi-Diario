@@ -62,6 +62,7 @@
     if (l === "en" || l === "es") return l;
     return /^en/i.test(navigator.language || "") ? "en" : "es";
   })();
+  EN["Ir al final"] = "Go to end";
   // Traduce un texto si el idioma es inglés (conserva los espacios de los extremos).
   function tr(s, language = LANG) {
     if (language !== "en" || typeof s !== "string") return s;
@@ -222,7 +223,9 @@
     bar,
     prev,
     cnt,
-    next;
+    next,
+    coverEnd,
+    readerEnd;
   // Crea un elemento HTML: etiqueta, clase (opcional) y texto (opcional).
   function el(t, c, x) {
     var e = document.createElement(t);
@@ -2693,21 +2696,25 @@
     spread.append(L, R);
     book.appendChild(spread);
     stage.append(book, cover);
-    hint = el(
-      "p",
-      "hint",
-      S.bk.closed ? "Libro cerrado · solo lectura. Toca para abrir." : "Toca para abrir",
+    hint = el("p", "hint bar");
+    coverEnd = btn("acc", "Ir al final", jumpToEnd);
+    hint.append(
+      el("span", null, S.bk.closed ? "Libro cerrado · solo lectura. Toca para abrir." : "Toca para abrir"),
+      coverEnd,
     );
     bar = el("div", "bar");
+    bar.style.columnGap = "clamp(0.45rem, 2.8vw, 1.4rem)";
     bar.hidden = true;
     prev = btn(null, "‹ anterior", function () {
       go(-1);
     });
     cnt = el("span");
+    cnt.setAttribute("aria-live", "polite");
     next = btn(null, "siguiente ›", function () {
       go(1);
     });
-    bar.append(prev, cnt, next);
+    readerEnd = btn("acc", "Ir al final", jumpToEnd);
+    bar.append(prev, cnt, next, readerEnd);
     var b2 = el("div", "bar"),
       ed = S.mine && !S.bk.closed;
     if (S.mine || S.B.length > 1)
@@ -2803,6 +2810,14 @@
   function showPageTop() {
     if (FW && FW.getBoundingClientRect().top < 0)
       FW.scrollIntoView({ block: "start" });
+  }
+  // Usar solo las páginas disponibles para este lector y el formato actual.
+  function jumpToEnd() {
+    if (busy || !S.E.length) return;
+    const opened = stage.classList.contains("open");
+    if (opened && i === last()) return;
+    snd(opened ? "page" : S.bk.closed ? "sealed" : "open");
+    jump(last());
   }
   // Salta a la página k, abriendo el libro si aún estaba con la portada cerrada.
   function jump(k) {
@@ -4196,6 +4211,8 @@
   function upd() {
     prev.disabled = i - step() < 0;
     next.disabled = i + step() >= S.E.length;
+    coverEnd.hidden = readerEnd.hidden = last() === 0;
+    readerEnd.disabled = i === last();
     if (i >= S.E.length) {
       cnt.textContent = "";
       return;
