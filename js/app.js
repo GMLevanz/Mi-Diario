@@ -280,6 +280,28 @@
     return align(Math.max(0, S.E.length - 1));
   }
 
+  // Algunos navegadores integrados reducen la letra incluso sin cambiar el ancho
+  // del libro. En la Caveat local, diez emes a 25 px miden 180 px sin escala.
+  function checkSharedText(frame) {
+    if (!document.fonts?.load) return;
+    const probe = el("span", "readerProbe", "MMMMMMMMMM");
+    probe.setAttribute("aria-hidden", "true");
+    frame.appendChild(probe);
+    function calibrate() {
+      if (!probe.isConnected || FW !== frame) return;
+      const width = probe.getBoundingClientRect().width;
+      // Compensar solo reducciones significativas. Respetar el aumento del usuario.
+      const factor = width > 0 && width < 177 ? Math.min(1.5, 180 / width) : 1;
+      root.style.setProperty("--reader-factor", factor);
+      measure();
+    }
+    document.fonts.load("25px CaveatDiario", "M").then(faces => {
+      if (!faces.length || !probe.isConnected) return;
+      calibrate();
+      if (window.ResizeObserver) new ResizeObserver(calibrate).observe(probe);
+    }).catch(() => probe.remove());
+  }
+
   /* medir dónde cae la línea base de la letra para que los renglones coincidan */
   function measure() {
     var p = el("div", "tx"),
@@ -296,18 +318,17 @@
   // como variables CSS, y vuelve a medir cuando la fuente termina de cargar.
   function theme(p) {
     var f = FONTS[p.font] ? p.font : "Caveat";
-    root.style.setProperty(
-      "--hf",
-      f === "Newsreader" ? '"Newsreader",Georgia,serif' : '"' + f + '","Segoe Script",cursive',
-    );
+    const local = { Caveat: "CaveatDiario", Newsreader: "Portada" };
+    const family = S.mine ? f : local[f] || f;
+    let fallback = f === "Newsreader" ? "Georgia,serif" : '"Segoe Script",cursive';
+    if (!S.mine && !local[f]) fallback = "CaveatDiario," + fallback;
+    root.style.setProperty("--hf", '"' + family + '",' + fallback);
     applyLook(f);
     root.style.setProperty("--pen", p.ink);
     root.style.setProperty("--cv", p.cover);
     measure();
     if (document.fonts && document.fonts.load)
-      document.fonts.load(FONTS[f] + 'px "' + f + '"').then(function () {
-        measure();
-      });
+      document.fonts.load(FONTS[f] + 'px "' + family + '"').then(measure, measure);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
     setTimeout(measure, 700);
   }
@@ -1922,13 +1943,16 @@
   }
   // FW: marco que contiene el libro abierto y lo escala para que quepa en pantalla.
   var FW = null;
-  // Escala el libro (440 px una página, 880 px dos) para que quepa en la ventana sin cortarse.
+  // En enlaces compartidos en móvil, las barras del navegador cambian la altura
+  // disponible. Mantener el ancho de lectura y permitir desplazamiento vertical.
   function fitStage() {
     if (!FW) return;
     var one = MQ.matches,
       nw = (one ? 440 : 880) + 18,
       nh = 698,
-      k = Math.min(1, (innerWidth - 24) / nw, (innerHeight * 0.74) / nh);
+      byWidth = !S.mine && (one || matchMedia("(pointer: coarse)").matches),
+      k = Math.min(1, (innerWidth - 24) / nw);
+    if (!byWidth) k = Math.min(k, (innerHeight * 0.74) / nh);
     root.style.setProperty("--reader-top", Math.max(36, (innerHeight - nh * k - 158) / 2) + "px");
     FW.style.width = nw * k + "px";
     FW.style.height = nh * k + "px";
@@ -2699,6 +2723,8 @@
     inn.appendChild(stage);
     FW.appendChild(inn);
     root.append(FW, hint, bar, b2);
+    root.style.removeProperty("--reader-factor");
+    if (!S.mine) checkSharedText(FW);
     if (S.mine) root.append(privacyLine());
     if (ed) {
       let pending = btn("pending whisper", "", async () => {
@@ -2725,15 +2751,16 @@
     spread.addEventListener(
       "touchstart",
       function (ev) {
-        tx0 = ev.target.closest("textarea,button") ? null : ev.touches[0].clientX;
+        tx0 = ev.touches.length !== 1 || ev.target.closest("textarea,button") ? null : ev.touches[0];
       },
       { passive: true },
     );
     spread.addEventListener("touchend", function (ev) {
       if (tx0 == null) return;
-      var dx = ev.changedTouches[0].clientX - tx0;
+      var dx = ev.changedTouches[0].clientX - tx0.clientX,
+        dy = ev.changedTouches[0].clientY - tx0.clientY;
       tx0 = null;
-      if (Math.abs(dx) > 50) {
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
         ev.preventDefault();
         go(dx < 0 ? 1 : -1);
       }
@@ -2750,6 +2777,11 @@
     bar.hidden = false;
     hint.hidden = true;
   }
+  // En pantallas bajas, al pasar de hoja vuelve a mostrar el primer renglón.
+  function showPageTop() {
+    if (!S.mine && FW && FW.getBoundingClientRect().top < 0)
+      FW.scrollIntoView({ block: "start" });
+  }
   // Salta a la página k, abriendo el libro si aún estaba con la portada cerrada.
   function jump(k) {
     if (!stage.classList.contains("open")) {
@@ -2759,6 +2791,7 @@
     }
     i = align(k);
     slots();
+    showPageTop();
   }
   // Finaliza o reabre un día: tras finalizarlo, la siguiente página nueva será de otra fecha.
   async function finishDay(d) {
@@ -4165,6 +4198,7 @@
   function go(dir) {
     var ni = i + dir * step();
     if (busy || ni < 0 || ni >= S.E.length) return;
+    showPageTop();
     busy = true;
     snd(dir < 0 ? "pageback" : "page");
     var lf = el("div", "leaf"),
