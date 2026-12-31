@@ -20,47 +20,62 @@
     }
     return bolsa.ultimo = bolsa.cola.shift();
   }
-  let audio;
-  function tono(bien) {
-    try {
-      audio ||= new AudioContext();
-      audio.resume().catch(()=>{});
-      (bien ? [523,784] : [330,247]).forEach((hz,i)=>{
-        const o=audio.createOscillator(), g=audio.createGain(), t=audio.currentTime+i*.095;
-        o.frequency.value=hz;
-        g.gain.setValueAtTime(0,t);
-        g.gain.linearRampToValueAtTime(.085,t+.012);
-        g.gain.exponentialRampToValueAtTime(.0001,t+.26);
-        o.connect(g).connect(audio.destination);
-        o.start(t);
-        o.stop(t+.27);
-      });
-    } catch {}
-  }
-
+  let ctx;
+function sound(ok){
+ ctx ||= new AudioContext();ctx.resume().catch(()=>{});
+ const start=ctx.currentTime;
+ function ping(t,f,len,g,type,end=f){
+  let a=ctx.createOscillator(),v=ctx.createGain();
+  a.type=type;a.frequency.setValueAtTime(f,t);a.frequency.exponentialRampToValueAtTime(end,t+len*.65);
+  v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+.006);v.gain.exponentialRampToValueAtTime(.0001,t+len);
+  a.connect(v).connect(ctx.destination);a.start(t);a.stop(t+len+.01)
+ }
+ if(ok){
+  [523,784,1047,1319].forEach((f,i)=>{
+   let t=start+[0,.077,.145,.255][i];
+   ping(t,f,.37+i*.09,.095,'sine');ping(t,f*2.01,.14,.024,'sine');ping(t,f/2,.105,.04,'triangle')
+  })
+ }else{
+  ping(start,415,.185,.115,'triangle',315);ping(start,831,.11,.036,'sine',665);
+  ping(start+.14,266,.33,.13,'sine',185);ping(start+.155,383,.19,.043,'triangle',300);
+  ping(start+.29,293,.26,.065,'sine',294)
+ }
+ const buf=ctx.createBuffer(1,Math.round(ctx.sampleRate*.16),ctx.sampleRate),data=buf.getChannelData(0);
+ for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/data.length)**2;
+ const src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),v=ctx.createGain();
+ src.buffer=buf;filter.type='bandpass';filter.frequency.value=ok?4600:1250;v.gain.value=ok?.023:.08;
+ src.connect(filter).connect(v).connect(ctx.destination);src.start(start+.04)
+}
   window.abrirVocabulario = async uid => {
     if (document.querySelector(".voc[open]")) return;
     const d=document.createElement("dialog");
     d.className="voc";
     d.setAttribute("aria-label","Vocabulario");
-    d.innerHTML=`<header><button data-back>← Biblioteca</button>
-      <div><button data-focus aria-pressed="false">Concentración</button>
-      <button data-sound></button></div></header>
-      <main><div class="vheading"><h1>Vocabulario</h1>
+    d.innerHTML=`<header><h1>Palabras</h1><small>ES</small>
+      <i class="vcount"></i><button data-settings aria-expanded="false" aria-label="Ajustes y progreso" title="Ajustes y progreso">⋯</button>
+      <button data-back aria-label="Cerrar">×</button></header>
+      <section class="vsettings" hidden>
       <label>Dificultad <select disabled><option value="0">Mixta</option>
       <option value="1">1 · Inicial</option><option value="2">2 · Fácil</option>
       <option value="3">3 · Media</option><option value="4">4 · Avanzada</option>
-      <option value="5">5 · Experta</option></select></label></div>
-      <div class="vgrid"><section><div class="vcard">
-      <div class="vfront"><small></small><h2 tabindex="-1">Preparando las tarjetas…</h2><div class="voptions"></div></div>
-      <div class="vback" inert><strong role="status"></strong><h2></h2><small></small>
-      <p></p><blockquote></blockquote><button data-next>Continuar →</button></div></div>
-      <footer>1–4 para responder · Enter para continuar · Esc para salir</footer></section>
+      <option value="5">5 · Experta</option></select></label>
+      <button data-sound></button><button data-focus aria-pressed="false">Concentración</button>
       <aside><small>Puntuación personal</small><div class="vscore"></div>
       <svg viewBox="0 0 250 65" role="img" aria-label="Evolución de puntuación"></svg>
       <div class="vstats"></div><small>Últimas respuestas</small><div class="vrecent"></div>
-      <footer>Progreso local en este navegador</footer></aside></div>
-      <p role="alert"></p></main>`;
+      <footer>Progreso local en este navegador</footer></aside>
+      <button data-return>Volver a las palabras</button></section>
+      <main><div class="vcard">
+      <div class="vfront"><small></small><h2 tabindex="-1">Preparando las tarjetas…</h2><div class="voptions"></div></div>
+      <div class="vback" inert><em></em><h2></h2><p></p>
+      <div class="vchoice">Tu elección · <b></b></div><div class="vmeaning"></div>
+      <div class="vexplain"></div><blockquote></blockquote></div></div>
+      <footer class="vaction"><i aria-live="polite"></i>
+      <button data-level disabled>Dificultad</button><button data-next hidden>Siguiente palabra</button></footer>
+      </main><section class="vsummary" hidden>
+      <div><em>Fin de la ronda</em><h2 tabindex="-1"></h2><p></p><div class="vlist"></div></div>
+      <footer class="vaction"><button data-review>Ver progreso</button><button data-restart>Otra ronda</button></footer></section>
+      <p role="alert"></p>`;
     const $=s=>d.querySelector(s);
     const key="pd_vocab_1:"+uid;
     let s={nivel:0,sonido:true,bolsas:[{},{}],puntos:1200,record:1200,n:0,ok:0,racha:0,
@@ -71,12 +86,31 @@
       try {localStorage.setItem(key,JSON.stringify(s));} catch {aviso();}
     }
     const sonido=()=>{
-      $('[data-sound]').textContent="Sonido "+(s.sonido?"✓":"×");
+      $('[data-sound]').textContent="Sonido "+(s.sonido?"activado":"desactivado");
       $('[data-sound]').setAttribute("aria-pressed",s.sonido);
     };
     sonido();
     $('[data-sound]').onclick=()=>{s.sonido=!s.sonido; sonido(); guardar();};
-    $('[data-focus]').onclick=e=>e.currentTarget.setAttribute("aria-pressed",d.classList.toggle("vsolo"));
+    let resumen=false;
+    const ajustes=visible=>{
+      $(".vsettings").hidden=!visible;
+      $("main").hidden=visible||resumen;
+      $(".vsummary").hidden=visible||!resumen;
+      $("[data-settings]").setAttribute("aria-expanded",visible);
+      d.scrollTop=0;
+      if(visible) $("select").focus();
+      else $("[data-settings]").focus();
+    };
+    $("[data-settings]").onclick=()=>ajustes($(".vsettings").hidden);
+    $("[data-return]").onclick=()=>ajustes(false);
+    $("[data-level]").onclick=$("[data-review]").onclick=()=>ajustes(true);
+    function concentracion(){
+      d.classList.toggle("vsolo",!!s.foco);
+      $("[data-focus]").setAttribute("aria-pressed",!!s.foco);
+      $("[data-focus]").textContent="Concentración "+(s.foco?"activada":"desactivada");
+    }
+    concentracion();
+    $("[data-focus]").onclick=()=>{s.foco=!s.foco;concentracion();guardar()};
     $('[data-back]').onclick=()=>d.close();
     d.onclose=()=>{observer.disconnect(); d.remove();};
     const observer=new MutationObserver(()=>{if(!document.querySelector("#root .lib")) d.close();});
@@ -94,12 +128,15 @@
       return;
     }
     if(!d.open) return;
+    const diccionario=new Map(banco.map(w=>[w.respuesta_correcta.toLocaleLowerCase("es"),w.descripcion]));
     const sesion=Date.now();
+    let ronda=[],inicio=s.puntos;
+    $("[data-level]").disabled=false;
     let q,respondida=false;
     const nivel=$("select"), card=$(".vcard");
     nivel.value=s.nivel;
     nivel.disabled=false;
-    nivel.onchange=()=>{s.nivel=+nivel.value; guardar(); siguiente();};
+    nivel.onchange=()=>{s.nivel=+nivel.value; guardar(); if(!respondida && !resumen) siguiente(); ajustes(false);};
 
     function panel(){
       const estados=Object.values(s.palabras);
@@ -130,6 +167,12 @@
         nuevas[Math.floor(Math.random()*nuevas.length)] ||
         grupo.sort((a,b)=>estado(a).vence-estado(b).vence)[0];
       respondida=false;
+      d.scrollTop=0;
+      $(".vcount").textContent=(ronda.length+1)+" / 5";
+      $(".vaction i").textContent="Elige una palabra";
+      $("[data-level]").hidden=false;
+      $("[data-level]").textContent="Dificultad · "+nivel.selectedOptions[0].textContent;
+      $("[data-next]").hidden=true;
       card.className="vcard";
       $(".vfront").inert=false;
       $(".vback").inert=true;
@@ -149,7 +192,8 @@
       if(respondida) return;
       respondida=true;
       const bien=texto===q.respuesta_correcta;
-      if(s.sonido) tono(bien);
+      if(s.sonido) { try {sound(bien);} catch {} }
+      ronda.push({palabra:q.respuesta_correcta,bien});
       const x=s.palabras[q.id] ||= {aciertos:0};
       s.n++;
       s.ok+=+bien;
@@ -168,29 +212,64 @@
       guardar();
       $(".vfront").inert=true;
       $(".vback").inert=false;
-      $("strong").className=bien?"vok":"verr";
-      $("strong").textContent=(bien?"✓ Correcto":"× Incorrecto")+" · "+(cambio>0?"+":"")+cambio+" pts";
-      $(".vback h2").textContent=q.respuesta_correcta;
-      $(".vback small").textContent=bien?frase:"Elegiste «"+texto+"». "+frase;
-      $(".vback p").textContent=q.descripcion+" "+q.explicacion;
+      $(".vback em").textContent=frase;
+      $(".vback em").className=bien?"vok":"verr";
+      $(".vback h2").textContent=q.respuesta_correcta.toLocaleLowerCase("es");
+      $(".vback p").textContent=q.descripcion;
+      $(".vchoice").hidden=bien;
+      $(".vchoice b").textContent=texto.toLocaleLowerCase("es");
+      const significado=!bien&&diccionario.get(texto.toLocaleLowerCase("es"));
+      $(".vmeaning").textContent=significado||"";
+      $(".vexplain").textContent=q.explicacion;
       $("blockquote").textContent=q.ejemplo;
       card.classList.add("vgiro");
-      $('[data-next]').focus({preventScroll:true});
+      $(".vaction i").textContent=bien?"Correcto · +"+cambio+" pts":"Volveremos a practicarla";
+      $("[data-level]").hidden=true;
+      const next=$("[data-next]");
+      next.hidden=false;
+      next.textContent=ronda.length===5?"Ver resultados":"Siguiente palabra";
+      next.focus({preventScroll:true});
+      d.scrollTop=0;
       panel();
     }
-    $('[data-next]').onclick=siguiente;
+
+    function avanzar(){
+      if(!respondida||resumen)return;
+      if(ronda.length<5)return siguiente();
+      resumen=true;
+      $("main").hidden=true;
+      $(".vsummary").hidden=false;
+      const buenos=ronda.filter(r=>r.bien).length;
+      $(".vsummary h2").textContent=buenos+" de 5 aciertos";
+      $(".vsummary p").textContent=s.puntos+" puntos · "+(s.puntos>=inicio?"+":"")+(s.puntos-inicio)+" en esta ronda";
+      $(".vlist").replaceChildren(...ronda.map(r=>{
+        const fila=document.createElement("div");
+        fila.className=r.bien?"vok":"verr";
+        fila.textContent=(r.bien?"✓ ":"× ")+r.palabra;
+        return fila;
+      }));
+      d.scrollTop=0;
+      $("[data-restart]").focus({preventScroll:true});
+    }
+    $("[data-next]").onclick=avanzar;
+    $("[data-restart]").onclick=()=>{
+      resumen=false;
+      ronda=[];
+      inicio=s.puntos;
+      $(".vsummary").hidden=true;
+      $("main").hidden=false;
+      siguiente();
+    };
     d.onkeydown=e=>{
-      if(e.ctrlKey||e.metaKey||e.altKey||e.target===nivel) return;
+      if(e.ctrlKey||e.metaKey||e.altKey||!$(".vsettings").hidden||resumen)return;
       if(/^[1-4]$/.test(e.key)&&!respondida){
         e.preventDefault();
         if(!e.repeat) $(".voptions").children[+e.key-1].click();
-      } else if(e.key==="Enter"&&respondida&&!e.target.closest("header")){
+      }else if(e.key==="Enter"&&respondida&&!e.target.closest("header")){
         e.preventDefault();
-        if(!e.repeat) siguiente();
+        if(!e.repeat) avanzar();
       }
     };
     siguiente();
   };
 })();
-
-
