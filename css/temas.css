@@ -1,0 +1,58 @@
+/* ===== Papel de noche, hueso o claro (apariencia elegida en este dispositivo) ===== */
+#root[data-tone="claro"] .page {
+  --paper: #f8f7f2;
+  --line: #c5d0dc;
+  --pmute: #7b8794;
+}
+#root[data-tone="hueso"] .page {
+  --paper: #f1e8d4;
+  --line: #d8cbaa;
+  --pmute: #8a7a60;
+}
+#root[data-tone="noche"] .page {
+  --paper: #1e2226;
+  --pen: #d9dde1;
+  --line: #2f363d;
+  --pmute: #7c8791;
+}
+/* Margen lateral ajustable (por defecto 29 px) */
+.pb {
+  padding-left: var(--mx, 29px);
+  padding-right: var(--mx, 29px);
+}
+/* Controles de la ventana de apariencia */
+.box .val {
+  color: var(--mute);
+  font-style: italic;
+  font-size: 0.9rem;
+  margin-top: -0.4rem;
+}
+.box input[type="range"] {
+  accent-color: var(--accent);
+}
+
+/* ===== Selector de idioma ES · EN ===== */
+.lang {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 0.6rem);
+  right: 0.9rem;
+  z-index: 50;
+  background: none;
+  border: 0;
+  padding: 0.3rem 0.4rem;
+  cursor: pointer;
+  color: var(--mute);
+  font-family: inherit;
+  font-style: italic;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  transition: color 0.2s;
+}
+.lang:hover {
+  color: var(--accent);
+}
+.lang .on {
+  color: var(--ui);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

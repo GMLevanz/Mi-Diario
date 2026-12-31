@@ -1,0 +1,296 @@
+/* ===== Ventanas emergentes (.ov fondo, .box caja) y sus formularios ===== */
+.ov {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.box {
+  background: var(--desk);
+  color: var(--ui);
+  width: min(30rem, 100%);
+  max-height: 100%;
+  overflow: auto;
+  padding: 1.3rem;
+  border-radius: 6px;
+  display: grid;
+  gap: 0.9rem;
+}
+.box h2 {
+  margin: 0;
+  font-weight: 400;
+  font-size: 1.3rem;
+}
+.box label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--mute);
+}
+.box input[type="text"],
+.box input[type="date"],
+.box input[type="file"],
+.box select {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 0.55rem 0.65rem;
+  width: 100%;
+}
+.box .chk {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  font-style: normal;
+  color: var(--ui);
+}
+.box textarea {
+  display: block;
+  width: 100%;
+  height: calc(var(--lh) * 7 + 2px);
+  resize: vertical;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 0 12px;
+  font: var(--fs, 26px)/32px var(--hf, "Caveat", cursive);
+  color: var(--pen);
+  background-color: var(--paper);
+  background-image: linear-gradient(
+    to bottom,
+    transparent calc(var(--lh) - 1px),
+    var(--line) calc(var(--lh) - 1px)
+  );
+  background-size: 100% var(--lh);
+  background-repeat: repeat-y;
+  background-attachment: local;
+  background-position: 0 calc(var(--bl, 24px) + 1px - var(--lh));
+}
+.pv {
+  max-width: 60%;
+  max-height: 11rem;
+  justify-self: start;
+  border: 5px solid #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+.box button {
+  border: 1px solid var(--rule);
+  background: transparent;
+  border-radius: 4px;
+  padding: 0.5rem 0.9rem;
+  cursor: pointer;
+}
+.box .pri {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--desk);
+}
+.box button:disabled {
+  opacity: 0.5;
+}
+.box .sw {
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 50%;
+  padding: 0;
+  border: 2px solid var(--rule);
+}
+.box [aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.box .seg[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--desk);
+}
+.box .ghost {
+  border: 0;
+  padding: 0.3rem 0;
+  color: var(--accent);
+  text-decoration: underline;
+}
+/* Enlaces, mensajes de estado (.fmsg) y accesibilidad de animaciones */
+.lk {
+  font-size: 0.85rem;
+  font-style: normal;
+  color: var(--mute);
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+.fmsg {
+  margin: 0;
+  min-height: 1.2em;
+  font-style: italic;
+  color: var(--mute);
+}
+@media (prefers-reduced-motion: reduce) {
+  .leaf,
+  .cover,
+  .stage,
+  .book {
+    transition-duration: 0.01s !important;
+    transition-delay: 0s !important;
+  }
+}
+[hidden] {
+  display: none !important;
+}
+
+/* Pestañas «Entrar / Crear cuenta», campo de contraseña y notas */
+.segs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #151515;
+  border: 1px solid #2c2c2c;
+  border-radius: 7px;
+  padding: 3px;
+}
+.segs button {
+  background: none;
+  border: 0;
+  border-radius: 5px;
+  padding: 0.6rem;
+  color: #8a8a8a;
+  cursor: pointer;
+}
+.segs button[aria-pressed="true"] {
+  background: #e6e6e6;
+  color: #0b0b0b;
+}
+.pwrap {
+  position: relative;
+}
+.pwrap input {
+  padding-right: 4.8rem;
+}
+.eye {
+  position: absolute;
+  right: 0.35rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: 0;
+  color: #8db0d8;
+  cursor: pointer;
+  font-style: italic;
+  padding: 0.5rem;
+}
+.auth .more {
+  display: grid;
+  gap: 0.3rem;
+  justify-items: center;
+}
+.auth .note {
+  margin: 0;
+  text-align: center;
+  color: #a9b8c8;
+  overflow-wrap: anywhere;
+}
+.auth .alt:disabled {
+  opacity: 0.5;
+}
+
+/* (Desde aquí: ajustes añadidos después. Algunas reglas repiten y sobrescriben las anteriores; manda la última.) */
+/* ---- v2: biblioteca, portadas, editor ---- */
+.box,
+.auth {
+  border-radius: 2px;
+}
+.box button,
+.box input,
+.box select,
+.box textarea {
+  border-radius: 2px;
+}
+.cover {
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.cover .ct {
+  color: inherit;
+  text-shadow: none;
+  margin-top: 0;
+}
+.ca,
+.cy {
+  font-style: italic;
+  font-size: 0.95rem;
+  opacity: 0.75;
+}
+.cy {
+  letter-spacing: 0.2em;
+  margin-top: 0.6rem;
+}
+.tx.tt {
+  font-weight: 600;
+}
+.fin {
+  position: absolute;
+  bottom: 0.55rem;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--pmute);
+  pointer-events: none;
+}
+.box input[type="search"],
+.box input[type="number"] {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--rule);
+  padding: 0.55rem 0.65rem;
+  width: 100%;
+}
+.box input[type="color"] {
+  width: 2.1rem;
+  height: 2.1rem;
+  padding: 0;
+  border: 2px solid var(--rule);
+  background: none;
+}
+.cap {
+  margin: 0;
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--mute);
+}
+/* Índice y resultados de búsqueda */
+.idx {
+  display: grid;
+}
+.idx button {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  text-align: left;
+  border: 0;
+  border-top: 1px solid var(--rule);
+  border-radius: 0;
+  padding: 0.6rem 0;
+  background: none;
+}
+.ixl {
+  display: grid;
+  gap: 0.1rem;
+}
+.idx .a {
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--mute);
+  white-space: nowrap;
+}

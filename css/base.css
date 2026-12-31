@@ -1,0 +1,83 @@
+/* ===== Variables de color y medidas =====
+   --desk fondo de la mesa · --ui texto de la interfaz · --accent color de acento
+   --paper / --pen / --line colores de papel, tinta y renglones · --cv color de portada
+   --lh alto de renglón (32 px, no cambiar sin revisar app.js) · --pw / --ph tamaño de una página */
+:root {
+  --desk: #e7e8e4;
+  --ui: #1f2421;
+  --mute: #69726c;
+  --accent: #2f4b6b;
+  --rule: #c9cec6;
+  --paper: #f8f7f2;
+  --pen: #243044;
+  --line: #c5d0dc;
+  --pmute: #7b8794;
+  --cv: #0b0b0b;
+  --lh: 32px;
+  --pt: 32px;
+  --pw: 440px;
+  --ph: 680px;
+  --pb: 40px;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Tema oscuro automático según el dispositivo (y forzado con data-theme="dark") */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --desk: #161918;
+    --ui: #e3e6e1;
+    --mute: #8c958f;
+    --accent: #8db0d8;
+    --rule: #2d3330;
+  }
+}
+:root[data-theme="dark"] {
+  --desk: #161918;
+  --ui: #e3e6e1;
+  --mute: #8c958f;
+  --accent: #8db0d8;
+  --rule: #2d3330;
+}
+/* ===== Base: página, cuerpo, botones y enlaces ===== */
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: var(--desk);
+  color: var(--ui);
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.05rem;
+  -webkit-text-size-adjust: 100%;
+}
+#root {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1rem 2rem;
+  overflow-x: hidden;
+}
+button {
+  font: inherit;
+  color: inherit;
+}
+a {
+  color: var(--accent);
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}

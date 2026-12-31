@@ -1,0 +1,149 @@
+/* Controles de privacidad, lectura y recorrido guiado */
+.privacyLine {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  margin: .55rem auto;
+  font: italic .94rem/1.35 Portada, Georgia, serif;
+  color: var(--ui);
+  text-align: center;
+  max-width: 100%;
+  padding: 0 .5rem;
+}
+.privacyLine svg {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linejoin: round;
+}
+.lib > .bar .privacyLine {
+  flex-basis: 100%;
+  margin: 0;
+}
+.auth .keyWarning {
+  margin: 0;
+  padding: .7rem .9rem;
+  border-left: 2px solid #d8b782;
+  background: #d8b78212;
+  color: #ffe6c2;
+  line-height: 1.42;
+  text-align: left;
+}
+.auth .secretField {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  width: 100%;
+}
+.auth .secretField input {
+  min-width: 0;
+  flex: 1;
+}
+.secretField button {
+  background: transparent;
+  border: 0;
+  text-decoration: underline;
+  color: #e3e8ee;
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+.auth .rememberTab {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  text-align: left;
+  font-size: .98rem;
+  line-height: 1.3;
+}
+.auth .rememberTab input {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: #98ad9d;
+}
+.coach {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 44rem;
+  margin: 0 auto .6rem;
+  padding: .7rem .95rem;
+  background: var(--desk);
+  color: var(--ui);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--accent);
+  font: 1rem/1.35 Portada, Georgia, serif;
+}
+.coach strong {
+  display: block;
+  color: var(--accent);
+  font-weight: 550;
+  margin-bottom: .22rem;
+}
+.coach > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem .85rem;
+  margin-top: .4rem;
+}
+.coach button, .box .coach button {
+  font: inherit;
+  color: var(--accent);
+  font-size: .94rem;
+  background: transparent;
+  padding: .4rem 0;
+  border: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: .2rem;
+}
+.coach button:last-child {
+  color: var(--mute);
+  margin-left: auto;
+}
+.coach .tryAction, .coach .advance, .box .coach .advance {
+  background: var(--accent);
+  color: var(--desk);
+  padding: .42rem .75rem;
+  text-decoration: none;
+  border-radius: .2rem;
+}
+.coach button[hidden], .quiet .coach, .decision button[hidden] {
+  display: none;
+}
+.box > .coach {
+  position: sticky;
+  top: 0;
+  z-index: 12;
+  max-height: 38dvh;
+  overflow: auto;
+  box-shadow: 0 -1.4rem var(--desk);
+}
+.coached {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  scroll-margin-top: 8rem;
+}
+#root:has(> .coach) {
+  padding-top: .5rem;
+}
+.decision[open] {
+  display: grid;
+  gap: .6rem;
+}
+.decision p {
+  margin: .2rem 0;
+  overflow-wrap: anywhere;
+}
+.decision button {
+  min-height: 2.6rem;
+  color: var(--accent);
+}
+.decision button.enter {
+  background: var(--accent);
+  color: var(--desk);
+}

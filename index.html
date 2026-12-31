@@ -9,7 +9,7 @@
     <!-- Título de la pestaña del navegador -->
     <title>Pensamientos · Diario personal</title>
     <meta name="description" content="Escribe tu diario personal, añade fotos y organiza tus recuerdos en libros con portada propia." />
-    <link rel="preload" as="font" type="font/woff2" href="newsreader.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/newsreader.woff2" crossorigin />
     <!-- Tipografías de Google Fonts: Caveat, Shadows Into Light, Patrick Hand y Newsreader -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,16 +18,33 @@
       rel="stylesheet" media="print" onload="this.media='all'"
     />
     <!-- Supabase JS 2.119.2. Librería de Supabase (base de datos y cuentas). Debe cargarse antes de app.js -->
-    <script defer src="supabase.js"></script>
+    <script defer src="vendor/supabase.js"></script>
     <!-- Diseño de toda la aplicación -->
-    <link rel="stylesheet" href="estilo.css?v=4" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/lector.css" />
+    <link rel="stylesheet" href="css/acceso.css" />
+    <link rel="stylesheet" href="css/formularios.css" />
+    <link rel="stylesheet" href="css/portada.css" />
+    <link rel="stylesheet" href="css/biblioteca.css" />
+    <link rel="stylesheet" href="css/temas.css" />
+    <link rel="stylesheet" href="css/interfaz.css" />
+    <link rel="stylesheet" href="css/adaptaciones.css" />
+    <link rel="stylesheet" href="css/guia.css" />
   </head>
   <body>
     <!-- Aquí dibuja app.js toda la interfaz -->
     <div id="root"></div>
     <button type="button" id="leaveQuiet" hidden>Salir</button>
     <!-- Lógica de la aplicación (se carga al final para que #root ya exista) -->
-    <script defer src="cifrado.js?v=3"></script>
-    <script defer src="app.js?v=4"></script>
+    <script defer src="js/config.js"></script>
+    <script defer src="js/idiomas.js"></script>
+    <script defer src="js/sonidos.js"></script>
+    <script defer src="js/cifrado.js"></script>
+    <script defer src="js/sesion.js"></script>
+    <script defer src="js/paginacion.js"></script>
+    <script defer src="js/borrador-guia.js"></script>
+    <script defer src="js/pdf.js"></script>
+    <script defer src="js/guia.js"></script>
+    <script defer src="js/app.js"></script>
   </body>
 </html>

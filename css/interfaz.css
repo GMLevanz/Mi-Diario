@@ -1,0 +1,89 @@
+/* ===== Un poco más de vida (sin perder lo minimalista) ===== */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+body {
+  background-image: radial-gradient(
+    ellipse 80% 45% at 50% 0%,
+    rgba(127, 140, 160, 0.1),
+    transparent 70%
+  );
+  background-repeat: no-repeat;
+}
+.lib {
+  animation: rise 0.5s ease both;
+}
+.lib .sub {
+  flex-basis: 100%;
+  order: 2;
+  margin: 0.1rem 0 0;
+  color: var(--mute);
+  font-style: italic;
+  font-size: 0.95rem;
+}
+.lib header .cont {
+  order: 1;
+  margin-left: auto;
+  background: none;
+  border: 0;
+  padding: 0.3rem 0.2rem;
+  cursor: pointer;
+  color: var(--accent);
+  font-style: italic;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* Estante: una tabla bajo los libros */
+.lib .shelf {
+  padding: 1.6rem 1rem 1.4rem;
+  margin-top: 1.4rem;
+  border-bottom: 1px solid var(--rule);
+  background: linear-gradient(to bottom, transparent 70%, rgba(127, 140, 160, 0.07));
+  border-radius: 0 0 6px 6px;
+}
+.vol .bkc {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.vol:hover .bkc {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 22px -14px rgba(0, 0, 0, 0.55);
+}
+.vol.new:hover .bkc {
+  box-shadow: none;
+}
+.vol .acts button {
+  transition: color 0.2s;
+}
+.vol .acts button:hover {
+  color: var(--accent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lib {
+    animation: none;
+  }
+  .vol .bkc {
+    transition: none;
+  }
+}
+
+/* Ajustes del libro: botones de papel en cuadrícula alineada */
+.box .row:has(> .seg) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
+  gap: 0.5rem;
+}
+.box .row > .seg {
+  min-width: 0;
+  padding: 0.5rem 0.2rem;
+  font-size: 0.9rem;
+  text-align: center;
+}

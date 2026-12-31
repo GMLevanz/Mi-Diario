@@ -1,0 +1,284 @@
+/* ===== Página pública de presentación ===== */
+@font-face {
+  font-family: Portada;
+  src: url("../assets/fonts/newsreader.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+/* Inicio, acceso y biblioteca comparten el escritorio y la misma encuadernación. */
+body {
+  font-family: Portada, Newsreader, Georgia, serif;
+}
+
+.land {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 1.65rem;
+  padding: 2rem 0;
+}
+.land .vol {
+  width: min(80vw, clamp(13.5rem, 32vh, 16.5rem));
+}
+.land .bkc {
+  --edge: 5px;
+  background-color: #101923;
+  color: #e0dace;
+  gap: 0.55rem;
+}
+.land .bkc .bt {
+  font:
+    340 clamp(1.45rem, 3.7vh, 1.85rem) Portada,
+    Georgia,
+    serif;
+  margin: 0;
+  letter-spacing: -0.025em;
+}
+.land .bkc .tagline {
+  font-style: italic;
+  opacity: 0.8;
+  font-size: 1rem;
+}
+.land .bkc .by {
+  position: absolute;
+  bottom: 12%;
+}
+.land svg,
+.tour svg {
+  width: 2.2rem;
+  height: 2.2rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.15;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.land svg {
+  color: #c6b89e;
+  margin-bottom: 0.5rem;
+}
+.invitation {
+  font-size: 1.22rem;
+  font-style: italic;
+  margin: 0.45rem 0 0;
+}
+.welcomeActions {
+  display: flex;
+  gap: 0.85rem;
+}
+.welcomeActions button,
+.sheet button,
+.preview,
+.sample button,
+.daily button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0.6rem;
+  color: var(--accent);
+}
+.welcomeActions button,
+.sheet .enter {
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 0.72rem 1rem;
+  min-width: 7rem;
+  color: var(--ui);
+}
+.welcomeActions .enter,
+.sheet .enter,
+.auth .go,
+.auth .segs button[aria-pressed="true"] {
+  color: var(--desk);
+  background: var(--ui);
+}
+.preview {
+  margin-top: -1rem;
+  font-style: italic;
+}
+.auth {
+  background: transparent;
+  box-shadow: none;
+  color: var(--ui);
+  padding: 2rem 1rem;
+  gap: 1rem;
+}
+.auth h1 {
+  text-shadow: none;
+}
+.auth :is(.sub, .note, .msg, .segs button, .alt) {
+  color: var(--mute);
+}
+.auth :is(.segs, .alt, input) {
+  background: transparent;
+  border-color: var(--rule);
+  border-radius: 3px;
+  color: var(--ui);
+}
+.auth :is(.eye, .lnk) {
+  color: var(--accent);
+  text-decoration: none;
+}
+.auth :is(.go, .segs button) {
+  border-radius: 2px;
+}
+.auth .more {
+  gap: 0.75rem;
+}
+.auth .msg:empty {
+  display: none;
+}
+.sheet,
+.sample {
+  background: var(--desk);
+  color: var(--ui);
+  border: 1px solid var(--rule);
+  width: min(26rem, calc(100vw - 2rem));
+  max-height: 90dvh;
+  overflow: auto;
+  border-radius: 5px;
+  box-shadow: 0 22px 80px #0004;
+  padding: 1.6rem;
+}
+.sheet::backdrop,
+.sample::backdrop {
+  background: #0b0c10a3;
+  backdrop-filter: blur(4px);
+}
+.sample {
+  width: min(27.5rem, calc(100vw - 2rem));
+  background: var(--paper);
+  color: #243044;
+  padding: 2rem;
+}
+.sample h2 {
+  font-size: 1.15rem;
+  font-weight: 400;
+  font-style: italic;
+  margin: 0;
+}
+.sample p {
+  background: repeating-linear-gradient(transparent 0 31px, #c5d0dc 31px 32px);
+  font:
+    1.25rem/var(--lh) Portada,
+    Georgia,
+    serif;
+  min-height: calc(7 * var(--lh));
+}
+.sample button {
+  color: inherit;
+  font-size: 1.4rem;
+}
+.sample button:disabled {
+  opacity: 0.25;
+}
+.sample .dismiss {
+  position: absolute;
+  right: 0.5rem;
+  top: 0.4rem;
+}
+.sample div,
+.sheet header,
+.sheet footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+}
+.sheet header {
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 0.55rem;
+}
+.sheet h2 {
+  margin: 0;
+  font-size: 1.48rem;
+  font-weight: 380;
+}
+.sheet .dismiss {
+  font-size: 1.55rem;
+  color: var(--mute);
+  line-height: 1;
+}
+.toolList {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 0.7rem;
+}
+.toolList button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3rem;
+  text-align: left;
+  font-size: 1.12rem;
+  color: var(--ui);
+}
+.branch::after {
+  content: "›";
+  font-size: 1.3rem;
+  color: var(--mute);
+}
+.toolList button:hover,
+.toolList button:focus-visible {
+  background: color-mix(in srgb, var(--ui) 6%, transparent);
+  color: var(--accent);
+}
+.toolBack {
+  font-style: italic;
+  margin-bottom: 0.6rem;
+}
+.sheet .skip,
+.sheet .tn,
+.sheet .toolBack {
+  font-size: 0.95rem;
+  padding-inline: 0;
+}
+.tourCard {
+  min-height: 16.5rem;
+  text-align: center;
+  padding: 2rem 0.3rem 1rem;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 1rem;
+}
+.tourCard svg {
+  color: var(--accent);
+  margin-bottom: 0.4rem;
+}
+.tourCard p {
+  color: var(--ui);
+  margin: 0;
+  max-width: 31ch;
+  line-height: 1.55;
+}
+.tour footer button:disabled {
+  visibility: hidden;
+}
+.tour footer .enter {
+  min-width: 0;
+  padding: 0.7rem 0.9rem;
+}
+.tour footer .dots {
+  margin: 0;
+}
+@media (max-width: 410px) {
+  .sheet {
+    padding: 1.05rem;
+  }
+  .tour footer .dots {
+    display: none;
+  }
+  .tourCard {
+    min-height: 18rem;
+  }
+  .sample {
+    padding: 2.3rem 1.4rem 1.4rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sheet[open],
+  .sample[open] {
+    animation: rise 0.2s ease-out;
+  }
+}
