@@ -82,3 +82,6 @@
 @media(prefers-reduced-motion:reduce){.voc .vcard{transition:none}}
 
 .voc .vcard:not(.vgiro) .vback{position:absolute;inset:0;overflow:hidden}
+.voc .vsync{margin-top:14px;padding-top:10px;border-top:1px solid #454845;font-size:15px;color:#e9d8b6}
+.voc .vsync p{margin:0 0 5px}
+.voc .vsync button{padding:6px 12px 6px 0;text-decoration:underline}

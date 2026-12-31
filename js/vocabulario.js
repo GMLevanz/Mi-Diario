@@ -46,7 +46,126 @@ function sound(ok){
  src.buffer=buf;filter.type='bandpass';filter.frequency.value=ok?4600:1250;v.gain.value=ok?.023:.08;
  src.connect(filter).connect(v).connect(ctx.destination);src.start(start+.04)
 }
-  window.abrirVocabulario = async uid => {
+  // Solo el vocabulario viaja a esta tabla. Una revisión evita pisar otra partida.
+  const cuentas = new Map();
+  function progreso(uid, cliente) {
+    if (cuentas.has(uid)) return cuentas.get(uid);
+    const key="pd_vocab_1:"+uid;
+    const vacio=()=>({nivel:0,sonido:true,bolsas:[{},{}],puntos:1200,record:1200,n:0,ok:0,racha:0,
+      palabras:{},recientes:[],serie:[1200]});
+    let datos=vacio(), base=null, pendiente=false, envio=null, remoto=null;
+    let escrito=true, fallo=false, activo=null, temporizador, espera=5000, notificar=()=>{};
+    try {
+      const previo=JSON.parse(localStorage.getItem(key));
+      if(previo){
+        const { _sync, ...juego }=previo;
+        datos={...datos,...juego};
+        base=_sync?.base||null;
+        pendiente=_sync?!!_sync.pendiente:true;
+        envio=_sync?.envio||null;
+      }
+    } catch { escrito=false; }
+    function local(){
+      try {
+        localStorage.setItem(key,JSON.stringify({...datos,_sync:{base,pendiente,envio}}));
+        escrito=true;
+      } catch { escrito=false; }
+    }
+    function informar(){
+      const texto=remoto?"Hay dos versiones del progreso.":fallo?
+        (escrito?"Guardado en este navegador. Sincronización pendiente.":"No se pudo guardar el progreso."):
+        pendiente?"Sincronizando…":base?"Sincronizado con Supabase.":"Sin respuestas todavía.";
+      notificar(texto,remoto,fallo||!escrito,escrito);
+    }
+    function adoptar(fila){
+      datos={...vacio(),...fila.estado};
+      base=fila.revision;
+      envio=null;
+      pendiente=false;
+      remoto=null;
+      local();
+    }
+    const tabla=()=>cliente.from("vocabulario_progreso");
+    async function leer(){
+      const {data,error}=await tabla().select("revision,estado").eq("user_id",uid)
+        .abortSignal(AbortSignal.timeout(6500)).maybeSingle();
+      if(error)throw error;
+      return data;
+    }
+    async function transferir(abrir){
+      if(!cliente||!navigator.onLine)throw Error("Sin conexión");
+      // Recupera también escrituras confirmadas por el servidor cuya respuesta se perdió.
+      if(abrir||envio||!base||fallo){
+        const fila=await leer();
+        if(fila && envio===fila.revision){
+          base=envio;
+          envio=null;
+          local();
+        }
+        if(fila && fila.revision!==base){
+          if(!pendiente && abrir) adoptar(fila);
+          else { remoto=fila; return; }
+        }
+        if(!fila && base){base=null; pendiente=true;}
+      }
+      fallo=false;
+      while(pendiente && !remoto){
+        const copia=JSON.stringify(datos);
+        const revision=crypto.randomUUID();
+        envio=revision;
+        local();
+        const payload={revision,estado:JSON.parse(copia)};
+        const query=base?tabla().update(payload).eq("user_id",uid).eq("revision",base):
+          tabla().insert({...payload,user_id:uid});
+        const {data,error}=await query.select("revision").abortSignal(AbortSignal.timeout(9000)).maybeSingle();
+        if(error && error.code!=="23505")throw error;
+        if(!data){
+          const fila=await leer();
+          if(!fila)throw Error("Sin fila");
+          if(fila.revision!==revision){remoto=fila; return;}
+        }
+        base=revision;
+        envio=null;
+        pendiente=JSON.stringify(datos)!==copia;
+        local();
+      }
+    }
+    function sync(abrir=false){
+      if(activo)return abrir?activo.then(()=>sync(true)):activo;
+      if(remoto){informar();return Promise.resolve();}
+      clearTimeout(temporizador);
+      activo=transferir(abrir).then(()=>{espera=5000;}).catch(()=>{
+        fallo=true;
+        if(navigator.onLine && pendiente){
+          temporizador=setTimeout(()=>sync(),espera);
+          espera=Math.min(espera*2,120000);
+        }
+      }).finally(()=>{
+        activo=null;
+        informar();
+        if(pendiente&&!fallo&&!remoto)sync();
+      });
+      return activo;
+    }
+    window.addEventListener("online",()=>{if(pendiente)sync();});
+    const cuenta={
+      get datos(){return datos;},
+      async iniciar(fn){notificar=fn; await sync(true); informar();},
+      desconectar(){notificar=()=>{};},
+      guardar(){pendiente=true;local();informar();sync();},
+      reintentar(){return sync();},
+      elegir(nube){
+        if(!remoto)return;
+        if(nube)adoptar(remoto);
+        else {base=remoto.revision;remoto=null;envio=null;pendiente=true;local();sync();}
+        informar();
+      }
+    };
+    cuentas.set(uid,cuenta);
+    return cuenta;
+  }
+
+  window.abrirVocabulario = async (uid,cliente) => {
     if (document.querySelector(".voc[open]")) return;
     const d=document.createElement("dialog");
     d.className="voc";
@@ -63,7 +182,7 @@ function sound(ok){
       <aside><small>Puntuación personal</small><div class="vscore"></div>
       <svg viewBox="0 0 250 65" role="img" aria-label="Evolución de puntuación"></svg>
       <div class="vstats"></div><small>Últimas respuestas</small><div class="vrecent"></div>
-      <footer>Progreso local en este navegador</footer></aside>
+      <footer><span data-estado></span></footer></aside>
       <button data-return>Volver a las palabras</button></section>
       <main><div class="vcard">
       <div class="vfront"><small></small><h2 tabindex="-1">Preparando las tarjetas…</h2><div class="voptions"></div></div>
@@ -75,16 +194,43 @@ function sound(ok){
       </main><section class="vsummary" hidden>
       <div><em>Fin de la ronda</em><h2 tabindex="-1"></h2><p></p><div class="vlist"></div></div>
       <footer class="vaction"><button data-review>Ver progreso</button><button data-restart>Otra ronda</button></footer></section>
-      <p role="alert"></p>`;
+      <div class="vsync" hidden role="status"><p></p>
+      <button data-retry>Reintentar</button>
+      <button data-local>Conservar este dispositivo</button>
+      <button data-cloud>Usar Supabase</button></div>`;
     const $=s=>d.querySelector(s);
-    const key="pd_vocab_1:"+uid;
-    let s={nivel:0,sonido:true,bolsas:[{},{}],puntos:1200,record:1200,n:0,ok:0,racha:0,
-      palabras:{},recientes:[],serie:[1200]};
-    const aviso=()=> $('[role=alert]').textContent="No se pudo guardar el progreso en este navegador.";
-    try { Object.assign(s,JSON.parse(localStorage.getItem(key))); } catch { aviso(); }
-    function guardar(){
-      try {localStorage.setItem(key,JSON.stringify(s));} catch {aviso();}
-    }
+    const cuenta=progreso(uid,cliente);
+    const guardar=()=>cuenta.guardar();
+    const cerrar=()=>d.close();
+    $('[data-back]').onclick=cerrar;
+    d.onclose=()=>{observer.disconnect(); cuenta.desconectar(); d.remove();};
+    const observer=new MutationObserver(()=>{if(!document.querySelector("#root .lib")) d.close();});
+    observer.observe(document.getElementById("root"),{childList:true});
+    document.body.append(d);
+    d.showModal();
+    $('[data-settings]').disabled=true;
+    $('[data-retry]').onclick=()=>cuenta.reintentar();
+    $('[data-cloud]').onclick=()=>{
+      if(!confirm("¿Reemplazar el avance de este dispositivo con la versión de Supabase?"))return;
+      cuenta.elegir(true);
+      d.addEventListener("close",()=>window.abrirVocabulario(uid,cliente),{once:true});
+      cerrar();
+    };
+    $('[data-local]').onclick=()=>{
+      if(confirm("¿Reemplazar la versión de Supabase con la de este dispositivo?"))cuenta.elegir(false);
+    };
+    await cuenta.iniciar((texto,otra,problema,escrito)=>{
+      $('[data-estado]').textContent=texto;
+      $('.vsync').hidden=!otra&&!problema;
+      $('.vsync p').textContent=otra?
+        "Progresos distintos. Este dispositivo tiene "+cuenta.datos.n+" respuestas y "+cuenta.datos.puntos+" puntos. Supabase tiene "+otra.estado.n+" respuestas y "+otra.estado.puntos+" puntos. Elige cuál conservar.":
+        texto+(escrito?"":" No hay copia local disponible.");
+      $('[data-retry]').hidden=!!otra;
+      $('[data-cloud]').hidden=$('[data-local]').hidden=!otra;
+    });
+    if(!d.open)return;
+    const s=cuenta.datos;
+    $('[data-settings]').disabled=false;
     const sonido=()=>{
       $('[data-sound]').textContent="Sonido "+(s.sonido?"activado":"desactivado");
       $('[data-sound]').setAttribute("aria-pressed",s.sonido);
@@ -111,12 +257,6 @@ function sound(ok){
     }
     concentracion();
     $("[data-focus]").onclick=()=>{s.foco=!s.foco;concentracion();guardar()};
-    $('[data-back]').onclick=()=>d.close();
-    d.onclose=()=>{observer.disconnect(); d.remove();};
-    const observer=new MutationObserver(()=>{if(!document.querySelector("#root .lib")) d.close();});
-    observer.observe(document.getElementById("root"),{childList:true});
-    document.body.append(d);
-    d.showModal();
     let banco;
     try {
       const res=await fetch("assets/trivia_palabras.json");
@@ -130,7 +270,8 @@ function sound(ok){
     if(!d.open) return;
     const diccionario=new Map(banco.map(w=>[w.respuesta_correcta.toLocaleLowerCase("es"),w.descripcion]));
     const sesion=Date.now();
-    let ronda=[],inicio=s.puntos;
+    const previa=s.partida;
+    let ronda=previa?.ronda||[],inicio=previa?.inicio??s.puntos;
     $("[data-level]").disabled=false;
     let q,respondida=false;
     const nivel=$("select"), card=$(".vcard");
@@ -148,7 +289,7 @@ function sound(ok){
         ["Récord",s.record],["Racha",s.racha],["Aciertos",s.n?Math.round(100*s.ok/s.n)+" %":"—"],
         ["Vistas",estados.length+" / "+banco.length],["En repaso",estados.filter(x=>x.fallo).length],
         ["Dominadas",estados.filter(x=>x.aciertos>=5).length]];
-      $(".vstats").innerHTML=datos.map(([k,v])=>`<div>${k}<b>${v}</b></div>`).join("");
+      $(".vstats").innerHTML=datos.map(([k,v])=>`<div>${k}<b>${String(v).replace(/[^0-9 %—]/g,"")}</b></div>`).join("");
       $(".vrecent").replaceChildren(...s.recientes.map(r=>{
         const b=document.createElement("span");
         b.className=r.bien?"vok":"verr";
@@ -157,13 +298,13 @@ function sound(ok){
         return b;
       }));
     }
-    function siguiente(){
+    function siguiente(restaurar=null){
       const grupo=banco.filter(x=>(!s.nivel||s.nivel===x.dificultad)&&x.id!==q?.id);
       const estado=x=>s.palabras[x.id];
       const vencidas=grupo.filter(x=>estado(x)?.vence<=s.n);
       const nuevas=grupo.filter(x=>!estado(x));
       const prioridad=x=>estado(x).vence-(estado(x).fallo?1000:0);
-      q=vencidas.sort((a,b)=>prioridad(a)-prioridad(b))[0] ||
+      q=restaurar || vencidas.sort((a,b)=>prioridad(a)-prioridad(b))[0] ||
         nuevas[Math.floor(Math.random()*nuevas.length)] ||
         grupo.sort((a,b)=>estado(a).vence-estado(b).vence)[0];
       respondida=false;
@@ -178,7 +319,13 @@ function sound(ok){
       $(".vback").inert=true;
       $(".vfront small").textContent=(estado(q)?"Repaso":"Nueva palabra")+" · Nivel "+q.dificultad;
       $(".vfront h2").textContent=q.descripcion;
-      $(".voptions").replaceChildren(...mezclar(q.opciones).map((texto,i)=>{
+      const orden=restaurar&&previa?.orden?.length===4&&previa.orden.every(t=>q.opciones.includes(t))?previa.orden:mezclar(q.opciones);
+      if(!restaurar){
+        const cambio=!!s.partida;
+        s.partida={ronda,inicio,id:q.id,orden};
+        if(cambio)guardar();
+      }
+      $(".voptions").replaceChildren(...orden.map((texto,i)=>{
         const b=document.createElement("button"), num=document.createElement("span");
         num.textContent=i+1;
         b.append(num,texto);
@@ -209,7 +356,13 @@ function sound(ok){
       s.serie=[...s.serie.slice(-39),s.puntos];
       s.recientes=[...s.recientes.slice(-9),{bien,palabra:q.respuesta_correcta}];
       const frase=mensaje(s.bolsas[+bien],bien);
+      s.partida.respuesta={texto,bien,frase,cambio};
       guardar();
+      mostrarRespuesta(s.partida.respuesta);
+    }
+    function mostrarRespuesta({texto,bien,frase,cambio}){
+      respondida=true;
+      $(".vcount").textContent=ronda.length+" / 5";
       $(".vfront").inert=true;
       $(".vback").inert=false;
       $(".vback em").textContent=frase;
@@ -237,6 +390,7 @@ function sound(ok){
       if(!respondida||resumen)return;
       if(ronda.length<5)return siguiente();
       resumen=true;
+      if(!s.partida.fin){s.partida.fin=true;guardar();}
       $("main").hidden=true;
       $(".vsummary").hidden=false;
       const buenos=ronda.filter(r=>r.bien).length;
@@ -270,6 +424,12 @@ function sound(ok){
         if(!e.repeat) avanzar();
       }
     };
-    siguiente();
+    const guardada=banco.find(w=>w.id===previa?.id);
+    if(!guardada)ronda=[];
+    siguiente(guardada);
+    if(guardada&&previa.respuesta){
+      mostrarRespuesta(previa.respuesta);
+      if(previa.fin)avanzar();
+    }
   };
 })();
