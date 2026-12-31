@@ -1391,6 +1391,7 @@
     }
     if (S.mine)
       ft.append(
+        btn(null, "Vocabulario", () => window.abrirVocabulario(S.user.id)),
         btn(null, "Archivo", () => archive(true)),
         btn(null, "Guía", openTour),
         btn(null, "Preferencias", libraryOptions),
