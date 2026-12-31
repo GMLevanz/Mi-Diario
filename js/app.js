@@ -280,26 +280,46 @@
     return align(Math.max(0, S.E.length - 1));
   }
 
-  // Algunos navegadores integrados reducen la letra incluso sin cambiar el ancho
-  // del libro. En la Caveat local, diez emes a 25 px miden 180 px sin escala.
-  function checkSharedText(frame) {
-    if (!document.fonts?.load) return;
+  // Medir fuera de la transformación del libro. El navegador puede reducir el
+  // alto de línea aunque ya se haya compensado el ancho de los caracteres.
+  let textObserver;
+  function checkBookText(frame) {
+    textObserver?.disconnect();
     const probe = el("span", "readerProbe", "MMMMMMMMMM");
-    probe.setAttribute("aria-hidden", "true");
-    frame.appendChild(probe);
+    const lines = el("div", "tx", "Hg\nHg\nHg\nHg");
+    lines.style.cssText = "position:absolute;visibility:hidden;left:0;top:0;" +
+      "width:200px;white-space:pre;line-height:var(--lh);pointer-events:none";
+    for (const node of [probe, lines]) {
+      node.setAttribute("aria-hidden", "true");
+      frame.appendChild(node);
+    }
+    let fontReady = false;
     function calibrate() {
       if (!probe.isConnected || FW !== frame) return;
-      const width = probe.getBoundingClientRect().width;
-      // Compensar solo reducciones significativas. Respetar el aumento del usuario.
+      // Diez emes de Caveat local a 25 px miden 180 px. La corrección es
+      // relativa al tamaño del libro y nunca se guarda en su configuración.
+      const width = fontReady ? probe.getBoundingClientRect().width : 0;
       const factor = width > 0 && width < 177 ? Math.min(1.5, 180 / width) : 1;
       root.style.setProperty("--reader-factor", factor);
+      // El test usa el interlineado original, independiente del ya corregido.
+      // No reducir ampliaciones de accesibilidad ni cambiar el papel de 32 px.
+      const height = lines.getBoundingClientRect().height / 4;
+      const line = height > 0 && height < 31.9 ? 32 * Math.min(1.5, 32 / height) : 32;
+      root.style.setProperty("--reader-line", line + "px");
       measure();
     }
-    document.fonts.load("25px CaveatDiario", "M").then(faces => {
-      if (!faces.length || !probe.isConnected) return;
-      calibrate();
-      if (window.ResizeObserver) new ResizeObserver(calibrate).observe(probe);
-    }).catch(() => probe.remove());
+    calibrate();
+    if (window.ResizeObserver) {
+      textObserver = new ResizeObserver(calibrate);
+      textObserver.observe(probe);
+      textObserver.observe(lines);
+    }
+    if (document.fonts?.load) {
+      document.fonts.load("25px CaveatDiario", "M").then(faces => {
+        fontReady = faces.length > 0;
+        calibrate();
+      }, calibrate);
+    }
   }
 
   /* medir dónde cae la línea base de la letra para que los renglones coincidan */
@@ -319,9 +339,9 @@
   function theme(p) {
     var f = FONTS[p.font] ? p.font : "Caveat";
     const local = { Caveat: "CaveatDiario", Newsreader: "Portada" };
-    const family = S.mine ? f : local[f] || f;
+    const family = local[f] || f;
     let fallback = f === "Newsreader" ? "Georgia,serif" : '"Segoe Script",cursive';
-    if (!S.mine && !local[f]) fallback = "CaveatDiario," + fallback;
+    if (!local[f]) fallback = "CaveatDiario," + fallback;
     root.style.setProperty("--hf", '"' + family + '",' + fallback);
     applyLook(f);
     root.style.setProperty("--pen", p.ink);
@@ -1490,8 +1510,8 @@
   // La apariencia se guarda en el libro. El dueño importa una vez sus ajustes antiguos.
   var TONES = ["claro", "hueso", "noche"];
   // Lee la apariencia guardada: tono del papel ("" = el del libro), cambio de tamaño de letra (-4 a 4 px) y margen lateral (16 a 48 px; 0 = el original, 29).
-  function look() {
-    var l = S.bk?.look || (S.mine ? ld("pd_look") : null) || {};
+  function look(book = S.bk) {
+    var l = book?.look || (S.mine ? ld("pd_look") : null) || {};
     return {
       tone: TONES.indexOf(l.tone) > -1 ? l.tone : "",
       fs: l.fs ? cl(Math.round(+l.fs) || 0, -4, 4) : 0,
@@ -1943,14 +1963,14 @@
   }
   // FW: marco que contiene el libro abierto y lo escala para que quepa en pantalla.
   var FW = null;
-  // En enlaces compartidos en móvil, las barras del navegador cambian la altura
-  // disponible. Mantener el ancho de lectura y permitir desplazamiento vertical.
+  // Misma escala para autor y lector. Las barras del móvil cambian la altura
+  // disponible, pero no deben alterar las proporciones de la página.
   function fitStage() {
     if (!FW) return;
     var one = MQ.matches,
       nw = (one ? 440 : 880) + 18,
       nh = 698,
-      byWidth = !S.mine && (one || matchMedia("(pointer: coarse)").matches),
+      byWidth = one || matchMedia("(pointer: coarse)").matches,
       k = Math.min(1, (innerWidth - 24) / nw);
     if (!byWidth) k = Math.min(k, (innerHeight * 0.74) / nh);
     root.style.setProperty("--reader-top", Math.max(36, (innerHeight - nh * k - 158) / 2) + "px");
@@ -1966,6 +1986,7 @@
   addEventListener("resize", fitStage);
   // Ventana para compartir un libro: activa o desactiva el enlace público de solo lectura.
   async function openShare(b) {
+    await savingLook;
     b =
       S.B.filter(function (x) {
         return x.id === b.id;
@@ -2013,7 +2034,7 @@
         .from("books")
         .update({
           shared: on.checked,
-          look: b.look || look(),
+          look: b.look || look(b),
           ...(on.checked || !b.shared
             ? {
                 share_from: from.value || null,
@@ -2724,7 +2745,7 @@
     FW.appendChild(inn);
     root.append(FW, hint, bar, b2);
     root.style.removeProperty("--reader-factor");
-    if (!S.mine) checkSharedText(FW);
+    root.style.removeProperty("--reader-line");
     if (S.mine) root.append(privacyLine());
     if (ed) {
       let pending = btn("pending whisper", "", async () => {
@@ -2739,6 +2760,7 @@
     if (!S.mine) watchBook();
     depth(stage, S.E.length);
     fitStage();
+    checkBookText(FW);
     // Clic en el lado izquierdo = página anterior; en el derecho = siguiente.
     spread.onclick = function (ev) {
       if (ev.target.closest("button,textarea")) return;
@@ -2779,7 +2801,7 @@
   }
   // En pantallas bajas, al pasar de hoja vuelve a mostrar el primer renglón.
   function showPageTop() {
-    if (!S.mine && FW && FW.getBoundingClientRect().top < 0)
+    if (FW && FW.getBoundingClientRect().top < 0)
       FW.scrollIntoView({ block: "start" });
   }
   // Salta a la página k, abriendo el libro si aún estaba con la portada cerrada.
